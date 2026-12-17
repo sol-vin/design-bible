@@ -1,5 +1,5 @@
 name: design_bible
-version: 0.1.2
+version: 0.1.3
 authors:
   - Ian Rash <redcodefinal@gmail.com>
 description: Canonical sol.vin Retro OS Design Bible SSOT (102 palettes, Web CSS/HTML/JS design system, Lapis Godot 4.8 UI nodes/plugin, and Godot 4.8 Editor themes)

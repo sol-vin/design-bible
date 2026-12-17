@@ -3,7 +3,7 @@
 <!-- carbon:badges -->
 [![CI](https://github.com/sol-vin/design-bible/actions/workflows/ci.yml/badge.svg)](https://github.com/sol-vin/design-bible/actions/workflows/ci.yml)
 [![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-blue.svg)](https://sol-vin.github.io/design-bible/)
-[![Version](https://img.shields.io/badge/version-0.1.2-blue.svg)](https://github.com/sol-vin/design-bible/releases)
+[![Version](https://img.shields.io/badge/version-0.1.3-blue.svg)](https://github.com/sol-vin/design-bible/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 <!-- /carbon:badges -->
 

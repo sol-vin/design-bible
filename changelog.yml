@@ -23,7 +23,7 @@ settings:
       title: "\U0001F6E0️ Chores & Tooling"
       bullet: •
 releases:
-- version: 0.1.2
+- version: 0.1.3
   date: "2026-12-16"
   status: active
   entries:
@@ -32,6 +32,30 @@ releases:
       nodes/theme, and 102 Godot Editor themes)
     bullet: ✦
     hash: 8925b98
+    author: Ian Rash
+  - type: ci
+    description: add multi-platform CI, Carbon versioning, and multi-deliverable GitHub
+      Release & Pages workflows
+    bullet: •
+    badge: '[RELEASE]'
+    hash: 1436a2b
+    author: Ian Rash
+- version: 0.1.2
+  date: "2026-12-16"
+  status: released
+  entries:
+  - type: feat
+    description: initial sol.vin Design Bible SSOT (Web CSS/HTML, Lapis Godot 4.8
+      nodes/theme, and 102 Godot Editor themes)
+    bullet: ✦
+    hash: 8925b98
+    author: Ian Rash
+  - type: ci
+    description: add multi-platform CI, Carbon versioning, and multi-deliverable GitHub
+      Release & Pages workflows
+    bullet: •
+    badge: '[RELEASE]'
+    hash: 1436a2b
     author: Ian Rash
 - version: 0.1.0
   date: "2026-12-16"
