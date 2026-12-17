@@ -23,9 +23,13 @@ settings:
       title: "\U0001F6E0️ Chores & Tooling"
       bullet: •
 releases:
+- version: 0.1.6
+  date: "2026-12-17"
+  status: active
+  entries: []
 - version: 0.1.5
   date: "2026-12-16"
-  status: active
+  status: released
   entries:
   - type: feat
     description: initial sol.vin Design Bible SSOT (Web CSS/HTML, Lapis Godot 4.8
