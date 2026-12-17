@@ -93,7 +93,7 @@ jobs:
           set -euo pipefail
           sudo sed -i -E 's|(http://azure\.archive\.ubuntu\.com/ubuntu/?|mirror\+file:/etc/apt/apt-mirrors\.txt)|http://archive.ubuntu.com/ubuntu/|g' /etc/apt/sources.list.d/ubuntu.sources /etc/apt/sources.list 2>/dev/null || true
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends lld libgc-dev g++ wget unzip curl
+          sudo apt-get install -y --no-install-recommends lld libgc-dev libpcre2-dev libyaml-dev libevent-dev g++ wget unzip curl
 
           GODOT_VER="${{ needs.init-release.outputs.godot_version }}"
           rm -rf lib/lapis && mkdir -p lib bin addons/design_bible/bin
@@ -144,7 +144,9 @@ jobs:
           [ -x "bin/lapis" ] && ./bin/lapis deps -t addons/design_bible/bin || true
           test -f addons/design_bible/bin/game.so
 
-          ./godot --headless --path . -- --export-themes dist/godot
+          mkdir -p .godot
+          printf "res://addons/design_bible/design_bible.gdextension\n" > .godot/extension_list.cfg
+          LD_LIBRARY_PATH="$(pwd)/addons/design_bible/bin:${LD_LIBRARY_PATH:-}" ./godot --headless --quit-after 60 --path . -- --export-themes dist/godot
           test "$(ls -1 dist/godot/editor_themes/*.tres | wc -l | tr -d ' ')" -eq 102
           test "$(ls -1 dist/godot/ui_themes/*.tres | wc -l | tr -d ' ')" -eq 102
 
@@ -295,6 +297,10 @@ jobs:
           fi
           [ -x "bin/lapis" ] && ./bin/lapis deps -t addons/design_bible/bin || true
           test -f addons/design_bible/bin/game.dylib
+          xattr -dr com.apple.quarantine addons/design_bible/bin 2>/dev/null || true
+          for dylib in addons/design_bible/bin/*.dylib; do
+            [ -f "$dylib" ] && codesign --force --sign - "$dylib" 2>/dev/null || true
+          done
 
       - name: Upload macOS Plugin Binaries
         uses: actions/upload-artifact@v4

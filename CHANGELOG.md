@@ -1,4 +1,15 @@
 # CARBON CHANGELOG
+## [0.1.4] - 2026-12-16
+### ✨ Features & Improvements
+- ✦ initial sol.vin Design Bible SSOT (Web CSS/HTML, Lapis Godot 4.8 nodes/theme, and 102 Godot Editor themes) ([`8925b98`](https://github.com/sol-vin/design-bible/commit/8925b98))
+
+### 📚 Documentation
+- 📖 **[CHANGELOG]** synchronize Carbon changelog and README badges ([`8eb795a`](https://github.com/sol-vin/design-bible/commit/8eb795a))
+
+### 🛠️ Chores & Tooling
+- • **[RELEASE]** add multi-platform CI, Carbon versioning, and multi-deliverable GitHub Release & Pages workflows ([`1436a2b`](https://github.com/sol-vin/design-bible/commit/1436a2b))
+
+---
 ## [0.1.3] - 2026-12-16
 ### ✨ Features & Improvements
 - ✦ initial sol.vin Design Bible SSOT (Web CSS/HTML, Lapis Godot 4.8 nodes/theme, and 102 Godot Editor themes) ([`8925b98`](https://github.com/sol-vin/design-bible/commit/8925b98))

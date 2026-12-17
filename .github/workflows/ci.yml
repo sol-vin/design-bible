@@ -156,7 +156,7 @@ jobs:
         run: |
           sudo sed -i -E 's|(http://azure\.archive\.ubuntu\.com/ubuntu/?|mirror\+file:/etc/apt/apt-mirrors\.txt)|http://archive.ubuntu.com/ubuntu/|g' /etc/apt/sources.list.d/ubuntu.sources /etc/apt/sources.list 2>/dev/null || true
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends lld make g++ libgc-dev wget unzip curl
+          sudo apt-get install -y --no-install-recommends lld make g++ libgc-dev libpcre2-dev libyaml-dev libevent-dev wget unzip curl
 
       - name: Stage Lapis Engine Shard
         shell: bash
@@ -191,16 +191,18 @@ jobs:
         if: runner.os == 'Linux' || runner.os == 'macOS'
         shell: bash
         run: |
+          set -euo pipefail
           GODOT_VER="${{ steps.godot-meta.outputs.godot_version }}"
           if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-rc1"; fi
-          if [ -n "${GODOT4:-}" ] && [ -f "$GODOT4" ]; then
-            cp "$GODOT4" ./godot && chmod +x ./godot
-          elif [ -n "${GODOT4_BIN:-}" ] && [ -f "$GODOT4_BIN" ]; then
-            cp "$GODOT4_BIN" ./godot && chmod +x ./godot
-          elif command -v godot >/dev/null 2>&1; then
-            cp "$(command -v godot)" ./godot && chmod +x ./godot
-          else
-            if [ "${{ runner.os }}" = "macOS" ]; then
+          if [ "${{ runner.os }}" = "macOS" ]; then
+            CAND="${GODOT4:-${GODOT4_BIN:-}}"
+            if [ -n "$CAND" ] && [ -f "$CAND" ]; then
+              APP_DIR="$(cd "$(dirname "$CAND")/../.." && pwd)"
+              xattr -dr com.apple.quarantine "$APP_DIR" 2>/dev/null || true
+              codesign --force --deep --sign - "$APP_DIR" 2>/dev/null || codesign --force --sign - "$CAND" 2>/dev/null || true
+              printf '#!/usr/bin/env bash\nexec "%s" "$@"\n' "$CAND" > ./godot
+              chmod +x ./godot
+            else
               MAC_ARCH="$(uname -m)"
               [ "$MAC_ARCH" != "arm64" ] && [ "$MAC_ARCH" != "x86_64" ] && MAC_ARCH="arm64"
               for SUFFIX in "macos.${MAC_ARCH}.zip" "macos.arm64.zip" "macos.universal.zip" "macos.x86_64.zip"; do
@@ -210,16 +212,19 @@ jobs:
                 fi
               done
               unzip -q -o godot.zip
-              if [ -d "Godot.app" ]; then
-                xattr -dr com.apple.quarantine "Godot.app" 2>/dev/null || true
-                codesign --force --deep --sign - "Godot.app" 2>/dev/null || true
-                printf '#!/usr/bin/env bash\nexec "%s" "$@"\n' "$(pwd)/Godot.app/Contents/MacOS/Godot" > ./godot
-              else
-                app_bin=$(find . -maxdepth 4 -name "Godot" -perm +111 -type f 2>/dev/null | head -n 1)
-                [ -n "$app_bin" ] && cp "$app_bin" ./godot || true
-              fi
-              chmod +x ./godot 2>/dev/null || true
+              xattr -dr com.apple.quarantine "Godot.app" 2>/dev/null || true
+              codesign --force --deep --sign - "Godot.app" 2>/dev/null || true
+              printf '#!/usr/bin/env bash\nexec "%s" "$@"\n' "$(pwd)/Godot.app/Contents/MacOS/Godot" > ./godot
+              chmod +x ./godot
               rm -f godot.zip
+            fi
+          else
+            if [ -n "${GODOT4:-}" ] && [ -f "$GODOT4" ]; then
+              cp "$GODOT4" ./godot && chmod +x ./godot
+            elif [ -n "${GODOT4_BIN:-}" ] && [ -f "$GODOT4_BIN" ]; then
+              cp "$GODOT4_BIN" ./godot && chmod +x ./godot
+            elif command -v godot >/dev/null 2>&1; then
+              cp "$(command -v godot)" ./godot && chmod +x ./godot
             else
               curl -fsSL "https://github.com/sol-vin/lapis/releases/download/${GODOT_VER}/Godot_v${GODOT_VER}_linux.x86_64.zip" -o godot.zip || \
               curl -fsSL "https://github.com/godotengine/godot-builds/releases/download/${GODOT_VER}/Godot_v${GODOT_VER}_linux.x86_64.zip" -o godot.zip
@@ -344,9 +349,17 @@ jobs:
           fi
           [ -x "bin/lapis" ] && ./bin/lapis deps -t addons/design_bible/bin || true
           test -f "addons/design_bible/bin/game.${SO_EXT}"
+          if [ "${{ runner.os }}" = "macOS" ]; then
+            xattr -dr com.apple.quarantine addons/design_bible/bin 2>/dev/null || true
+            for dylib in addons/design_bible/bin/*.dylib; do
+              [ -f "$dylib" ] && codesign --force --sign - "$dylib" 2>/dev/null || true
+            done
+          fi
 
+          mkdir -p .godot
+          printf "res://addons/design_bible/design_bible.gdextension\n" > .godot/extension_list.cfg
           rm -rf tmp_ci_themes
-          ./godot --headless --path . -- --export-themes tmp_ci_themes
+          LD_LIBRARY_PATH="$(pwd)/addons/design_bible/bin:${LD_LIBRARY_PATH:-}" ./godot --headless --quit-after 60 --path . -- --export-themes tmp_ci_themes
           test "$(ls -1 tmp_ci_themes/editor_themes/*.tres | wc -l | tr -d ' ')" -eq 102
           test "$(ls -1 tmp_ci_themes/ui_themes/*.tres | wc -l | tr -d ' ')" -eq 102
           rm -rf tmp_ci_themes
@@ -369,8 +382,10 @@ jobs:
             throw "Failed to compile addons/design_bible/bin/game.dll"
           }
 
+          New-Item -ItemType Directory -Force -Path ".godot" | Out-Null
+          "res://addons/design_bible/design_bible.gdextension" | Set-Content -Path ".godot/extension_list.cfg" -Encoding ascii
           if (Test-Path "tmp_ci_themes") { Remove-Item -Recurse -Force "tmp_ci_themes" }
-          $p = Start-Process -FilePath "./godot.exe" -ArgumentList @('--headless', '--path', '.', '--', '--export-themes', 'tmp_ci_themes') -Wait -PassThru
+          $p = Start-Process -FilePath "./godot.exe" -ArgumentList @('--headless', '--quit-after', '60', '--path', '.', '--', '--export-themes', 'tmp_ci_themes') -Wait -PassThru
           $edCount = (Get-ChildItem "tmp_ci_themes/editor_themes/*.tres" -ErrorAction Stop).Count
           $uiCount = (Get-ChildItem "tmp_ci_themes/ui_themes/*.tres" -ErrorAction Stop).Count
           if ($edCount -ne 102 -or $uiCount -ne 102) {
