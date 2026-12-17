@@ -142,6 +142,9 @@ jobs:
             crystal build src/main.cr -o addons/design_bible/bin/game.so --link-flags "-shared" --release -Dlibgodot_addon
           fi
           [ -x "bin/lapis" ] && ./bin/lapis deps -t addons/design_bible/bin || true
+          if [ -f "lib/lapis/src/bridge/crystal_bridge.cpp" ]; then
+            g++ -std=c++17 -O2 -fPIC -shared -I lib/lapis/rsrc -I lib/lapis/src/bridge lib/lapis/src/bridge/crystal_bridge.cpp -o addons/design_bible/bin/crystal_bridge.so -ldl -lpthread
+          fi
           test -f addons/design_bible/bin/game.so
 
           mkdir -p .godot
@@ -237,6 +240,9 @@ jobs:
           if (-not (Test-Path "addons/design_bible/bin/game.dll")) {
             throw "Missing addons/design_bible/bin/game.dll"
           }
+          if ((Test-Path "lib/lapis/src/bridge/crystal_bridge.cpp") -and (Get-Command g++ -ErrorAction SilentlyContinue)) {
+            g++ -shared -std=c++17 -O2 -I lib/lapis/rsrc -I lib/lapis/src/bridge -static -static-libgcc -static-libstdc++ lib/lapis/src/bridge/crystal_bridge.cpp -o addons/design_bible/bin/crystal_bridge.dll
+          }
 
       - name: Upload Windows Plugin Binaries
         uses: actions/upload-artifact@v4
@@ -296,6 +302,9 @@ jobs:
             crystal build src/main.cr -o addons/design_bible/bin/game.dylib --link-flags "-dynamiclib" --release -Dlibgodot_addon
           fi
           [ -x "bin/lapis" ] && ./bin/lapis deps -t addons/design_bible/bin || true
+          if [ -f "lib/lapis/src/bridge/crystal_bridge.cpp" ]; then
+            clang++ -std=c++17 -O2 -fPIC -dynamiclib -I lib/lapis/rsrc -I lib/lapis/src/bridge lib/lapis/src/bridge/crystal_bridge.cpp -o addons/design_bible/bin/crystal_bridge.dylib -ldl -lpthread
+          fi
           test -f addons/design_bible/bin/game.dylib
           xattr -dr com.apple.quarantine addons/design_bible/bin 2>/dev/null || true
           for dylib in addons/design_bible/bin/*.dylib; do

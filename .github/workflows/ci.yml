@@ -348,6 +348,10 @@ jobs:
             crystal build src/main.cr -o "addons/design_bible/bin/game.${SO_EXT}" --link-flags "${LINK_FLAG}" -Dlibgodot_addon
           fi
           [ -x "bin/lapis" ] && ./bin/lapis deps -t addons/design_bible/bin || true
+          if [ -f "lib/lapis/src/bridge/crystal_bridge.cpp" ]; then
+            CXX_CMD="${{ runner.os == 'macOS' && 'clang++' || 'g++' }}"
+            $CXX_CMD -std=c++17 -O2 -fPIC ${LINK_FLAG} -I lib/lapis/rsrc -I lib/lapis/src/bridge lib/lapis/src/bridge/crystal_bridge.cpp -o "addons/design_bible/bin/crystal_bridge.${SO_EXT}" -ldl -lpthread
+          fi
           test -f "addons/design_bible/bin/game.${SO_EXT}"
           if [ "${{ runner.os }}" = "macOS" ]; then
             xattr -dr com.apple.quarantine addons/design_bible/bin 2>/dev/null || true
@@ -380,6 +384,9 @@ jobs:
           }
           if (-not (Test-Path "addons/design_bible/bin/game.dll")) {
             throw "Failed to compile addons/design_bible/bin/game.dll"
+          }
+          if ((Test-Path "lib/lapis/src/bridge/crystal_bridge.cpp") -and (Get-Command g++ -ErrorAction SilentlyContinue)) {
+            g++ -shared -std=c++17 -O2 -I lib/lapis/rsrc -I lib/lapis/src/bridge -static -static-libgcc -static-libstdc++ lib/lapis/src/bridge/crystal_bridge.cpp -o addons/design_bible/bin/crystal_bridge.dll
           }
 
           New-Item -ItemType Directory -Force -Path ".godot" | Out-Null
