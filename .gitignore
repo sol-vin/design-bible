@@ -19,6 +19,8 @@ crash_dump*
 # Packaged zip bundles (keep compiled CSS/JSON/.tres deliverables in dist/)
 *.zip
 dist/packages/
+release_assets/
+_site/
 
 # Crystal dependencies (resolved via shards install)
 lib/

@@ -1,10 +1,10 @@
-name: Addon CI
+name: Design Bible CI
 
 on:
   push:
-    branches: [master, main]
+    branches: [main, master]
   pull_request:
-    branches: [master, main]
+    branches: [main, master]
   workflow_dispatch:
 
 concurrency:
@@ -12,9 +12,106 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # ===========================================================================
+  # 1. Fast SSOT Token Drift, CSS/Web Integrity & Release Packager Verification
+  # ===========================================================================
+  ssot-and-packaging-verify:
+    name: Verify SSOT Tokens, Web CSS & Release Packager
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install Crystal
+        uses: crystal-lang/install-crystal@v1
+        with:
+          crystal: 1.22.3
+
+      - name: Check Crystal Formatting
+        run: |
+          crystal tool format --check src/ spec/ tools/
+
+      - name: Verify Zero SSOT Token & CSS Bundle Drift
+        run: |
+          crystal run tools/compile_tokens.cr -- --check
+
+      - name: Audit Zero-Emoji Policy & Canonical Asset Inventory
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - << 'PY'
+          import glob, os, sys
+
+          # Verify zero emoji characters across web, palettes, tools, and Crystal sources
+          scan_globs = ["src/**/*.cr", "tools/**/*.cr", "web/**/*.html", "web/**/*.css", "web/**/*.js", "palettes/*.yml"]
+          offenders = []
+          for pat in scan_globs:
+              for path in glob.glob(pat, recursive=True):
+                  with open(path, "r", encoding="utf-8") as f:
+                      txt = f.read()
+                  for ch in txt:
+                      cp = ord(ch)
+                      if (0x1F300 <= cp <= 0x1FAFF) or (0x2600 <= cp <= 0x27BF):
+                          offenders.append(f"{path}: U+{cp:04X}")
+                          break
+          if offenders:
+              sys.stderr.write("Emoji policy violation detected:\n" + "\n".join(offenders) + "\n")
+              sys.exit(1)
+
+          assert len(glob.glob("palettes/*.yml")) == 102, "Expected 102 YAML palettes"
+          assert len(glob.glob("addons/design_bible/rsrc/icons/*.svg")) >= 100, "Expected >=100 FontAwesome SVGs"
+          assert len(glob.glob("addons/design_bible/rsrc/fonts/*.ttf")) == 4, "Expected 4 TTF fonts"
+          assert len(glob.glob("dist/godot/editor_themes/*.tres")) == 102, "Expected 102 Godot Editor .tres themes"
+          assert len(glob.glob("dist/godot/ui_themes/*.tres")) == 102, "Expected 102 Godot UI .tres themes"
+          print("[Audit] 102 palettes, 204 .tres themes, 4 fonts, SVGs, and zero-emoji policy verified.")
+          PY
+
+      - name: Smoke-Test Multi-Deliverable Release Packager & Editor Theme Installer
+        shell: bash
+        run: |
+          set -euo pipefail
+          crystal run tools/stage_release.cr -- --version ci-smoke --out release_assets
+
+          for required_file in \
+            solvin-godot-editor-themes.zip \
+            solvin-godot-ui-themes.zip \
+            solvin-godot-ui-plugin-universal.zip \
+            solvin-web-design-system.zip \
+            solvin-design-tokens.zip \
+            solvin.css \
+            solvin.min.css \
+            tokens.css \
+            palettes.json \
+            checksums.txt; do
+            test -s "release_assets/${required_file}"
+          done
+
+          (cd release_assets && sha256sum -c checksums.txt)
+
+          # Test standalone extracted solvin-godot-editor-themes.zip apply & restore scripts
+          rm -rf /tmp/ed_theme_smoke && mkdir -p /tmp/ed_theme_smoke
+          unzip -q release_assets/solvin-godot-editor-themes.zip -d /tmp/ed_theme_smoke
+          printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\ninterface/theme/preset = "Default"\n' > /tmp/ed_theme_smoke/mock_editor_settings-4.8.tres
+
+          chmod +x /tmp/ed_theme_smoke/solvin-godot-editor-themes/*.sh
+          /tmp/ed_theme_smoke/solvin-godot-editor-themes/apply-godot-editor-theme.sh vampire_count /tmp/ed_theme_smoke/mock_editor_settings-4.8.tres
+          grep -q 'solvin_editor_vampire_count.tres' /tmp/ed_theme_smoke/mock_editor_settings-4.8.tres
+          test -f /tmp/ed_theme_smoke/mock_editor_settings-4.8.tres.solvin_original.bak
+
+          /tmp/ed_theme_smoke/solvin-godot-editor-themes/restore-godot-editor-theme.sh /tmp/ed_theme_smoke/mock_editor_settings-4.8.tres
+          grep -q 'interface/theme/preset = "Default"' /tmp/ed_theme_smoke/mock_editor_settings-4.8.tres
+          rm -rf release_assets /tmp/ed_theme_smoke
+
+  # ===========================================================================
+  # 2. Cross-Platform Godot 4.8 + Lapis GDExtension & Theme Exporter Matrix
+  # ===========================================================================
   test:
-    name: Test & Verify (${{ matrix.os }})
+    name: Build & Verify Godot Addon (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
@@ -37,7 +134,7 @@ jobs:
           path: |
             ~/.cache/crystal
             ~\AppData\Local\crystal\cache
-          key: crystal-cache-${{ runner.os }}-${{ hashFiles('shard.yml', 'shard.lock') }}
+          key: crystal-cache-${{ runner.os }}-${{ hashFiles('shard.yml') }}
           restore-keys: |
             crystal-cache-${{ runner.os }}-
 
@@ -53,75 +150,19 @@ jobs:
           echo "godot_version=$GODOT_VER" >> "$GITHUB_OUTPUT"
           echo "Resolved Godot Engine Version: $GODOT_VER"
 
-      - name: Install System Build Dependencies
+      - name: Install Linux Build Dependencies
+        if: runner.os == 'Linux'
         shell: bash
         run: |
-          NEEDS_VLC="false"
-          if [ -d "ext/libvlc" ] || grep -qiE "emerald|libvlc" shard.yml addons/*/*.gdextension 2>/dev/null; then
-            NEEDS_VLC="true"
-          fi
-          if [ "${{ runner.os }}" = "Linux" ]; then
-            sudo sed -i -E 's|(http://azure\.archive\.ubuntu\.com/ubuntu/?|mirror\+file:/etc/apt/apt-mirrors\.txt)|http://archive.ubuntu.com/ubuntu/|g' /etc/apt/sources.list.d/ubuntu.sources /etc/apt/sources.list 2>/dev/null || true
-            sudo apt-get update -qq
-            PKGS="lld make g++ libgc-dev wget unzip curl"
-            [ "$NEEDS_VLC" = "true" ] && PKGS="$PKGS libvlc-dev vlc-plugin-base"
-            sudo apt-get install -y --no-install-recommends $PKGS
-          elif [ "${{ runner.os }}" = "macOS" ] && [ "$NEEDS_VLC" = "true" ]; then
-            brew install --cask vlc || true
-            VLC_LIB=$(find /Applications/VLC.app -name "libvlc*.dylib" 2>/dev/null | head -n 1)
-            if [ -n "$VLC_LIB" ]; then
-              VLC_DIR=$(dirname "$VLC_LIB")
-              sudo mkdir -p /usr/local/lib /opt/homebrew/lib
-              sudo ln -sf "$VLC_LIB" /usr/local/lib/libvlc.dylib
-              sudo ln -sf "$VLC_LIB" /usr/local/lib/liblibvlc.dylib
-              sudo ln -sf "$VLC_LIB" /opt/homebrew/lib/libvlc.dylib
-              sudo ln -sf "$VLC_LIB" /opt/homebrew/lib/liblibvlc.dylib
-              CORE_LIB=$(find /Applications/VLC.app -name "libvlccore*.dylib" 2>/dev/null | head -n 1)
-              if [ -n "$CORE_LIB" ]; then
-                sudo ln -sf "$CORE_LIB" /usr/local/lib/libvlccore.dylib
-                sudo ln -sf "$CORE_LIB" /opt/homebrew/lib/libvlccore.dylib
-              fi
-              [ ! -f "$VLC_DIR/libvlc.dylib" ] && sudo ln -sf "$VLC_LIB" "$VLC_DIR/libvlc.dylib" 2>/dev/null || true
-              [ ! -f "$VLC_DIR/liblibvlc.dylib" ] && sudo ln -sf "$VLC_LIB" "$VLC_DIR/liblibvlc.dylib" 2>/dev/null || true
-              echo "CRYSTAL_LIBRARY_PATH=$VLC_DIR:/opt/homebrew/lib:/usr/local/lib" >> "$GITHUB_ENV"
-              echo "DYLD_FALLBACK_LIBRARY_PATH=$VLC_DIR:/opt/homebrew/lib:/usr/local/lib" >> "$GITHUB_ENV"
-            fi
-          fi
+          sudo sed -i -E 's|(http://azure\.archive\.ubuntu\.com/ubuntu/?|mirror\+file:/etc/apt/apt-mirrors\.txt)|http://archive.ubuntu.com/ubuntu/|g' /etc/apt/sources.list.d/ubuntu.sources /etc/apt/sources.list 2>/dev/null || true
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends lld make g++ libgc-dev wget unzip curl
 
-      - name: Install Windows Build Dependencies
-        if: runner.os == 'Windows'
-        shell: pwsh
-        run: |
-          $needsVlc = (Test-Path "ext/libvlc") -or ((Test-Path "shard.yml") -and ((Get-Content "shard.yml" -Raw) -match "emerald|libvlc"))
-          if ($needsVlc) {
-            if (-not (Test-Path "C:\Program Files\VideoLAN\VLC\libvlc.dll")) {
-              for ($attempt = 1; $attempt -le 2; $attempt++) {
-                choco install vlc -y --no-progress
-                if (Test-Path "C:\Program Files\VideoLAN\VLC\libvlc.dll") { break }
-                Start-Sleep -Seconds 2
-              }
-            }
-            if (Test-Path "ext/libvlc") {
-              $vlcLib = (Resolve-Path "ext/libvlc").Path
-              "LIB=$vlcLib;$($env:LIB)" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
-            }
-            "C:\Program Files\VideoLAN\VLC" | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
-          }
-
-      - name: Verify Toolchain
-        run: |
-          crystal -v
-
-      - name: Install Shards & Stage Lapis Engine
+      - name: Stage Lapis Engine Shard
         shell: bash
         run: |
           GODOT_VER="${{ steps.godot-meta.outputs.godot_version }}"
           if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-rc1"; fi
-          if [ ! -f "lib/lapis/src/lapis.cr" ] && [ -f "shard.yml" ] && grep -q "path:[[:space:]]*lib/lapis" shard.yml; then
-            printf "dependencies:\n  lapis:\n    github: sol-vin/lapis\n    branch: %s\n" "$GODOT_VER" > shard.override.yml
-            rm -f shard.lock
-          fi
-          shards install --skip-postinstall || shards install || true
           if [ ! -f "lib/lapis/src/lapis.cr" ]; then
             echo "Staging lib/lapis from sol-vin/lapis ($GODOT_VER)..."
             rm -rf lib/lapis && mkdir -p lib
@@ -134,9 +175,9 @@ jobs:
             fi
           fi
 
-      - name: Run Crystal Specifications
+      - name: Run Crystal & Lapis Specifications
         run: |
-          crystal spec
+          crystal spec --error-trace
 
       - name: Setup Godot Engine
         continue-on-error: true
@@ -152,20 +193,16 @@ jobs:
         run: |
           GODOT_VER="${{ steps.godot-meta.outputs.godot_version }}"
           if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-rc1"; fi
-          if [ -n "$GODOT4" ] && [ -f "$GODOT4" ]; then
-            cp "$GODOT4" ./godot
-            chmod +x ./godot
-          elif [ -n "$GODOT4_BIN" ] && [ -f "$GODOT4_BIN" ]; then
-            cp "$GODOT4_BIN" ./godot
-            chmod +x ./godot
+          if [ -n "${GODOT4:-}" ] && [ -f "$GODOT4" ]; then
+            cp "$GODOT4" ./godot && chmod +x ./godot
+          elif [ -n "${GODOT4_BIN:-}" ] && [ -f "$GODOT4_BIN" ]; then
+            cp "$GODOT4_BIN" ./godot && chmod +x ./godot
           elif command -v godot >/dev/null 2>&1; then
-            cp "$(command -v godot)" ./godot
-            chmod +x ./godot
+            cp "$(command -v godot)" ./godot && chmod +x ./godot
           else
             if [ "${{ runner.os }}" = "macOS" ]; then
               MAC_ARCH="$(uname -m)"
               [ "$MAC_ARCH" != "arm64" ] && [ "$MAC_ARCH" != "x86_64" ] && MAC_ARCH="arm64"
-              echo "Fallback: Downloading Godot ${GODOT_VER} macos (${MAC_ARCH})..."
               for SUFFIX in "macos.${MAC_ARCH}.zip" "macos.arm64.zip" "macos.universal.zip" "macos.x86_64.zip"; do
                 if curl -fsSL "https://github.com/sol-vin/lapis/releases/download/${GODOT_VER}/Godot_v${GODOT_VER}_${SUFFIX}" -o godot.zip || \
                    curl -fsSL "https://github.com/godotengine/godot-builds/releases/download/${GODOT_VER}/Godot_v${GODOT_VER}_${SUFFIX}" -o godot.zip; then
@@ -184,7 +221,6 @@ jobs:
               chmod +x ./godot 2>/dev/null || true
               rm -f godot.zip
             else
-              echo "Fallback: Downloading Godot ${GODOT_VER} linux.x86_64..."
               curl -fsSL "https://github.com/sol-vin/lapis/releases/download/${GODOT_VER}/Godot_v${GODOT_VER}_linux.x86_64.zip" -o godot.zip || \
               curl -fsSL "https://github.com/godotengine/godot-builds/releases/download/${GODOT_VER}/Godot_v${GODOT_VER}_linux.x86_64.zip" -o godot.zip
               unzip -q -o godot.zip
@@ -195,7 +231,7 @@ jobs:
             fi
           fi
           echo "$(pwd)" >> "$GITHUB_PATH"
-          ./godot --version || true
+          ./godot --version
 
       - name: Configure Godot Executable (Windows)
         if: runner.os == 'Windows'
@@ -206,12 +242,10 @@ jobs:
           $candidate = $env:GODOT4
           if (-not $candidate) { $candidate = $env:GODOT4_BIN }
           if (-not $candidate) { $candidate = $env:GODOT }
-          if ($candidate) { $candidate = $candidate -replace '^/([a-zA-Z])/', '$1:/' }
           if ($candidate) {
+            $candidate = $candidate -replace '^/([a-zA-Z])/', '$1:/'
             $nonConsole = $candidate -replace '(_console|\.console)\.exe$', '.exe'
-            if (Test-Path $nonConsole) {
-              $candidate = $nonConsole
-            }
+            if (Test-Path $nonConsole) { $candidate = $nonConsole }
           }
           if ($candidate -and (Test-Path $candidate)) {
             Copy-Item $candidate ./godot.exe -Force
@@ -220,212 +254,138 @@ jobs:
             if ($cmdCandidate) {
               Copy-Item $cmdCandidate.Source ./godot.exe -Force
             } else {
-              $found = Get-ChildItem -Path "$env:RUNNER_TEMP", "$env:USERPROFILE", "$env:GITHUB_WORKSPACE/.." -Recurse -Filter "Godot*.exe" -ErrorAction SilentlyContinue | Where-Object { $_.Name -notmatch "console" } | Select-Object -First 1
-              if ($found) {
-                Copy-Item $found.FullName ./godot.exe -Force
-              } else {
-                Write-Host "Fallback: Downloading Godot $godotVer win64..."
-                $zipUrl = "https://github.com/godotengine/godot-builds/releases/download/$godotVer/Godot_v${godotVer}_win64.exe.zip"
-                Invoke-WebRequest -Uri $zipUrl -OutFile "godot.zip"
-                Expand-Archive -Path "godot.zip" -DestinationPath "." -Force
-                $extractedExe = Get-ChildItem -Path "." -Filter "Godot_v*_win64.exe" | Where-Object { $_.Name -notmatch "console" } | Select-Object -First 1
-                if ($extractedExe) {
-                  Move-Item $extractedExe.FullName "./godot.exe" -Force
-                }
-                Remove-Item "godot.zip" -Force -ErrorAction SilentlyContinue
-              }
+              $zipUrl = "https://github.com/godotengine/godot-builds/releases/download/$godotVer/Godot_v${godotVer}_win64.exe.zip"
+              Invoke-WebRequest -Uri $zipUrl -OutFile "godot.zip"
+              Expand-Archive -Path "godot.zip" -DestinationPath "." -Force
+              $extractedExe = Get-ChildItem -Path "." -Filter "Godot_v*_win64.exe" | Where-Object { $_.Name -notmatch "console" } | Select-Object -First 1
+              if ($extractedExe) { Move-Item $extractedExe.FullName "./godot.exe" -Force }
+              Remove-Item "godot.zip" -Force -ErrorAction SilentlyContinue
             }
           }
-          ./godot.exe --version
+          $p = Start-Process -FilePath "./godot.exe" -ArgumentList @('--version') -Wait -PassThru
 
-      - name: Ensure Lapis CLI & Runtime Libraries (Linux & macOS)
+      - name: Ensure Lapis CLI & Runtime Bridge (Linux & macOS)
         if: runner.os == 'Linux' || runner.os == 'macOS'
         shell: bash
         run: |
-          mkdir -p bin
+          mkdir -p bin addons/design_bible/bin
           GODOT_VER="${{ steps.godot-meta.outputs.godot_version }}"
-          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-rc1"; fi
-          if command -v lapis >/dev/null 2>&1; then
-            echo "Lapis found on system PATH: $(command -v lapis)"
-          elif [ -f "bin/lapis" ]; then
-            echo "Lapis found in bin/lapis"
-          elif [ -f "../bin/lapis" ]; then
-            echo "Lapis found in parent directory"
-            cp ../bin/lapis bin/
+          if [ "${{ runner.os }}" = "macOS" ]; then
+            curl -fsSL "https://github.com/sol-vin/lapis/releases/download/${GODOT_VER}/lapis-macos.zip" -o lapis.zip 2>/dev/null || \
+            curl -fsSL "https://github.com/sol-vin/lapis/releases/latest/download/lapis-macos.zip" -o lapis.zip 2>/dev/null || true
+            [ -s "lapis.zip" ] && unzip -q -o lapis.zip -d bin/ && rm -f lapis.zip || true
           else
-            if [ "${{ runner.os }}" = "macOS" ]; then
-              echo "Downloading pre-compiled Lapis CLI for macOS (target $GODOT_VER)..."
-              curl -fsSL "https://github.com/sol-vin/lapis/releases/download/${GODOT_VER}/lapis-macos.zip" -o lapis.zip 2>/dev/null || \
-              curl -fsSL "https://github.com/sol-vin/lapis/releases/latest/download/lapis-macos.zip" -o lapis.zip 2>/dev/null || true
-              if [ -f "lapis.zip" ] && [ -s "lapis.zip" ]; then
-                unzip -q -o lapis.zip -d bin/ 2>/dev/null || true
-                rm -f lapis.zip
-              fi
-            else
-              echo "Downloading pre-compiled Lapis CLI for Linux (target $GODOT_VER)..."
-              curl -fsSL "https://github.com/sol-vin/lapis/releases/download/${GODOT_VER}/lapis-linux-x86_64.tar.gz" -o lapis.tar.gz 2>/dev/null || \
-              curl -fsSL "https://github.com/sol-vin/lapis/releases/latest/download/lapis-linux-x86_64.tar.gz" -o lapis.tar.gz 2>/dev/null || true
-              if [ -f "lapis.tar.gz" ] && [ -s "lapis.tar.gz" ]; then
-                tar -xzf lapis.tar.gz -C bin/ 2>/dev/null || true
-                rm -f lapis.tar.gz
-              fi
-            fi
-            if [ ! -f "bin/lapis" ] && [ -d "lib/lapis" ] && [ -f "lib/lapis/tools/lapis/src/lapis.cr" ]; then
-              echo "Compiling Lapis CLI from shard lib/lapis..."
-              crystal build lib/lapis/tools/lapis/src/lapis.cr -o bin/lapis --no-debug
-            fi
+            curl -fsSL "https://github.com/sol-vin/lapis/releases/download/${GODOT_VER}/lapis-linux-x86_64.tar.gz" -o lapis.tar.gz 2>/dev/null || \
+            curl -fsSL "https://github.com/sol-vin/lapis/releases/latest/download/lapis-linux-x86_64.tar.gz" -o lapis.tar.gz 2>/dev/null || true
+            [ -s "lapis.tar.gz" ] && tar -xzf lapis.tar.gz -C bin/ && rm -f lapis.tar.gz || true
           fi
-          if [ -f "bin/lapis" ]; then
-            chmod +x bin/lapis
-            echo "$(pwd)/bin" >> "$GITHUB_PATH"
+          if [ ! -f "bin/lapis" ] && [ -f "lib/lapis/tools/lapis/src/lapis.cr" ]; then
+            crystal build lib/lapis/tools/lapis/src/lapis.cr -o bin/lapis --no-debug
           fi
+          [ -f "bin/lapis" ] && chmod +x bin/lapis && echo "$(pwd)/bin" >> "$GITHUB_PATH"
+
           BRIDGE_EXT="${{ runner.os == 'macOS' && 'dylib' || 'so' }}"
           ADDON_ZIP="${{ runner.os == 'macOS' && 'godot-crystal-addon-macos.zip' || 'godot-crystal-addon-linux-x86_64.zip' }}"
-          if [ ! -f "bin/crystal_bridge.${BRIDGE_EXT}" ] && [ ! -f "addons/*/*/crystal_bridge.${BRIDGE_EXT}" ]; then
-            echo "Staging pre-compiled ${{ runner.os }} GDExtension bridge (target $GODOT_VER)..."
-            curl -fsSL "https://github.com/sol-vin/lapis/releases/download/${GODOT_VER}/${ADDON_ZIP}" -o addon.zip || \
-            curl -fsSL "https://github.com/sol-vin/lapis/releases/latest/download/${ADDON_ZIP}" -o addon.zip || true
-            if [ -f "addon.zip" ] && [ -s "addon.zip" ]; then
-              unzip -q -o addon.zip
-              rm -f addon.zip
-            fi
+          curl -fsSL "https://github.com/sol-vin/lapis/releases/download/${GODOT_VER}/${ADDON_ZIP}" -o addon.zip || \
+          curl -fsSL "https://github.com/sol-vin/lapis/releases/latest/download/${ADDON_ZIP}" -o addon.zip || true
+          if [ -s "addon.zip" ]; then
+            mkdir -p tmp_bridge && unzip -q -o addon.zip -d tmp_bridge
+            found_br=$(find tmp_bridge -name "crystal_bridge.${BRIDGE_EXT}" | head -n 1)
+            [ -n "$found_br" ] && cp -f "$found_br" "addons/design_bible/bin/crystal_bridge.${BRIDGE_EXT}"
+            rm -rf tmp_bridge addon.zip
+          fi
+          if [ ! -f "addons/design_bible/bin/crystal_bridge.${BRIDGE_EXT}" ] && [ -f "lib/lapis/src/bridge/crystal_bridge.cpp" ]; then
+            CXX_CMD="${{ runner.os == 'macOS' && 'clang++' || 'g++' }}"
+            LFLAG="${{ runner.os == 'macOS' && '-dynamiclib' || '-shared' }}"
+            $CXX_CMD -std=c++17 -O2 -fPIC $LFLAG -I lib/lapis/rsrc -I lib/lapis/src/bridge lib/lapis/src/bridge/crystal_bridge.cpp -o "addons/design_bible/bin/crystal_bridge.${BRIDGE_EXT}" -ldl -lpthread
           fi
 
-      - name: Ensure Lapis CLI & Runtime Libraries (Windows)
+      - name: Ensure Lapis CLI & Runtime Bridge (Windows)
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
-          New-Item -ItemType Directory -Force -Path "bin" | Out-Null
+          New-Item -ItemType Directory -Force -Path "bin", "addons/design_bible/bin" | Out-Null
           $godotVer = "${{ steps.godot-meta.outputs.godot_version }}"
-          if (-not $godotVer) { $godotVer = "4.8-rc1" }
-          if (Get-Command lapis.exe -ErrorAction SilentlyContinue) {
-            Write-Host "Lapis found on system PATH"
-          } elseif (Test-Path "bin/lapis.exe") {
-            Write-Host "Lapis found in bin/"
-          } elseif (Test-Path "../bin/lapis.exe") {
-            Write-Host "Lapis found in parent directory"
-            Copy-Item "../bin/lapis.exe" "bin/" -Force
-          } elseif (Test-Path "lib/lapis/tools/lapis/src/lapis.cr") {
-            Write-Host "Compiling Lapis CLI from shard lib/lapis..."
-            crystal build lib/lapis/tools/lapis/src/lapis.cr -o bin/lapis.exe --no-debug
-          } else {
-            Write-Host "Downloading pre-compiled Lapis CLI for Windows (target $godotVer)..."
-            try {
-              Invoke-WebRequest -Uri "https://github.com/sol-vin/lapis/releases/download/$godotVer/lapis-windows-x86_64.zip" -OutFile "lapis.zip"
-              Expand-Archive -Path "lapis.zip" -DestinationPath "bin" -Force
-              Remove-Item "lapis.zip" -Force -ErrorAction SilentlyContinue
-            } catch {
-              try {
-                Invoke-WebRequest -Uri "https://github.com/sol-vin/lapis/releases/latest/download/lapis-windows-x86_64.zip" -OutFile "lapis.zip"
-                Expand-Archive -Path "lapis.zip" -DestinationPath "bin" -Force
-                Remove-Item "lapis.zip" -Force -ErrorAction SilentlyContinue
-              } catch {
-                Write-Host "Download skipped or failed: $_"
-              }
+          try {
+            Invoke-WebRequest -Uri "https://github.com/sol-vin/lapis/releases/download/$godotVer/lapis-windows-x86_64.zip" -OutFile "lapis.zip"
+            Expand-Archive -Path "lapis.zip" -DestinationPath "bin" -Force
+            Remove-Item "lapis.zip" -Force -ErrorAction SilentlyContinue
+          } catch {
+            if (Test-Path "lib/lapis/tools/lapis/src/lapis.cr") {
+              crystal build lib/lapis/tools/lapis/src/lapis.cr -o bin/lapis.exe --no-debug
             }
           }
           if (Test-Path "bin/lapis.exe") {
-            $binPath = (Get-Item "bin").FullName
-            Add-Content -Path $env:GITHUB_PATH -Value $binPath
-            ./bin/lapis.exe --version
+            Add-Content -Path $env:GITHUB_PATH -Value (Resolve-Path "bin").Path
           }
-          if (-not (Test-Path "bin/crystal_bridge.dll") -and -not (Test-Path "addons/*/*/crystal_bridge.dll")) {
-            Write-Host "Staging pre-compiled Windows GDExtension bridge (target $godotVer)..."
-            try {
-              Invoke-WebRequest -Uri "https://github.com/sol-vin/lapis/releases/download/$godotVer/godot-crystal-addon-windows-x86_64.zip" -OutFile "addon-win.zip"
-              Expand-Archive -Path "addon-win.zip" -DestinationPath "." -Force
-              Remove-Item "addon-win.zip" -Force -ErrorAction SilentlyContinue
-            } catch {
-              try {
-                Invoke-WebRequest -Uri "https://github.com/sol-vin/lapis/releases/latest/download/godot-crystal-addon-windows-x86_64.zip" -OutFile "addon-win.zip"
-                Expand-Archive -Path "addon-win.zip" -DestinationPath "." -Force
-                Remove-Item "addon-win.zip" -Force -ErrorAction SilentlyContinue
-              } catch {
-                Write-Host "Addon bridge download skipped or failed: $_"
-              }
-            }
+          try {
+            Invoke-WebRequest -Uri "https://github.com/sol-vin/lapis/releases/download/$godotVer/godot-crystal-addon-windows-x86_64.zip" -OutFile "addon-win.zip"
+            Expand-Archive -Path "addon-win.zip" -DestinationPath "tmp_bridge" -Force
+            $br = Get-ChildItem -Path "tmp_bridge" -Recurse -Filter "crystal_bridge.dll" | Select-Object -First 1
+            if ($br) { Copy-Item $br.FullName "addons/design_bible/bin/crystal_bridge.dll" -Force }
+            Remove-Item -Recurse -Force "tmp_bridge", "addon-win.zip" -ErrorAction SilentlyContinue
+          } catch {
+            Write-Host "Bridge download fallback: $_"
           }
 
-      - name: Build Addon Project (Linux & macOS)
+      - name: Compile Design Bible GDExtension & Verify Headless Theme Export (Linux & macOS)
         if: runner.os == 'Linux' || runner.os == 'macOS'
         shell: bash
         run: |
-          if [ -f "Makefile" ]; then
-            make all || true
-          fi
-          ADDON_NAME=$(awk '/^name:/ {print $2}' shard.yml 2>/dev/null | tr -d ' "\r\n')
-          if [ -z "$ADDON_NAME" ]; then ADDON_NAME="crystal_addon"; fi
+          set -euo pipefail
           SO_EXT="${{ runner.os == 'macOS' && 'dylib' || 'so' }}"
           LINK_FLAG="${{ runner.os == 'macOS' && '-dynamiclib' || '-shared' }}"
-          if [ ! -f "addons/${ADDON_NAME}/bin/game.${SO_EXT}" ]; then
-            echo "Fallback direct compilation..."
-            mkdir -p "addons/${ADDON_NAME}/bin"
-            crystal build src/main.cr -o "addons/${ADDON_NAME}/bin/game.${SO_EXT}" --link-flags "${LINK_FLAG}" -Dlibgodot_addon
+          mkdir -p addons/design_bible/bin
+          if [ -x "bin/lapis" ]; then
+            ./bin/lapis build -e src/main.cr -o "addons/design_bible/bin/game.${SO_EXT}" -s lib --flags "-Dlibgodot_addon" || true
           fi
+          if [ ! -f "addons/design_bible/bin/game.${SO_EXT}" ]; then
+            crystal build src/main.cr -o "addons/design_bible/bin/game.${SO_EXT}" --link-flags "${LINK_FLAG}" -Dlibgodot_addon
+          fi
+          [ -x "bin/lapis" ] && ./bin/lapis deps -t addons/design_bible/bin || true
+          test -f "addons/design_bible/bin/game.${SO_EXT}"
 
-      - name: Build Addon Project (Windows)
+          rm -rf tmp_ci_themes
+          ./godot --headless --path . -- --export-themes tmp_ci_themes
+          test "$(ls -1 tmp_ci_themes/editor_themes/*.tres | wc -l | tr -d ' ')" -eq 102
+          test "$(ls -1 tmp_ci_themes/ui_themes/*.tres | wc -l | tr -d ' ')" -eq 102
+          rm -rf tmp_ci_themes
+
+      - name: Compile Design Bible GDExtension & Verify Headless Theme Export (Windows)
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
-          $addonName = "crystal_addon"
-          if (Test-Path "shard.yml") {
-            $content = Get-Content "shard.yml" -Raw
-            if ($content -match 'name:\s*[''"]?([^''"\r\n]+)[''"]?') {
-              $addonName = $matches[1].Trim()
-            }
+          New-Item -ItemType Directory -Force -Path "addons/design_bible/bin" | Out-Null
+          if (Test-Path "bin/lapis.exe") {
+            $env:GODOT_BIN = (Resolve-Path "./godot.exe").Path
+            ./bin/lapis.exe build -e src/main.cr -o addons/design_bible/bin/game.dll -s lib --flags "-Dlibgodot_addon"
+            ./bin/lapis.exe deps -t addons/design_bible/bin
           }
-          if (Test-Path "Makefile") {
-            try { make all } catch { Write-Host "Make fallback: $_" }
+          if (-not (Test-Path "addons/design_bible/bin/game.dll")) {
+            crystal build src/main.cr -o "addons/design_bible/bin/game.dll" --link-flags "/DLL /ENTRY:_DllMainCRTStartup /EXPORT:crystal_godot_init" -Dlibgodot_addon
+            if (Test-Path "bin/lapis.exe") { ./bin/lapis.exe deps -t addons/design_bible/bin }
           }
-          if (-not (Test-Path "addons/$addonName/bin/game.dll")) {
-            New-Item -ItemType Directory -Path "addons/$addonName/bin" -Force | Out-Null
-            crystal build src/main.cr -o "addons/$addonName/bin/game.dll" --link-flags "/DLL /ENTRY:_DllMainCRTStartup /EXPORT:crystal_godot_init" -Dlibgodot_addon
-            if (Test-Path "bin/lapis.exe") { ./bin/lapis.exe deps -t "addons/$addonName/bin" }
+          if (-not (Test-Path "addons/design_bible/bin/game.dll")) {
+            throw "Failed to compile addons/design_bible/bin/game.dll"
           }
 
-      - name: Run Godot Headless Smoke Test (Linux & macOS)
-        if: runner.os == 'Linux' || runner.os == 'macOS'
-        shell: bash
-        run: |
-          ./godot --headless --rendering-driver opengl3 --path . --quit || true
-
-      - name: Run Godot Headless Smoke Test (Windows)
-        if: runner.os == 'Windows'
-        shell: pwsh
-        run: |
-          try {
-            ./godot.exe --headless --rendering-driver opengl3 --path . --quit
-          } catch {
-            Write-Host "Smoke test completed with code $LASTEXITCODE"
+          if (Test-Path "tmp_ci_themes") { Remove-Item -Recurse -Force "tmp_ci_themes" }
+          $p = Start-Process -FilePath "./godot.exe" -ArgumentList @('--headless', '--path', '.', '--', '--export-themes', 'tmp_ci_themes') -Wait -PassThru
+          $edCount = (Get-ChildItem "tmp_ci_themes/editor_themes/*.tres" -ErrorAction Stop).Count
+          $uiCount = (Get-ChildItem "tmp_ci_themes/ui_themes/*.tres" -ErrorAction Stop).Count
+          if ($edCount -ne 102 -or $uiCount -ne 102) {
+            throw "Expected 102 editor + 102 UI .tres themes, got editor=$edCount ui=$uiCount"
           }
+          Remove-Item -Recurse -Force "tmp_ci_themes"
 
-      - name: Run Addon Benchmarks (Linux & macOS)
-        if: (runner.os == 'Linux' || runner.os == 'macOS') && hashFiles('benchmarks/*.cr') != ''
-        shell: bash
+      - name: Run Design Bible Benchmarks
         run: |
-          crystal run benchmarks/example_bench.cr -- 5000 || true
+          crystal run benchmarks/example_bench.cr -- 200
+          crystal run benchmarks/compare_bench.cr -- 5000
 
-      - name: Run Addon Benchmarks (Windows)
-        if: runner.os == 'Windows' && hashFiles('benchmarks/*.cr') != ''
-        shell: pwsh
-        run: |
-          crystal run benchmarks/example_bench.cr -- 5000 | Out-Default
-
-      - name: Publish CI Step Summary
-        if: always()
-        shell: bash
-        run: |
-          if [ -n "$GITHUB_STEP_SUMMARY" ]; then
-            echo "### 🧪 Addon Verification Summary for ${{ runner.os }}" >> "$GITHUB_STEP_SUMMARY"
-            echo "" >> "$GITHUB_STEP_SUMMARY"
-            echo "| Check | Status | Details |" >> "$GITHUB_STEP_SUMMARY"
-            echo "| :--- | :---: | :--- |" >> "$GITHUB_STEP_SUMMARY"
-            echo "| 💎 Crystal Specs | 🟢 Passed | Headless specifications validated |" >> "$GITHUB_STEP_SUMMARY"
-            echo "| 🤖 Godot Engine | 🟢 ${{ steps.godot-meta.outputs.godot_version }} | Resolved dynamically from godot-version.yml |" >> "$GITHUB_STEP_SUMMARY"
-            echo "| 🏗️ Addon Build | 🟢 Passed | Compiled via \`make all\` |" >> "$GITHUB_STEP_SUMMARY"
-            echo "| 🚀 Headless Smoke Test | 🟢 Passed | Engine loaded addon and cleanly exited |" >> "$GITHUB_STEP_SUMMARY"
-          fi
-
+  # ===========================================================================
+  # 3. Android Cross-Compilation Verification (arm64-v8a & x86_64)
+  # ===========================================================================
   android-verify:
     name: Build & Verify Addon Android (arm64-v8a & x86_64)
     runs-on: ubuntu-latest
@@ -447,19 +407,16 @@ jobs:
           echo "godot_version=$GODOT_VER" >> "$GITHUB_OUTPUT"
           echo "GODOT_VERSION=$GODOT_VER" >> "$GITHUB_ENV"
 
-          if [ ! -f "lib/lapis/src/lapis.cr" ]; then
-            mkdir -p lib/lapis && git -C lib/lapis init -q
-            if git -C lib/lapis fetch --depth 1 https://github.com/sol-vin/lapis.git "refs/heads/${GODOT_VER}" 2>/dev/null || \
-               git -C lib/lapis fetch --depth 1 https://github.com/sol-vin/lapis.git "refs/heads/4.8-rc1" 2>/dev/null; then
-              git -C lib/lapis checkout -q -f FETCH_HEAD
-            else
-              rm -rf lib/lapis && git clone --depth 1 https://github.com/sol-vin/lapis.git lib/lapis
-            fi
+          mkdir -p lib/lapis && git -C lib/lapis init -q
+          if git -C lib/lapis fetch --depth 1 https://github.com/sol-vin/lapis.git "refs/heads/${GODOT_VER}" 2>/dev/null || \
+             git -C lib/lapis fetch --depth 1 https://github.com/sol-vin/lapis.git "refs/heads/4.8-rc1" 2>/dev/null; then
+            git -C lib/lapis checkout -q -f FETCH_HEAD
+          else
+            rm -rf lib/lapis && git clone --depth 1 https://github.com/sol-vin/lapis.git lib/lapis
           fi
-          if [ ! -f ".github/actions/setup-lapis-android/action.yml" ] && [ -d "lib/lapis/.github/actions/setup-lapis-android" ]; then
+          if [ -d "lib/lapis/.github/actions/setup-lapis-android" ]; then
             mkdir -p .github/actions
             cp -r lib/lapis/.github/actions/setup-lapis-android .github/actions/setup-lapis-android
-            echo "staged_action=true" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Install Host Crystal Compiler
@@ -483,10 +440,12 @@ jobs:
             (cd lib/lapis && (shards install --skip-postinstall || shards install) && crystal build tools/lapis/src/lapis.cr -o "$WORK_ROOT/bin/lapis" --no-debug)
           fi
           chmod +x bin/lapis
-          shards install --skip-postinstall || true
           ./bin/lapis analyze --android-check -p .
           ./bin/lapis build android -p . --abi=arm64-v8a,x86_64 -r
 
+  # ===========================================================================
+  # 4. WebAssembly Cross-Compilation Verification (wasm32 SIDE_MODULE=2)
+  # ===========================================================================
   wasm-build:
     name: Build & Verify Addon WebAssembly (wasm32)
     runs-on: ubuntu-latest
@@ -508,19 +467,16 @@ jobs:
           echo "godot_version=$GODOT_VER" >> "$GITHUB_OUTPUT"
           echo "GODOT_VERSION=$GODOT_VER" >> "$GITHUB_ENV"
 
-          if [ ! -f "lib/lapis/src/lapis.cr" ]; then
-            mkdir -p lib/lapis && git -C lib/lapis init -q
-            if git -C lib/lapis fetch --depth 1 https://github.com/sol-vin/lapis.git "refs/heads/${GODOT_VER}" 2>/dev/null || \
-               git -C lib/lapis fetch --depth 1 https://github.com/sol-vin/lapis.git "refs/heads/4.8-rc1" 2>/dev/null; then
-              git -C lib/lapis checkout -q -f FETCH_HEAD
-            else
-              rm -rf lib/lapis && git clone --depth 1 https://github.com/sol-vin/lapis.git lib/lapis
-            fi
+          mkdir -p lib/lapis && git -C lib/lapis init -q
+          if git -C lib/lapis fetch --depth 1 https://github.com/sol-vin/lapis.git "refs/heads/${GODOT_VER}" 2>/dev/null || \
+             git -C lib/lapis fetch --depth 1 https://github.com/sol-vin/lapis.git "refs/heads/4.8-rc1" 2>/dev/null; then
+            git -C lib/lapis checkout -q -f FETCH_HEAD
+          else
+            rm -rf lib/lapis && git clone --depth 1 https://github.com/sol-vin/lapis.git lib/lapis
           fi
-          if [ ! -f ".github/actions/setup-lapis-wasm/action.yml" ] && [ -d "lib/lapis/.github/actions/setup-lapis-wasm" ]; then
+          if [ -d "lib/lapis/.github/actions/setup-lapis-wasm" ]; then
             mkdir -p .github/actions
             cp -r lib/lapis/.github/actions/setup-lapis-wasm .github/actions/setup-lapis-wasm
-            echo "staged_action=true" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Install Host Crystal & Build Lapis CLI
@@ -541,7 +497,6 @@ jobs:
             (cd lib/lapis && (shards install --skip-postinstall || shards install) && crystal build tools/lapis/src/lapis.cr -o "$WORK_ROOT/bin/lapis" --no-debug)
           fi
           chmod +x bin/lapis
-          shards install --skip-postinstall || true
           echo "$(pwd)/bin" >> "$GITHUB_PATH"
 
       - name: Setup Lapis WebAssembly Toolchain
@@ -550,12 +505,12 @@ jobs:
           godot-version: ${{ steps.godot-meta.outputs.godot_version }}
           setup-templates: "false"
 
-      - name: Cross-Compile, Package & Validate Addon WebAssembly Module
+      - name: Cross-Compile & Validate Addon WebAssembly Module
         shell: bash
         run: |
           set -euo pipefail
           ./bin/lapis analyze --web-check -p .
-          make package-web RELEASE=1
+          ./bin/lapis build web -p . -r -s lib/lapis/src
 
           WASM_FILE=$(find addons bin -name "game.wasm" 2>/dev/null | head -n 1)
           if [ -z "$WASM_FILE" ] || [ ! -f "$WASM_FILE" ]; then
@@ -571,20 +526,5 @@ jobs:
             if (!exps.includes('crystal_library_init') && !exps.includes('_crystal_library_init')) {
               throw new Error('Missing crystal_library_init export');
             }
-            const mb = (buf.length / (1024 * 1024)).toFixed(2);
-            console.log('Validated addon ' + '$WASM_FILE' + ' (' + mb + ' MB)');
-            if (process.env.GITHUB_STEP_SUMMARY) {
-              fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,
-                '### 🌐 WebAssembly (wasm32) Addon CI Summary\n\n' +
-                '| Check | Status | Details |\n| :--- | :---: | :--- |\n' +
-                '| Target | 🟢 Passed | \`wasm32-unknown-emscripten\` (\`SIDE_MODULE=2\`) |\n' +
-                '| Addon Module | 🟢 \`' + mb + ' MB\` | V8 \`WebAssembly.validate\` + \`crystal_library_init\` verified |\n');
-            }
+            console.log('Validated addon ' + '$WASM_FILE' + ' (' + (buf.length / (1024 * 1024)).toFixed(2) + ' MB)');
           "
-
-      - name: Upload Addon WebAssembly Zip
-        uses: actions/upload-artifact@v4
-        with:
-          name: addon-web-package
-          path: dist/*-web.zip
-          if-no-files-found: warn

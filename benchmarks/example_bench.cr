@@ -1,25 +1,26 @@
-# =============================================================================
-# Addon Custom Benchmark Example (Crystal)
-# =============================================================================
-
 require "lapis"
+require "../src/design_bible/core/palette_data"
 
-count = (ARGV[0]? || "20000").to_i
+count = (ARGV[0]? || "500").to_i
 
-Lapis::Benchmark.register("AddonNodeProcessing", category: Lapis::Benchmark::Category::Engine, description: "Addon node lifecycle iteration") do |iter|
+Lapis::Benchmark.register("SolvinPaletteParsing", category: Lapis::Benchmark::Category::Engine, description: "Parse and validate 102 sol.vin palettes from baked SSOT JSON") do |iter|
   start_time = Time.instant
-  sum = 0
-  count.times do |i|
-    sum += (i * 3) % 17
+  total_colors = 0
+  (count // 50).clamp(1, 500).times do
+    recs = DesignBible::Core::PaletteData.parse_all
+    recs.each do |r|
+      rgba = DesignBible::Core::PaletteData.hex_to_rgba_u8(r.bg_window)
+      total_colors += rgba[0].to_i
+    end
   end
   elapsed = (Time.instant - start_time).total_milliseconds
 
   Lapis::Benchmark.report_elapsed_ms(elapsed)
-  Lapis::Benchmark.report_metric("sum", sum.to_f64)
+  Lapis::Benchmark.report_metric("decoded_channels", total_colors.to_f64)
 
   if iter == 0
-    puts "AddonNodeProcessing #{count} iterations: #{sum}"
-    puts "METRIC: sum=#{sum}"
+    puts "SolvinPaletteParsing: decoded=#{total_colors} in #{elapsed.round(2)} ms"
+    puts "METRIC: decoded_channels=#{total_colors}"
     puts "ELAPSED_MS: #{elapsed.round(2)}"
   end
 end

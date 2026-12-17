@@ -1,31 +1,58 @@
 param(
   [string]$Palette = 'warm_paper',
   [string]$EditorSettingsPath = "$env:APPDATA\Godot\editor_settings-4.8.tres",
-  [string]$RepoRoot = (Split-Path -Parent $PSScriptRoot)
+  [string]$RepoRoot = ''
 )
 $ErrorActionPreference = 'Stop'
 
-$palJsonPath = Join-Path $RepoRoot 'dist\palettes.json'
+# Auto-detect whether running from unzipped release bundle (./editor_themes) or full repository (../dist/godot/editor_themes)
+$scriptDir = $PSScriptRoot
+if ([string]::IsNullOrWhiteSpace($RepoRoot)) {
+  if (Test-Path (Join-Path $scriptDir 'palettes.json')) {
+    $RepoRoot = $scriptDir
+  } else {
+    $RepoRoot = Split-Path -Parent $scriptDir
+  }
+}
+
+$palJsonPath = if (Test-Path (Join-Path $RepoRoot 'palettes.json')) {
+  Join-Path $RepoRoot 'palettes.json'
+} else {
+  Join-Path $RepoRoot 'dist\palettes.json'
+}
+
 if (-not (Test-Path $palJsonPath)) {
-  & (Join-Path $PSScriptRoot 'build-tokens.ps1') -RepoRoot $RepoRoot
+  $buildScript = Join-Path $scriptDir 'build-tokens.ps1'
+  if (Test-Path $buildScript) {
+    & $buildScript -RepoRoot $RepoRoot
+  } else {
+    throw "palettes.json not found at $palJsonPath"
+  }
 }
 
 $palettes = Get-Content $palJsonPath -Raw | ConvertFrom-Json
 $chosen = $palettes | Where-Object { $_.id -eq $Palette -or $_.name -eq $Palette } | Select-Object -First 1
 if (-not $chosen) {
-  throw "Palette '$Palette' not found in dist/palettes.json (102 available)."
+  throw "Palette '$Palette' not found in palettes.json (102 available)."
 }
 
-$tresPath = (Join-Path $RepoRoot "dist\godot\editor_themes\solvin_editor_$($chosen.id).tres") -replace '\\','/'
-if (-not (Test-Path $tresPath)) {
-  throw "Editor .tres theme not found at $tresPath. Build & export themes first."
+$bundleTres = Join-Path $RepoRoot "editor_themes\solvin_editor_$($chosen.id).tres"
+$repoTres = Join-Path $RepoRoot "dist\godot\editor_themes\solvin_editor_$($chosen.id).tres"
+$rawTresPath = if (Test-Path $bundleTres) { $bundleTres } else { $repoTres }
+if (-not (Test-Path $rawTresPath)) {
+  throw "Editor .tres theme not found at $rawTresPath."
 }
+$tresPath = ([System.IO.Path]::GetFullPath($rawTresPath)) -replace '\\','/'
+
+$bundleFonts = Join-Path $RepoRoot 'fonts'
+$repoFonts = Join-Path $RepoRoot 'addons\design_bible\rsrc\fonts'
+$rawFontsDir = if (Test-Path $bundleFonts) { $bundleFonts } else { $repoFonts }
+$fontsDir = ([System.IO.Path]::GetFullPath($rawFontsDir)) -replace '\\','/'
 
 if (-not (Test-Path $EditorSettingsPath)) {
   throw "Godot 4.8 EditorSettings file not found at $EditorSettingsPath"
 }
 
-# 1. Timestamped non-destructive backup (keep first pristine backup + latest backup)
 $pristineBackup = "$EditorSettingsPath.solvin_original.bak"
 if (-not (Test-Path $pristineBackup)) {
   Copy-Item $EditorSettingsPath $pristineBackup -Force
@@ -46,7 +73,6 @@ function ConvertTo-GodotColor([string]$hex, [double]$alpha = 1.0) {
   return "Color($r, $g, $b, $a)"
 }
 
-$fontsDir = (Join-Path $RepoRoot 'addons\design_bible\rsrc\fonts') -replace '\\','/'
 $contrast = if ($chosen.is_dark) { '0.25' } else { '-0.2' }
 
 $desiredSettings = [ordered]@{

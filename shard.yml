@@ -1,12 +1,18 @@
 name: design_bible
-version: 0.1.0
+version: 0.1.2
 authors:
   - Ian Rash <redcodefinal@gmail.com>
+description: Canonical sol.vin Retro OS Design Bible SSOT (102 palettes, Web CSS/HTML/JS design system, Lapis Godot 4.8 UI nodes/plugin, and Godot 4.8 Editor themes)
 license: MIT
 
 dependencies:
   lapis:
     path: lib/lapis
+
+development_dependencies:
+  carbon:
+    github: sol-vin/carbon
+    branch: main
 
 # Addons installed via 'lapis install addon <spec>' will be tracked here.
 addons: {}
@@ -14,3 +20,5 @@ addons: {}
 targets:
   addon:
     main: src/main.cr
+  carbon:
+    main: lib/carbon/src/carbon/cli.cr

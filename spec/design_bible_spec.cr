@@ -43,18 +43,27 @@ describe "DesignBible::Core SSOT" do
     PaletteData.license_badge_hex(vamp, "Non-Commercial")[1].should eq("#fda4af")
   end
 
-  it "generates balanced CSS bundles, FontAwesome SVG assets, and interactive HTML showcase with zero emojis" do
+  it "generates balanced full & minified CSS bundles, tokens.css, FontAwesome SVGs, and interactive HTML showcase" do
     repo_root = Path.new(__DIR__, "..").expand.to_s
     bundle_css_path = File.join(repo_root, "dist", "solvin.css")
+    min_css_path = File.join(repo_root, "dist", "solvin.min.css")
+    tokens_css_path = File.join(repo_root, "dist", "tokens.css")
+    pal_json_path = File.join(repo_root, "dist", "palettes.json")
+
     File.exists?(bundle_css_path).should be_true
+    File.exists?(min_css_path).should be_true
+    File.exists?(tokens_css_path).should be_true
+    File.exists?(pal_json_path).should be_true
 
     css = File.read(bundle_css_path)
-    open_braces = css.count('{')
-    close_braces = css.count('}')
-    open_braces.should eq(close_braces)
-    open_braces.should be > 140
+    min_css = File.read(min_css_path)
+    css.count('{').should eq(css.count('}'))
+    min_css.count('{').should eq(min_css.count('}'))
+    min_css.bytesize.should be < css.bytesize
+    css.count('{').should be > 140
     css.includes?("[data-palette=\"warm_paper\"]").should be_true
     css.includes?("[data-palette=\"vampire_count\"]").should be_true
+    min_css.includes?("[data-palette=\"warm_paper\"]").should be_true
 
     icons_dir = File.join(repo_root, "addons", "design_bible", "rsrc", "icons")
     Dir.children(icons_dir).count(&.ends_with?(".svg")).should be >= 100
@@ -67,5 +76,21 @@ describe "DesignBible::Core SSOT" do
     html = File.read(html_path)
     html.includes?("SolvinWindowManager.init").should be_true
     html.includes?("PaletteEngine.init").should be_true
+  end
+
+  it "includes all 102 Godot Editor .tres themes and 102 Game UI .tres themes" do
+    repo_root = Path.new(__DIR__, "..").expand.to_s
+    ed_dir = File.join(repo_root, "dist", "godot", "editor_themes")
+    ui_dir = File.join(repo_root, "dist", "godot", "ui_themes")
+    Dir.exists?(ed_dir).should be_true
+    Dir.exists?(ui_dir).should be_true
+
+    ed_files = Dir.children(ed_dir).select(&.ends_with?(".tres"))
+    ui_files = Dir.children(ui_dir).select(&.ends_with?(".tres"))
+    ed_files.size.should eq(102)
+    ui_files.size.should eq(102)
+
+    File.read(File.join(ed_dir, "solvin_editor_warm_paper.tres")).starts_with?("[gd_resource type=\"Theme\"").should be_true
+    File.read(File.join(ui_dir, "solvin_ui_warm_paper.tres")).starts_with?("[gd_resource type=\"Theme\"").should be_true
   end
 end
