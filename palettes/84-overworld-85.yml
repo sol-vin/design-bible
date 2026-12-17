@@ -1,0 +1,36 @@
+﻿---
+id: overworld_85
+name: Overworld 85
+colors:
+  sky_blue: "#5c94fc"
+  deep_sky: "#3f78e0"
+  mario_red: "#e52521"
+  block_gold: "#fcd116"
+  pipe_green: "#00a800"
+  cloud_white: "#ffffff"
+  brick_brown: "#b84418"
+  shadow_blue: "#28509e"
+variables:
+  bg_color: sky_blue
+  bg_window: deep_sky
+  text_color: cloud_white
+  link_color: block_gold
+  text_dim: cloud_white
+  border_color: cloud_white
+  border_active: block_gold
+  accent_color: block_gold
+  shadow_color: shadow_blue
+  accent_secondary: mario_red
+  accent_tertiary: pipe_green
+  accent_quaternary: brick_brown
+  cube: cloud_white
+  cube_hover: block_gold
+  resume_job_role: block_gold
+  resume_job_company: pipe_green
+  resume_job_meta: cloud_white
+  resume_skill_bg: mario_red
+  resume_skill_text: cloud_white
+  resume_badge_bg: block_gold
+  resume_badge_text: brick_brown
+  filter_start_color: shadow_blue
+  filter_end_color: cloud_white

@@ -1,0 +1,37 @@
+---
+id: mineshaft
+name: Mineshaft
+colors:
+  deepslate: "#141316"
+  cobblestone_dark: "#1e1e24"
+  quartz_white: "#f0f2f5"
+  diamond_cyan: "#38e6d2"
+  redstone_red: "#ff3333"
+  grass_green: "#5b8731"
+  torch_gold: "#f5a623"
+  stone_dim: "#9aa0a6"
+  void_black: "#0b0a0d"
+variables:
+  bg_color: deepslate
+  bg_window: cobblestone_dark
+  text_color: quartz_white
+  link_color: diamond_cyan
+  text_dim: stone_dim
+  border_color: diamond_cyan
+  border_active: torch_gold
+  accent_color: diamond_cyan
+  shadow_color: void_black
+  accent_secondary: redstone_red
+  accent_tertiary: torch_gold
+  accent_quaternary: grass_green
+  cube: quartz_white
+  cube_hover: diamond_cyan
+  resume_job_role: torch_gold
+  resume_job_company: diamond_cyan
+  resume_job_meta: stone_dim
+  resume_skill_bg: cobblestone_dark
+  resume_skill_text: diamond_cyan
+  resume_badge_bg: redstone_red
+  resume_badge_text: quartz_white
+  filter_start_color: void_black
+  filter_end_color: quartz_white

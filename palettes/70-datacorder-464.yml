@@ -1,0 +1,36 @@
+﻿---
+id: datacorder_464
+name: Datacorder 464
+colors:
+  cpc_charcoal: "#26282e"
+  cpc_panel: "#1c1d22"
+  text_white: "#f4f4f7"
+  rec_red: "#c0392b"
+  play_green: "#27ae60"
+  pause_blue: "#2980b9"
+  stop_yellow: "#f39c12"
+  dim_cpc: "#6c727d"
+variables:
+  bg_color: cpc_charcoal
+  bg_window: cpc_panel
+  text_color: text_white
+  link_color: play_green
+  text_dim: dim_cpc
+  border_color: rec_red
+  border_active: play_green
+  accent_color: rec_red
+  shadow_color: cpc_panel
+  accent_secondary: play_green
+  accent_tertiary: pause_blue
+  accent_quaternary: stop_yellow
+  cube: text_white
+  cube_hover: play_green
+  resume_job_role: stop_yellow
+  resume_job_company: play_green
+  resume_job_meta: dim_cpc
+  resume_skill_bg: rec_red
+  resume_skill_text: text_white
+  resume_badge_bg: pause_blue
+  resume_badge_text: text_white
+  filter_start_color: cpc_panel
+  filter_end_color: text_white

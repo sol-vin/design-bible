@@ -1,0 +1,36 @@
+---
+id: playbox
+name: Playbox
+colors:
+  dark_purple: "#2d224b"
+  purple: "#563f91"
+  white: "#ffffff"
+  light_violet: "#b0a4d0"
+  green: "#22c55e"
+  violet: "#8b75c8"
+  red: "#ef4444"
+  deep_purple: "#19122c"
+variables:
+  bg_color: dark_purple
+  bg_window: purple
+  text_color: white
+  link_color: green
+  text_dim: light_violet
+  border_color: violet
+  border_active: green
+  accent_color: red
+  shadow_color: deep_purple
+  accent_secondary: green
+  accent_tertiary: red
+  accent_quaternary: violet
+  cube: white
+  cube_hover: green
+  resume_job_role: red
+  resume_job_company: green
+  resume_job_meta: light_violet
+  resume_skill_bg: green
+  resume_skill_text: dark_purple
+  resume_badge_bg: red
+  resume_badge_text: white
+  filter_start_color: dark_purple
+  filter_end_color: white

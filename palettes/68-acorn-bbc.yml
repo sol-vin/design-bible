@@ -1,0 +1,35 @@
+﻿---
+id: acorn_bbc
+name: Acorn BBC
+colors:
+  biscuit_cream: "#ded6c4"
+  chassis_panel: "#cfc5af"
+  umber_dark: "#2b221a"
+  function_red: "#e62b1e"
+  crt_green: "#00e676"
+  dim_umber: "#6b5847"
+  light_ivory: "#f7f4ec"
+variables:
+  bg_color: biscuit_cream
+  bg_window: biscuit_cream
+  text_color: umber_dark
+  link_color: function_red
+  text_dim: dim_umber
+  border_color: umber_dark
+  border_active: function_red
+  accent_color: function_red
+  shadow_color: umber_dark
+  accent_secondary: crt_green
+  accent_tertiary: function_red
+  accent_quaternary: dim_umber
+  cube: umber_dark
+  cube_hover: function_red
+  resume_job_role: function_red
+  resume_job_company: crt_green
+  resume_job_meta: dim_umber
+  resume_skill_bg: umber_dark
+  resume_skill_text: biscuit_cream
+  resume_badge_bg: function_red
+  resume_badge_text: light_ivory
+  filter_start_color: umber_dark
+  filter_end_color: biscuit_cream

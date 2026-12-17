@@ -1,0 +1,35 @@
+﻿---
+id: bento_pad
+name: Bento Pad
+colors:
+  raven_black: "#141416"
+  raven_panel: "#1e1e24"
+  trackpoint_red: "#e00000"
+  enter_blue: "#0066cc"
+  key_white: "#e6e6e6"
+  led_green: "#43a047"
+  dim_grey: "#737373"
+variables:
+  bg_color: raven_black
+  bg_window: raven_panel
+  text_color: key_white
+  link_color: trackpoint_red
+  text_dim: dim_grey
+  border_color: trackpoint_red
+  border_active: enter_blue
+  accent_color: trackpoint_red
+  shadow_color: raven_black
+  accent_secondary: enter_blue
+  accent_tertiary: led_green
+  accent_quaternary: dim_grey
+  cube: key_white
+  cube_hover: trackpoint_red
+  resume_job_role: trackpoint_red
+  resume_job_company: enter_blue
+  resume_job_meta: dim_grey
+  resume_skill_bg: enter_blue
+  resume_skill_text: key_white
+  resume_badge_bg: trackpoint_red
+  resume_badge_text: key_white
+  filter_start_color: raven_black
+  filter_end_color: key_white

@@ -1,0 +1,170 @@
+/* ==========================================================================
+ * sol.vin Design Bible — Brutalist Buttons, Palette Trigger & Tab Controls
+ * ========================================================================== */
+
+.solvin-btn,
+.export-btn,
+.palette-swap-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.38rem;
+  background: var(--bg-window);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  padding: 0.34rem 0.72rem;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-decoration: none !important;
+  box-shadow: 2px 2px 0px var(--shadow-color);
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+  transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease, transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.palette-swap-btn {
+  box-shadow: 3px 3px 0px var(--shadow-color);
+  font-size: 0.82rem;
+}
+
+.solvin-btn:hover,
+.export-btn:hover,
+.palette-swap-btn:hover {
+  background: var(--border-color);
+  color: var(--bg-color);
+  border-color: var(--border-active);
+  box-shadow: 2px 2px 0px var(--border-active);
+}
+
+.palette-swap-btn:hover {
+  box-shadow: 3px 3px 0px var(--border-active);
+}
+
+.solvin-btn:active,
+.export-btn:active,
+.palette-swap-btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0px var(--border-active);
+}
+
+.solvin-btn.is-active,
+.solvin-btn-primary {
+  background: var(--border-color);
+  color: var(--bg-color);
+  border-color: var(--border-active);
+  box-shadow: 2px 2px 0px var(--border-active);
+}
+
+.solvin-btn-primary:hover {
+  background: var(--border-active);
+  color: var(--bg-color);
+}
+
+.solvin-btn-ghost {
+  background: transparent;
+  box-shadow: none;
+  border-color: transparent;
+}
+
+.solvin-btn-ghost:hover {
+  background: var(--surface-color);
+  color: var(--text-color);
+  border-color: var(--border-color);
+  box-shadow: none;
+}
+
+.solvin-btn-danger {
+  border-color: var(--status-danger);
+  color: var(--status-danger);
+  box-shadow: 2px 2px 0px var(--status-danger);
+}
+
+.solvin-btn-danger:hover {
+  background: var(--status-danger);
+  color: var(--bg-color);
+  border-color: var(--status-danger);
+  box-shadow: 2px 2px 0px var(--status-danger);
+}
+
+.solvin-btn-sm {
+  padding: 0.18rem 0.45rem;
+  font-size: 0.74rem;
+}
+
+.solvin-btn-lg {
+  padding: 0.52rem 1.05rem;
+  font-size: 0.9rem;
+  border-width: 2px;
+  box-shadow: 4px 4px 0px var(--shadow-color);
+}
+
+.solvin-btn:disabled,
+.solvin-btn.is-disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+  box-shadow: none;
+  pointer-events: none;
+}
+
+.md5-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  border: 1px solid var(--border-color);
+  padding: 0.1rem 0.35rem;
+  background: var(--surface-color);
+  font-family: var(--font-mono);
+}
+
+/* Navigation Bar & Tab Strip */
+.nav-bar-container {
+  margin-bottom: 1.25rem;
+  background: var(--bg-window);
+  border: 2px solid var(--border-color);
+  box-shadow: 4px 4px 0px var(--shadow-color);
+  padding: 0.55rem 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.nav-links,
+.solvin-tabs {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.nav-tab-btn {
+  background: transparent;
+  color: var(--text-color);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.8rem;
+  border: 1px solid transparent;
+  padding: 0.28rem 0.68rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  text-decoration: none !important;
+  transition: all 0.12s ease;
+}
+
+.nav-tab-btn:hover {
+  border-color: var(--border-active);
+  background: var(--surface-color);
+}
+
+.nav-tab-btn.active {
+  border-color: var(--border-color);
+  background: var(--border-color);
+  color: var(--bg-color);
+}

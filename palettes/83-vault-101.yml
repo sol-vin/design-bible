@@ -1,0 +1,35 @@
+﻿---
+id: vault_101
+name: Vault 101
+colors:
+  vault_navy: "#0c2340"
+  jumpsuit_dark: "#071526"
+  vault_gold: "#ffcc00"
+  pip_amber: "#ffb000"
+  pip_green: "#1eff00"
+  pure_white: "#f5f5f5"
+  dim_gold: "#a88700"
+variables:
+  bg_color: vault_navy
+  bg_window: jumpsuit_dark
+  text_color: vault_gold
+  link_color: pure_white
+  text_dim: dim_gold
+  border_color: vault_gold
+  border_active: pip_amber
+  accent_color: vault_gold
+  shadow_color: jumpsuit_dark
+  accent_secondary: pip_green
+  accent_tertiary: pip_amber
+  accent_quaternary: dim_gold
+  cube: vault_gold
+  cube_hover: pure_white
+  resume_job_role: vault_gold
+  resume_job_company: pip_green
+  resume_job_meta: dim_gold
+  resume_skill_bg: jumpsuit_dark
+  resume_skill_text: vault_gold
+  resume_badge_bg: vault_gold
+  resume_badge_text: jumpsuit_dark
+  filter_start_color: jumpsuit_dark
+  filter_end_color: vault_gold

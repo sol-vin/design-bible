@@ -1,0 +1,34 @@
+﻿---
+id: snow_white
+name: Snow White
+colors:
+  vintage_beige: "#ded7c4"
+  chassis_card: "#cfc8b4"
+  recessed_vent: "#34312d"
+  gui_ink: "#000000"
+  paper_white: "#ffffff"
+  dither_grey: "#888888"
+variables:
+  bg_color: vintage_beige
+  bg_window: paper_white
+  text_color: gui_ink
+  link_color: recessed_vent
+  text_dim: dither_grey
+  border_color: gui_ink
+  border_active: recessed_vent
+  accent_color: gui_ink
+  shadow_color: recessed_vent
+  accent_secondary: recessed_vent
+  accent_tertiary: dither_grey
+  accent_quaternary: gui_ink
+  cube: gui_ink
+  cube_hover: recessed_vent
+  resume_job_role: gui_ink
+  resume_job_company: recessed_vent
+  resume_job_meta: dither_grey
+  resume_skill_bg: gui_ink
+  resume_skill_text: paper_white
+  resume_badge_bg: recessed_vent
+  resume_badge_text: paper_white
+  filter_start_color: gui_ink
+  filter_end_color: vintage_beige

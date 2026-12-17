@@ -1,0 +1,36 @@
+---
+id: former_rain
+name: The Former Rain
+colors:
+  dark_purple: "#1b1726"
+  deep_purple: "#261e34"
+  lavender: "#e8ddf5"
+  muted_purple: "#8a7b9c"
+  bright_violet: "#c77dff"
+  violet: "#a076c5"
+  light_violet: "#d896ff"
+  black: "#100c19"
+variables:
+  bg_color: dark_purple
+  bg_window: deep_purple
+  text_color: lavender
+  link_color: bright_violet
+  text_dim: muted_purple
+  border_color: violet
+  border_active: bright_violet
+  accent_color: light_violet
+  shadow_color: black
+  accent_secondary: bright_violet
+  accent_tertiary: light_violet
+  accent_quaternary: violet
+  cube: lavender
+  cube_hover: bright_violet
+  resume_job_role: light_violet
+  resume_job_company: bright_violet
+  resume_job_meta: muted_purple
+  resume_skill_bg: bright_violet
+  resume_skill_text: dark_purple
+  resume_badge_bg: light_violet
+  resume_badge_text: dark_purple
+  filter_start_color: dark_purple
+  filter_end_color: lavender

@@ -1,0 +1,37 @@
+﻿---
+id: mega_shock
+name: Mega Shock
+colors:
+  arcade_black: "#141416"
+  cabinet_slate: "#222329"
+  neo_gold: "#d4af37"
+  button_red: "#e53935"
+  button_yellow: "#fbc02d"
+  button_green: "#43a047"
+  button_blue: "#1e88e5"
+  text_white: "#f5f5f5"
+  dim_gold: "#8f7524"
+variables:
+  bg_color: arcade_black
+  bg_window: cabinet_slate
+  text_color: text_white
+  link_color: neo_gold
+  text_dim: dim_gold
+  border_color: neo_gold
+  border_active: button_red
+  accent_color: button_red
+  shadow_color: arcade_black
+  accent_secondary: button_blue
+  accent_tertiary: button_yellow
+  accent_quaternary: button_green
+  cube: neo_gold
+  cube_hover: button_red
+  resume_job_role: neo_gold
+  resume_job_company: button_blue
+  resume_job_meta: dim_gold
+  resume_skill_bg: arcade_black
+  resume_skill_text: neo_gold
+  resume_badge_bg: button_red
+  resume_badge_text: text_white
+  filter_start_color: arcade_black
+  filter_end_color: text_white

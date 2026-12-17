@@ -1,0 +1,38 @@
+﻿---
+id: endesga_32
+name: Endesga 32
+colors:
+  edg_void: "#0d080d"
+  edg_shadow: "#1f1624"
+  edg_text: "#eef4f4"
+  edg_dim: "#756c7d"
+  edg_coral: "#f05b5b"
+  edg_blue: "#73a7c4"
+  edg_foliage: "#4fb377"
+  edg_sun: "#edd666"
+  edg_purple: "#7f4e82"
+  edg_marine: "#2b4f6e"
+variables:
+  bg_color: edg_void
+  bg_window: edg_shadow
+  text_color: edg_text
+  link_color: edg_blue
+  text_dim: edg_dim
+  border_color: edg_purple
+  border_active: edg_blue
+  accent_color: edg_sun
+  shadow_color: edg_void
+  accent_secondary: edg_foliage
+  accent_tertiary: edg_coral
+  accent_quaternary: edg_dim
+  cube: edg_text
+  cube_hover: edg_blue
+  resume_job_role: edg_sun
+  resume_job_company: edg_foliage
+  resume_job_meta: edg_dim
+  resume_skill_bg: edg_purple
+  resume_skill_text: edg_text
+  resume_badge_bg: edg_coral
+  resume_badge_text: edg_text
+  filter_start_color: edg_void
+  filter_end_color: edg_text

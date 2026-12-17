@@ -1,0 +1,34 @@
+---
+id: amigo
+name: Amigo
+colors:
+  blue: "#0055aa"
+  white: "#ffffff"
+  light_grey: "#aaaaaa"
+  orange: "#ff5500"
+  amber: "#ff9900"
+  black: "#000000"
+variables:
+  bg_color: blue
+  bg_window: blue
+  text_color: white
+  link_color: orange
+  text_dim: light_grey
+  border_color: white
+  border_active: orange
+  accent_color: amber
+  shadow_color: black
+  accent_secondary: amber
+  accent_tertiary: orange
+  accent_quaternary: light_grey
+  cube: white
+  cube_hover: orange
+  resume_job_role: amber
+  resume_job_company: orange
+  resume_job_meta: light_grey
+  resume_skill_bg: orange
+  resume_skill_text: white
+  resume_badge_bg: amber
+  resume_badge_text: black
+  filter_start_color: blue
+  filter_end_color: white

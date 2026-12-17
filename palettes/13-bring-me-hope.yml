@@ -1,0 +1,36 @@
+---
+id: bring_me_hope
+name: Bluebie
+colors:
+  navy: "#002b55"
+  deep_blue: "#003a70"
+  cyan: "#00c8ff"
+  steel_blue: "#3a7ca5"
+  light_blue: "#66e0ff"
+  blue: "#00a8e8"
+  bright_cyan: "#00e5ff"
+  dark_navy: "#00152b"
+variables:
+  bg_color: navy
+  bg_window: deep_blue
+  text_color: cyan
+  link_color: light_blue
+  text_dim: steel_blue
+  border_color: blue
+  border_active: bright_cyan
+  accent_color: bright_cyan
+  shadow_color: dark_navy
+  accent_secondary: light_blue
+  accent_tertiary: bright_cyan
+  accent_quaternary: blue
+  cube: cyan
+  cube_hover: bright_cyan
+  resume_job_role: bright_cyan
+  resume_job_company: cyan
+  resume_job_meta: steel_blue
+  resume_skill_bg: blue
+  resume_skill_text: navy
+  resume_badge_bg: bright_cyan
+  resume_badge_text: navy
+  filter_start_color: navy
+  filter_end_color: cyan

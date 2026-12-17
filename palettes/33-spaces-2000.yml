@@ -1,0 +1,38 @@
+---
+id: spaces_2000
+name: Spaces 2000
+colors:
+  light_grey: "#f0f4f8"
+  grey: "#d4d0c8"
+  black: "#000000"
+  dark_grey: "#404040"
+  navy: "#0a246a"
+  blue: "#18429c"
+  steel_blue: "#5b7b9a"
+  dark_navy: "#203858"
+  royal_blue: "#2c5aa0"
+  white: "#ffffff"
+variables:
+  bg_color: light_grey
+  bg_window: grey
+  text_color: black
+  link_color: navy
+  text_dim: dark_grey
+  border_color: royal_blue
+  border_active: blue
+  accent_color: navy
+  shadow_color: dark_navy
+  accent_secondary: blue
+  accent_tertiary: steel_blue
+  accent_quaternary: navy
+  cube: black
+  cube_hover: blue
+  resume_job_role: navy
+  resume_job_company: blue
+  resume_job_meta: dark_grey
+  resume_skill_bg: royal_blue
+  resume_skill_text: white
+  resume_badge_bg: royal_blue
+  resume_badge_text: white
+  filter_start_color: black
+  filter_end_color: light_grey

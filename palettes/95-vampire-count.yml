@@ -1,0 +1,39 @@
+﻿---
+id: vampire_count
+name: Vampire Count
+colors:
+  drac_bg: "#282a36"
+  drac_current: "#44475a"
+  drac_fg: "#f8f8f2"
+  drac_comment: "#6272a4"
+  drac_cyan: "#8be9fd"
+  drac_green: "#50fa7b"
+  drac_orange: "#ffb86c"
+  drac_pink: "#ff79c6"
+  drac_purple: "#bd93f9"
+  drac_red: "#ff5555"
+  drac_yellow: "#f1fa8c"
+variables:
+  bg_color: drac_bg
+  bg_window: drac_current
+  text_color: drac_fg
+  link_color: drac_cyan
+  text_dim: drac_comment
+  border_color: drac_purple
+  border_active: drac_pink
+  accent_color: drac_pink
+  shadow_color: drac_bg
+  accent_secondary: drac_green
+  accent_tertiary: drac_orange
+  accent_quaternary: drac_yellow
+  cube: drac_fg
+  cube_hover: drac_cyan
+  resume_job_role: drac_purple
+  resume_job_company: drac_green
+  resume_job_meta: drac_comment
+  resume_skill_bg: drac_current
+  resume_skill_text: drac_fg
+  resume_badge_bg: drac_pink
+  resume_badge_text: drac_bg
+  filter_start_color: drac_bg
+  filter_end_color: drac_fg

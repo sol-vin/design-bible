@@ -1,0 +1,35 @@
+﻿---
+id: faith
+name: Faith
+colors:
+  sterile_white: "#f8f9fa"
+  panel_card: "#eceef1"
+  runner_crimson: "#e60000"
+  skyline_cyan: "#00b4d8"
+  concrete_black: "#212529"
+  hazard_yellow: "#ffcc00"
+  dim_concrete: "#6c757d"
+variables:
+  bg_color: sterile_white
+  bg_window: sterile_white
+  text_color: concrete_black
+  link_color: runner_crimson
+  text_dim: dim_concrete
+  border_color: concrete_black
+  border_active: runner_crimson
+  accent_color: runner_crimson
+  shadow_color: concrete_black
+  accent_secondary: skyline_cyan
+  accent_tertiary: hazard_yellow
+  accent_quaternary: dim_concrete
+  cube: concrete_black
+  cube_hover: runner_crimson
+  resume_job_role: runner_crimson
+  resume_job_company: skyline_cyan
+  resume_job_meta: dim_concrete
+  resume_skill_bg: concrete_black
+  resume_skill_text: sterile_white
+  resume_badge_bg: runner_crimson
+  resume_badge_text: sterile_white
+  filter_start_color: concrete_black
+  filter_end_color: sterile_white

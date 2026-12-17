@@ -1,0 +1,36 @@
+---
+id: candy
+name: Candy
+colors:
+  blush_pink: "#fdf0f8"
+  white: "#ffffff"
+  plum: "#4a2c58"
+  mauve: "#8c6899"
+  hot_pink: "#d84b9b"
+  pastel_pink: "#e5a8d8"
+  magenta: "#b8388c"
+  lavender: "#d6b2dc"
+variables:
+  bg_color: blush_pink
+  bg_window: white
+  text_color: plum
+  link_color: hot_pink
+  text_dim: mauve
+  border_color: pastel_pink
+  border_active: hot_pink
+  accent_color: magenta
+  shadow_color: lavender
+  accent_secondary: hot_pink
+  accent_tertiary: magenta
+  accent_quaternary: pastel_pink
+  cube: plum
+  cube_hover: hot_pink
+  resume_job_role: magenta
+  resume_job_company: hot_pink
+  resume_job_meta: mauve
+  resume_skill_bg: hot_pink
+  resume_skill_text: white
+  resume_badge_bg: magenta
+  resume_badge_text: white
+  filter_start_color: plum
+  filter_end_color: blush_pink

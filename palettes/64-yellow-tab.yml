@@ -1,0 +1,36 @@
+---
+id: yellow_tab
+name: YellowTab
+colors:
+  gui_grey: "#dcdfe3"
+  gui_window: "#eef0f3"
+  steel_blue: "#234b75"
+  bold_yellow: "#ffc400"
+  border_black: "#141416"
+  be_red: "#c40000"
+  dark_slate: "#36414e"
+  pure_white: "#ffffff"
+variables:
+  bg_color: gui_grey
+  bg_window: gui_window
+  text_color: border_black
+  link_color: be_red
+  text_dim: dark_slate
+  border_color: steel_blue
+  border_active: bold_yellow
+  accent_color: steel_blue
+  shadow_color: steel_blue
+  accent_secondary: bold_yellow
+  accent_tertiary: be_red
+  accent_quaternary: dark_slate
+  cube: steel_blue
+  cube_hover: be_red
+  resume_job_role: be_red
+  resume_job_company: steel_blue
+  resume_job_meta: dark_slate
+  resume_skill_bg: bold_yellow
+  resume_skill_text: border_black
+  resume_badge_bg: be_red
+  resume_badge_text: pure_white
+  filter_start_color: steel_blue
+  filter_end_color: gui_grey

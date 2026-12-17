@@ -1,0 +1,39 @@
+﻿---
+id: tokyo_midnight
+name: Tokyo Midnight
+colors:
+  tokyo_bg: "#1a1b26"
+  tokyo_storm: "#24283b"
+  tokyo_fg: "#c0caf5"
+  tokyo_dim: "#565f89"
+  tokyo_blue: "#7aa2f7"
+  tokyo_cyan: "#7dcfff"
+  tokyo_green: "#73daca"
+  tokyo_magenta: "#bb9af7"
+  tokyo_orange: "#ff9e64"
+  tokyo_red: "#f7768e"
+  tokyo_yellow: "#e0af68"
+variables:
+  bg_color: tokyo_bg
+  bg_window: tokyo_storm
+  text_color: tokyo_fg
+  link_color: tokyo_cyan
+  text_dim: tokyo_dim
+  border_color: tokyo_blue
+  border_active: tokyo_cyan
+  accent_color: tokyo_magenta
+  shadow_color: tokyo_bg
+  accent_secondary: tokyo_green
+  accent_tertiary: tokyo_orange
+  accent_quaternary: tokyo_yellow
+  cube: tokyo_fg
+  cube_hover: tokyo_cyan
+  resume_job_role: tokyo_magenta
+  resume_job_company: tokyo_blue
+  resume_job_meta: tokyo_dim
+  resume_skill_bg: tokyo_storm
+  resume_skill_text: tokyo_fg
+  resume_badge_bg: tokyo_magenta
+  resume_badge_text: tokyo_bg
+  filter_start_color: tokyo_bg
+  filter_end_color: tokyo_fg

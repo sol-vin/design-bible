@@ -1,0 +1,37 @@
+---
+id: game_sprocket
+name: GameSprocket
+colors:
+  dark_charcoal: "#1c1e22"
+  charcoal: "#262930"
+  off_white: "#f4f6fa"
+  grey: "#767e8c"
+  blue: "#0088ff"
+  red: "#e6001a"
+  emerald: "#00c878"
+  black: "#0a0c0e"
+  white: "#ffffff"
+variables:
+  bg_color: dark_charcoal
+  bg_window: charcoal
+  text_color: off_white
+  link_color: blue
+  text_dim: grey
+  border_color: red
+  border_active: emerald
+  accent_color: blue
+  shadow_color: black
+  accent_secondary: emerald
+  accent_tertiary: blue
+  accent_quaternary: red
+  cube: off_white
+  cube_hover: emerald
+  resume_job_role: emerald
+  resume_job_company: blue
+  resume_job_meta: grey
+  resume_skill_bg: red
+  resume_skill_text: white
+  resume_badge_bg: emerald
+  resume_badge_text: black
+  filter_start_color: dark_charcoal
+  filter_end_color: off_white

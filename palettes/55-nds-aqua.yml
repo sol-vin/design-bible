@@ -1,0 +1,34 @@
+﻿---
+id: nds_aqua
+name: NDS Aqua
+colors:
+  metallic_aqua: "#008b9e"
+  abyss_cyan: "#005d6b"
+  bezel_black: "#0f1318"
+  pure_white: "#ffffff"
+  glint_cyan: "#80deea"
+  dim_cyan: "#266973"
+variables:
+  bg_color: metallic_aqua
+  bg_window: abyss_cyan
+  text_color: pure_white
+  link_color: glint_cyan
+  text_dim: glint_cyan
+  border_color: pure_white
+  border_active: glint_cyan
+  accent_color: glint_cyan
+  shadow_color: bezel_black
+  accent_secondary: pure_white
+  accent_tertiary: glint_cyan
+  accent_quaternary: dim_cyan
+  cube: pure_white
+  cube_hover: glint_cyan
+  resume_job_role: glint_cyan
+  resume_job_company: pure_white
+  resume_job_meta: glint_cyan
+  resume_skill_bg: bezel_black
+  resume_skill_text: glint_cyan
+  resume_badge_bg: glint_cyan
+  resume_badge_text: bezel_black
+  filter_start_color: bezel_black
+  filter_end_color: pure_white

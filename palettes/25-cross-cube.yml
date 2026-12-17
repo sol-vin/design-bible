@@ -1,0 +1,37 @@
+---
+id: cross_cube
+name: CrossCube
+colors:
+  black: "#121412"
+  dark_green: "#1a1d1a"
+  light_green: "#e2ece2"
+  forest_green: "#556855"
+  green: "#107c41"
+  neon_green: "#00ff2b"
+  lime: "#52b736"
+  deep_black: "#080a08"
+  white: "#ffffff"
+variables:
+  bg_color: black
+  bg_window: dark_green
+  text_color: light_green
+  link_color: green
+  text_dim: forest_green
+  border_color: green
+  border_active: neon_green
+  accent_color: lime
+  shadow_color: deep_black
+  accent_secondary: neon_green
+  accent_tertiary: lime
+  accent_quaternary: green
+  cube: light_green
+  cube_hover: neon_green
+  resume_job_role: lime
+  resume_job_company: green
+  resume_job_meta: forest_green
+  resume_skill_bg: green
+  resume_skill_text: white
+  resume_badge_bg: lime
+  resume_badge_text: black
+  filter_start_color: black
+  filter_end_color: light_green

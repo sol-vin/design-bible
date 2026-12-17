@@ -1,0 +1,44 @@
+﻿---
+id: solarized_dark
+name: Solarized Dark
+colors:
+  base03: "#002b36"
+  base02: "#073642"
+  base01: "#586e75"
+  base00: "#657b83"
+  base0: "#839496"
+  base1: "#93a1a1"
+  base2: "#eee8d5"
+  base3: "#fdf6e3"
+  yellow: "#b58900"
+  orange: "#cb4b16"
+  red: "#dc322f"
+  magenta: "#d33682"
+  violet: "#6c71c4"
+  blue: "#268bd2"
+  cyan: "#2aa198"
+  green: "#859900"
+variables:
+  bg_color: base03
+  bg_window: base02
+  text_color: base0
+  link_color: blue
+  text_dim: base01
+  border_color: base01
+  border_active: cyan
+  accent_color: yellow
+  shadow_color: base03
+  accent_secondary: cyan
+  accent_tertiary: green
+  accent_quaternary: orange
+  cube: base0
+  cube_hover: cyan
+  resume_job_role: yellow
+  resume_job_company: blue
+  resume_job_meta: base01
+  resume_skill_bg: base02
+  resume_skill_text: base0
+  resume_badge_bg: cyan
+  resume_badge_text: base03
+  filter_start_color: base03
+  filter_end_color: base0

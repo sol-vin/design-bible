@@ -1,0 +1,37 @@
+﻿---
+id: speccy_48k
+name: Speccy 48K
+colors:
+  speccy_black: "#000000"
+  speccy_card: "#141414"
+  chiclet_grey: "#d8d8d8"
+  rainbow_red: "#d80000"
+  rainbow_yellow: "#d8d800"
+  rainbow_green: "#00d800"
+  rainbow_cyan: "#00d8d8"
+  bright_white: "#ffffff"
+  dim_grey: "#666666"
+variables:
+  bg_color: speccy_black
+  bg_window: speccy_card
+  text_color: bright_white
+  link_color: rainbow_cyan
+  text_dim: dim_grey
+  border_color: rainbow_cyan
+  border_active: rainbow_yellow
+  accent_color: rainbow_red
+  shadow_color: speccy_black
+  accent_secondary: rainbow_green
+  accent_tertiary: rainbow_yellow
+  accent_quaternary: rainbow_cyan
+  cube: rainbow_cyan
+  cube_hover: rainbow_yellow
+  resume_job_role: rainbow_yellow
+  resume_job_company: rainbow_green
+  resume_job_meta: dim_grey
+  resume_skill_bg: rainbow_red
+  resume_skill_text: bright_white
+  resume_badge_bg: rainbow_cyan
+  resume_badge_text: speccy_black
+  filter_start_color: speccy_black
+  filter_end_color: bright_white

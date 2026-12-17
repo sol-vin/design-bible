@@ -1,0 +1,36 @@
+---
+id: oui
+name: Oui
+colors:
+  light_blue: "#e8ecef"
+  white: "#ffffff"
+  charcoal: "#2c3238"
+  slate: "#788490"
+  cyan: "#00a3e0"
+  bright_cyan: "#00c3ff"
+  blue: "#0095d0"
+  grey: "#c8d0d8"
+variables:
+  bg_color: light_blue
+  bg_window: white
+  text_color: charcoal
+  link_color: cyan
+  text_dim: slate
+  border_color: blue
+  border_active: bright_cyan
+  accent_color: blue
+  shadow_color: grey
+  accent_secondary: cyan
+  accent_tertiary: bright_cyan
+  accent_quaternary: slate
+  cube: charcoal
+  cube_hover: cyan
+  resume_job_role: blue
+  resume_job_company: cyan
+  resume_job_meta: slate
+  resume_skill_bg: cyan
+  resume_skill_text: white
+  resume_badge_bg: blue
+  resume_badge_text: white
+  filter_start_color: charcoal
+  filter_end_color: light_blue

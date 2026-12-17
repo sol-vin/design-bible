@@ -1,0 +1,37 @@
+---
+id: super_es
+name: Super ES
+colors:
+  light_slate: "#f0f0f5"
+  slate: "#e2e2ea"
+  dark_charcoal: "#1b1924"
+  muted_purple: "#605c70"
+  purple: "#5c439b"
+  deep_purple: "#4f3880"
+  bright_purple: "#785dba"
+  grey: "#b0b0c0"
+  white: "#ffffff"
+variables:
+  bg_color: light_slate
+  bg_window: slate
+  text_color: dark_charcoal
+  link_color: purple
+  text_dim: muted_purple
+  border_color: deep_purple
+  border_active: bright_purple
+  accent_color: deep_purple
+  shadow_color: grey
+  accent_secondary: bright_purple
+  accent_tertiary: purple
+  accent_quaternary: muted_purple
+  cube: deep_purple
+  cube_hover: purple
+  resume_job_role: deep_purple
+  resume_job_company: bright_purple
+  resume_job_meta: muted_purple
+  resume_skill_bg: bright_purple
+  resume_skill_text: white
+  resume_badge_bg: deep_purple
+  resume_badge_text: white
+  filter_start_color: dark_charcoal
+  filter_end_color: light_slate

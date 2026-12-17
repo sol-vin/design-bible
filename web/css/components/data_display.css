@@ -1,0 +1,267 @@
+/* ==========================================================================
+ * sol.vin Design Bible — Stats Strip, Badges, Callouts, Tables, Code & Modals
+ * ========================================================================== */
+
+/* Telemetry & Stats Strip */
+.stats-strip {
+  display: flex;
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  box-shadow: 2px 2px 0px var(--shadow-color);
+  padding: 0.35rem 0.8rem;
+  margin-bottom: 1.25rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.stat-chip {
+  display: inline-flex;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--status-ok);
+  display: inline-block;
+}
+
+/* Badges & License / Status Chips */
+.solvin-badge,
+.skill-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.14rem 0.48rem;
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  font-weight: 700;
+  border: 1px solid var(--border-color);
+  background: var(--surface-color);
+  color: var(--text-color);
+  white-space: nowrap;
+}
+
+.solvin-badge-ok {
+  border-color: var(--status-ok);
+  color: var(--status-ok);
+}
+
+.solvin-badge-warn {
+  border-color: var(--status-warn);
+  color: var(--status-warn);
+}
+
+.solvin-badge-danger {
+  border-color: var(--status-danger);
+  color: var(--status-danger);
+}
+
+.solvin-badge-info {
+  border-color: var(--status-info);
+  color: var(--status-info);
+}
+
+.solvin-badge-inverted {
+  background: var(--border-color);
+  color: var(--bg-color);
+}
+
+/* Callouts / Alerts */
+.solvin-callout {
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--border-active);
+  background: var(--surface-color);
+  padding: 0.75rem 0.95rem;
+  margin: 0.85rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.solvin-callout-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.solvin-callout-ok { border-left-color: var(--status-ok); }
+.solvin-callout-ok .solvin-callout-title { color: var(--status-ok); }
+
+.solvin-callout-warn { border-left-color: var(--status-warn); }
+.solvin-callout-warn .solvin-callout-title { color: var(--status-warn); }
+
+.solvin-callout-danger { border-left-color: var(--status-danger); }
+.solvin-callout-danger .solvin-callout-title { color: var(--status-danger); }
+
+/* Code Blocks */
+.code-block {
+  border: 1px solid var(--border-color);
+  background: var(--code-bg);
+  margin: 0.85rem 0;
+  overflow-x: auto;
+}
+
+.code-block pre {
+  padding: 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--text-color);
+  overflow-x: auto;
+}
+
+/* Brutalist Data Tables */
+.solvin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  border: 1px solid var(--border-color);
+}
+
+.solvin-table th {
+  background: var(--border-color);
+  color: var(--bg-color);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  text-align: left;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--border-color);
+}
+
+.solvin-table td {
+  padding: 0.45rem 0.65rem;
+  border-bottom: 1px dotted var(--border-color);
+  border-right: 1px solid var(--border-color);
+}
+
+.solvin-table tr:hover td {
+  background: var(--surface-color);
+}
+
+/* Retro Progress / Telemetry Bars */
+.retro-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+}
+
+.retro-bar-track {
+  flex: 1;
+  height: 14px;
+  background: var(--code-bg);
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+}
+
+.retro-bar-fill {
+  height: 100%;
+  background: var(--border-active);
+  transition: width 0.25s ease;
+}
+
+/* Modal Overlay & Palette Catalog Picker */
+.skill-modal-overlay,
+.solvin-modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.74);
+  z-index: 99995;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+
+.skill-modal-overlay.is-active,
+.solvin-modal-overlay.is-active {
+  display: flex;
+}
+
+.palette-picker-window {
+  width: 92%;
+  max-width: 920px;
+  max-height: 86vh;
+  margin-bottom: 0 !important;
+}
+
+.palette-modal-body {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.palette-modal-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+#palette-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+  gap: 0.65rem;
+}
+
+.palette-card-item {
+  background: var(--bg-window);
+  border: 1px solid var(--border-color);
+  box-shadow: 2px 2px 0px var(--shadow-color);
+  padding: 0.55rem 0.65rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  text-align: left;
+  transition: transform 0.08s ease, border-color 0.12s ease;
+}
+
+.palette-card-item:hover,
+.palette-card-item.is-selected {
+  border-color: var(--border-active);
+  border-width: 2px;
+  padding: calc(0.55rem - 1px) calc(0.65rem - 1px);
+}
+
+.palette-card-swatches {
+  display: flex;
+  height: 16px;
+  border: 1px solid var(--border-color);
+}
+
+.palette-card-swatches span {
+  flex: 1;
+}
+
+/* HoldClick radial progress spinner */
+.palette-hold-spinner,
+.hold-click-spinner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 999999;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s ease;
+}
+
+.palette-hold-spinner.is-visible,
+.hold-click-spinner.is-visible {
+  opacity: 1;
+  visibility: visible;
+}

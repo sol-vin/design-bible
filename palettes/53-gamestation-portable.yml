@@ -1,0 +1,35 @@
+﻿---
+id: gamestation_portable
+name: GameStationPortable
+colors:
+  piano_black: "#0c0d10"
+  bezel_dark: "#181b22"
+  xmb_cyan: "#29b6f6"
+  chrome_silver: "#c8d1dc"
+  white_glow: "#e0f7fa"
+  dim_silver: "#758294"
+  deep_black: "#050607"
+variables:
+  bg_color: piano_black
+  bg_window: bezel_dark
+  text_color: white_glow
+  link_color: xmb_cyan
+  text_dim: dim_silver
+  border_color: chrome_silver
+  border_active: xmb_cyan
+  accent_color: xmb_cyan
+  shadow_color: deep_black
+  accent_secondary: chrome_silver
+  accent_tertiary: white_glow
+  accent_quaternary: dim_silver
+  cube: chrome_silver
+  cube_hover: xmb_cyan
+  resume_job_role: xmb_cyan
+  resume_job_company: chrome_silver
+  resume_job_meta: dim_silver
+  resume_skill_bg: bezel_dark
+  resume_skill_text: xmb_cyan
+  resume_badge_bg: xmb_cyan
+  resume_badge_text: deep_black
+  filter_start_color: deep_black
+  filter_end_color: white_glow

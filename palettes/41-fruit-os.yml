@@ -1,0 +1,35 @@
+---
+id: fruit_os
+name: Fruit OS
+colors:
+  light_grey: "#d6d6d6"
+  white: "#ffffff"
+  black: "#000000"
+  dark_grey: "#555555"
+  blue: "#0000aa"
+  royal_blue: "#3333cc"
+  grey: "#888888"
+variables:
+  bg_color: light_grey
+  bg_window: white
+  text_color: black
+  link_color: blue
+  text_dim: dark_grey
+  border_color: black
+  border_active: royal_blue
+  accent_color: blue
+  shadow_color: grey
+  accent_secondary: royal_blue
+  accent_tertiary: blue
+  accent_quaternary: dark_grey
+  cube: black
+  cube_hover: royal_blue
+  resume_job_role: blue
+  resume_job_company: royal_blue
+  resume_job_meta: dark_grey
+  resume_skill_bg: blue
+  resume_skill_text: white
+  resume_badge_bg: royal_blue
+  resume_badge_text: white
+  filter_start_color: black
+  filter_end_color: light_grey

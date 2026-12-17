@@ -1,0 +1,36 @@
+﻿---
+id: rhythm_808
+name: Rhythm 808
+colors:
+  chassis_black: "#18191d"
+  chassis_slate: "#23252b"
+  cream_print: "#f5f0e1"
+  step_red: "#e02828"
+  step_orange: "#ff7700"
+  step_yellow: "#f5c400"
+  step_white: "#ede9de"
+  dim_grey: "#7a7e88"
+variables:
+  bg_color: chassis_black
+  bg_window: chassis_slate
+  text_color: cream_print
+  link_color: step_orange
+  text_dim: dim_grey
+  border_color: step_orange
+  border_active: step_yellow
+  accent_color: step_red
+  shadow_color: chassis_black
+  accent_secondary: step_yellow
+  accent_tertiary: step_red
+  accent_quaternary: step_white
+  cube: step_orange
+  cube_hover: step_yellow
+  resume_job_role: step_yellow
+  resume_job_company: step_orange
+  resume_job_meta: dim_grey
+  resume_skill_bg: step_red
+  resume_skill_text: cream_print
+  resume_badge_bg: step_orange
+  resume_badge_text: chassis_black
+  filter_start_color: chassis_black
+  filter_end_color: step_orange

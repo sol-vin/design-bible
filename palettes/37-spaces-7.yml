@@ -1,0 +1,36 @@
+---
+id: spaces_7
+name: Spaces 7
+colors:
+  light_blue: "#dce8f5"
+  white: "#ffffff"
+  navy: "#1a2b3c"
+  steel_blue: "#5a7086"
+  blue: "#0066cc"
+  royal_blue: "#3385d6"
+  bright_blue: "#00a0e9"
+  grey_blue: "#abcced"
+variables:
+  bg_color: light_blue
+  bg_window: white
+  text_color: navy
+  link_color: blue
+  text_dim: steel_blue
+  border_color: royal_blue
+  border_active: bright_blue
+  accent_color: blue
+  shadow_color: grey_blue
+  accent_secondary: bright_blue
+  accent_tertiary: royal_blue
+  accent_quaternary: blue
+  cube: navy
+  cube_hover: bright_blue
+  resume_job_role: blue
+  resume_job_company: bright_blue
+  resume_job_meta: steel_blue
+  resume_skill_bg: blue
+  resume_skill_text: white
+  resume_badge_bg: royal_blue
+  resume_badge_text: white
+  filter_start_color: navy
+  filter_end_color: light_blue

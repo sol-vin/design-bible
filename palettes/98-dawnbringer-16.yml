@@ -1,0 +1,44 @@
+﻿---
+id: dawnbringer_16
+name: DawnBringer 16
+colors:
+  void_black: "#140c1c"
+  plum_dark: "#442434"
+  midnight_indigo: "#30346d"
+  dark_grey: "#4e4a4e"
+  rust_brown: "#854c30"
+  forest_green: "#346524"
+  coral_red: "#d04648"
+  muted_gold: "#757161"
+  periwinkle: "#597dce"
+  amber_orange: "#d27d2c"
+  slate_light: "#8595a1"
+  lime_green: "#6daa2c"
+  desert_sand: "#d2aa99"
+  glacier_cyan: "#6dc2ca"
+  pale_yellow: "#dad45e"
+  off_white: "#deeed6"
+variables:
+  bg_color: void_black
+  bg_window: midnight_indigo
+  text_color: off_white
+  link_color: glacier_cyan
+  text_dim: slate_light
+  border_color: periwinkle
+  border_active: glacier_cyan
+  accent_color: pale_yellow
+  shadow_color: void_black
+  accent_secondary: lime_green
+  accent_tertiary: coral_red
+  accent_quaternary: amber_orange
+  cube: off_white
+  cube_hover: glacier_cyan
+  resume_job_role: pale_yellow
+  resume_job_company: lime_green
+  resume_job_meta: slate_light
+  resume_skill_bg: midnight_indigo
+  resume_skill_text: off_white
+  resume_badge_bg: coral_red
+  resume_badge_text: off_white
+  filter_start_color: void_black
+  filter_end_color: off_white

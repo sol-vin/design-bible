@@ -1,0 +1,38 @@
+---
+id: spaces_11
+name: Spaces 11
+colors:
+  dark_charcoal: "#18191c"
+  charcoal: "#24272c"
+  white: "#f8f9fa"
+  grey: "#8e96a0"
+  cyan: "#4cc2ff"
+  slate: "#383d44"
+  light_cyan: "#60cdff"
+  black: "#0d0e10"
+  blue: "#005fb8"
+  pure_white: "#ffffff"
+variables:
+  bg_color: dark_charcoal
+  bg_window: charcoal
+  text_color: white
+  link_color: cyan
+  text_dim: grey
+  border_color: slate
+  border_active: light_cyan
+  accent_color: cyan
+  shadow_color: black
+  accent_secondary: light_cyan
+  accent_tertiary: cyan
+  accent_quaternary: slate
+  cube: white
+  cube_hover: light_cyan
+  resume_job_role: cyan
+  resume_job_company: light_cyan
+  resume_job_meta: grey
+  resume_skill_bg: blue
+  resume_skill_text: pure_white
+  resume_badge_bg: cyan
+  resume_badge_text: black
+  filter_start_color: dark_charcoal
+  filter_end_color: white

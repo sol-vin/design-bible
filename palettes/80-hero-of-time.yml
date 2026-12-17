@@ -1,0 +1,35 @@
+﻿---
+id: hero_of_time
+name: Hero of Time
+colors:
+  woods_green: "#0e2417"
+  kokiri_dark: "#163824"
+  triforce_gold: "#ffd700"
+  master_blue: "#1565c0"
+  sheikah_cyan: "#00e5ff"
+  parchment_cream: "#f5f0db"
+  dim_sage: "#527a63"
+variables:
+  bg_color: woods_green
+  bg_window: kokiri_dark
+  text_color: parchment_cream
+  link_color: triforce_gold
+  text_dim: dim_sage
+  border_color: triforce_gold
+  border_active: sheikah_cyan
+  accent_color: triforce_gold
+  shadow_color: woods_green
+  accent_secondary: sheikah_cyan
+  accent_tertiary: master_blue
+  accent_quaternary: dim_sage
+  cube: parchment_cream
+  cube_hover: triforce_gold
+  resume_job_role: triforce_gold
+  resume_job_company: sheikah_cyan
+  resume_job_meta: dim_sage
+  resume_skill_bg: master_blue
+  resume_skill_text: parchment_cream
+  resume_badge_bg: triforce_gold
+  resume_badge_text: woods_green
+  filter_start_color: woods_green
+  filter_end_color: parchment_cream

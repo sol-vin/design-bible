@@ -1,0 +1,35 @@
+﻿---
+id: acid_303
+name: Acid 303
+colors:
+  silver_metallic: "#c2c7cc"
+  chassis_card: "#adb5bd"
+  knob_charcoal: "#26282d"
+  ruby_led: "#ff0033"
+  acid_neon: "#a6ff00"
+  deep_cut: "#0e1014"
+  dim_charcoal: "#50555e"
+variables:
+  bg_color: silver_metallic
+  bg_window: silver_metallic
+  text_color: knob_charcoal
+  link_color: ruby_led
+  text_dim: dim_charcoal
+  border_color: knob_charcoal
+  border_active: ruby_led
+  accent_color: ruby_led
+  shadow_color: knob_charcoal
+  accent_secondary: acid_neon
+  accent_tertiary: ruby_led
+  accent_quaternary: dim_charcoal
+  cube: knob_charcoal
+  cube_hover: ruby_led
+  resume_job_role: ruby_led
+  resume_job_company: knob_charcoal
+  resume_job_meta: dim_charcoal
+  resume_skill_bg: knob_charcoal
+  resume_skill_text: silver_metallic
+  resume_badge_bg: ruby_led
+  resume_badge_text: silver_metallic
+  filter_start_color: knob_charcoal
+  filter_end_color: silver_metallic

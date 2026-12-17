@@ -1,0 +1,37 @@
+---
+id: ranger
+name: Ranger
+colors:
+  dark_brown: "#1f1914"
+  espresso: "#2c241d"
+  sand: "#d4c39e"
+  tan: "#8c7355"
+  burnt_orange: "#e06d20"
+  brown: "#8c603b"
+  orange: "#e57c25"
+  black: "#120e0b"
+  cream: "#faf4e1"
+variables:
+  bg_color: dark_brown
+  bg_window: espresso
+  text_color: sand
+  link_color: burnt_orange
+  text_dim: tan
+  border_color: brown
+  border_active: orange
+  accent_color: orange
+  shadow_color: black
+  accent_secondary: burnt_orange
+  accent_tertiary: orange
+  accent_quaternary: brown
+  cube: sand
+  cube_hover: orange
+  resume_job_role: orange
+  resume_job_company: burnt_orange
+  resume_job_meta: tan
+  resume_skill_bg: orange
+  resume_skill_text: cream
+  resume_badge_bg: brown
+  resume_badge_text: cream
+  filter_start_color: dark_brown
+  filter_end_color: sand

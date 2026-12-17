@@ -1,0 +1,35 @@
+﻿---
+id: engine_16
+name: Engine 16
+colors:
+  pce_white: "#f2f4f7"
+  pce_card: "#e4e7eb"
+  pad_charcoal: "#33373d"
+  hucard_red: "#ff3b30"
+  nec_blue: "#007aff"
+  switch_grey: "#8e95a0"
+  dark_black: "#1a1a1c"
+variables:
+  bg_color: pce_white
+  bg_window: pce_card
+  text_color: pad_charcoal
+  link_color: hucard_red
+  text_dim: switch_grey
+  border_color: pad_charcoal
+  border_active: hucard_red
+  accent_color: hucard_red
+  shadow_color: pad_charcoal
+  accent_secondary: nec_blue
+  accent_tertiary: switch_grey
+  accent_quaternary: pad_charcoal
+  cube: pad_charcoal
+  cube_hover: hucard_red
+  resume_job_role: hucard_red
+  resume_job_company: nec_blue
+  resume_job_meta: switch_grey
+  resume_skill_bg: pad_charcoal
+  resume_skill_text: pce_white
+  resume_badge_bg: hucard_red
+  resume_badge_text: pce_white
+  filter_start_color: pad_charcoal
+  filter_end_color: pce_white

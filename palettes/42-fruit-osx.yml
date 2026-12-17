@@ -1,0 +1,37 @@
+---
+id: fruit_osx
+name: Fruit OSX
+colors:
+  light_grey: "#e8ecef"
+  white: "#ffffff"
+  charcoal: "#1d1d1f"
+  slate: "#6e6e73"
+  blue: "#007aff"
+  green: "#34c759"
+  orange: "#ff9500"
+  red: "#ff3b30"
+  grey: "#c0c8d0"
+variables:
+  bg_color: light_grey
+  bg_window: white
+  text_color: charcoal
+  link_color: blue
+  text_dim: slate
+  border_color: blue
+  border_active: green
+  accent_color: blue
+  shadow_color: grey
+  accent_secondary: green
+  accent_tertiary: orange
+  accent_quaternary: red
+  cube: charcoal
+  cube_hover: red
+  resume_job_role: blue
+  resume_job_company: green
+  resume_job_meta: slate
+  resume_skill_bg: blue
+  resume_skill_text: white
+  resume_badge_bg: green
+  resume_badge_text: white
+  filter_start_color: charcoal
+  filter_end_color: light_grey

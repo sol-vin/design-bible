@@ -1,0 +1,35 @@
+﻿---
+id: disturbing_the_peace
+name: Disturbing The Peace
+colors:
+  underground_black: "#0a0a0c"
+  rebel_panel: "#16161c"
+  rebel_red: "#e60012"
+  star_yellow: "#ffe600"
+  comic_white: "#ffffff"
+  shadow_grey: "#3a3a40"
+  dim_slate: "#6e6e78"
+variables:
+  bg_color: underground_black
+  bg_window: rebel_panel
+  text_color: comic_white
+  link_color: rebel_red
+  text_dim: dim_slate
+  border_color: rebel_red
+  border_active: star_yellow
+  accent_color: rebel_red
+  shadow_color: underground_black
+  accent_secondary: star_yellow
+  accent_tertiary: comic_white
+  accent_quaternary: dim_slate
+  cube: comic_white
+  cube_hover: rebel_red
+  resume_job_role: rebel_red
+  resume_job_company: star_yellow
+  resume_job_meta: dim_slate
+  resume_skill_bg: rebel_red
+  resume_skill_text: comic_white
+  resume_badge_bg: star_yellow
+  resume_badge_text: underground_black
+  filter_start_color: underground_black
+  filter_end_color: comic_white

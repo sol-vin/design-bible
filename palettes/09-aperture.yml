@@ -1,0 +1,37 @@
+---
+id: aperture
+name: Aperture
+colors:
+  dark_grey: "#1f232a"
+  slate: "#262a33"
+  yellow: "#ffee55"
+  amber: "#c4a63a"
+  orange: "#ff9900"
+  gold: "#ffcc00"
+  dark_orange: "#ff9100"
+  bright_orange: "#ff6600"
+  black: "#101216"
+variables:
+  bg_color: dark_grey
+  bg_window: slate
+  text_color: yellow
+  link_color: orange
+  text_dim: amber
+  border_color: gold
+  border_active: dark_orange
+  accent_color: gold
+  shadow_color: black
+  accent_secondary: orange
+  accent_tertiary: yellow
+  accent_quaternary: bright_orange
+  cube: yellow
+  cube_hover: orange
+  resume_job_role: gold
+  resume_job_company: orange
+  resume_job_meta: amber
+  resume_skill_bg: gold
+  resume_skill_text: dark_grey
+  resume_badge_bg: yellow
+  resume_badge_text: dark_grey
+  filter_start_color: dark_grey
+  filter_end_color: yellow

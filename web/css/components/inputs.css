@@ -1,0 +1,215 @@
+/* ==========================================================================
+ * sol.vin Design Bible — Single-Line Inputs, Multi-Line Text Boxes & Forms
+ * ========================================================================== */
+
+.solvin-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.solvin-label {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--text-color);
+}
+
+/* Single-Line Text Box (.solvin-input-wrap / SolvinLineInput) */
+.solvin-input-wrap {
+  display: flex;
+  align-items: center;
+  background: var(--code-bg);
+  border: 1px solid var(--border-color);
+  padding: 0 0.45rem;
+  gap: 0.4rem;
+  min-height: 34px;
+  transition: border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.solvin-input-wrap:focus-within {
+  border-color: var(--border-active);
+  border-width: 2px;
+  padding: 0 calc(0.45rem - 1px);
+  box-shadow: 2px 2px 0px var(--border-active);
+}
+
+.solvin-input-icon {
+  color: var(--text-dim);
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.solvin-input,
+.solvin-select {
+  background: var(--code-bg);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  padding: 0.38rem 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.solvin-input-wrap > .solvin-input {
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0.35rem 0.15rem;
+  background: transparent;
+}
+
+.solvin-input::placeholder,
+.solvin-textarea::placeholder {
+  color: var(--text-dim);
+  opacity: 0.85;
+}
+
+.solvin-input:focus,
+.solvin-select:focus {
+  border-color: var(--border-active);
+  box-shadow: 2px 2px 0px var(--border-active);
+}
+
+.solvin-input-clear {
+  background: transparent;
+  color: var(--text-dim);
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.15rem;
+}
+
+.solvin-input-clear:hover {
+  color: var(--border-active);
+}
+
+/* Multi-Line Text / Markdown / Code Box (.solvin-textarea-box / SolvinTextBox) */
+.solvin-textarea-box {
+  border: 1px solid var(--border-color);
+  background: var(--code-bg);
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.solvin-textarea-box:focus-within {
+  border-color: var(--border-active);
+  box-shadow: 3px 3px 0px var(--border-active);
+}
+
+.solvin-textarea-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--surface-color);
+  padding-right: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+}
+
+.code-lang {
+  background: var(--accent-quaternary, var(--border-color));
+  color: var(--bg-window);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.22rem 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  font-weight: 700;
+  border-right: 1px solid var(--border-color);
+}
+
+.solvin-textarea-meta {
+  color: var(--text-dim);
+  margin-left: auto;
+  margin-right: 0.35rem;
+}
+
+.solvin-textarea {
+  width: 100%;
+  min-height: 115px;
+  padding: 0.65rem 0.75rem;
+  background: transparent;
+  color: var(--text-color);
+  border: none;
+  outline: none;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.solvin-textarea.is-nowrap {
+  white-space: pre;
+  overflow-x: auto;
+}
+
+/* Brutalist CheckBox & Range Slider */
+.solvin-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.solvin-checkbox input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 15px;
+  height: 15px;
+  border: 1px solid var(--border-color);
+  background: var(--code-bg);
+  display: inline-grid;
+  place-content: center;
+  cursor: pointer;
+}
+
+.solvin-checkbox input[type="checkbox"]::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  transform: scale(0);
+  background-color: var(--border-active);
+  transition: transform 0.1s ease;
+}
+
+.solvin-checkbox input[type="checkbox"]:checked::before {
+  transform: scale(1);
+}
+
+.solvin-range {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 6px;
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  outline: none;
+}
+
+.solvin-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 18px;
+  background: var(--border-color);
+  border: 1px solid var(--bg-color);
+  cursor: pointer;
+}
+
+.solvin-range::-webkit-slider-thumb:hover {
+  background: var(--border-active);
+}

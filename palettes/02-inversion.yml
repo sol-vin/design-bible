@@ -1,0 +1,33 @@
+---
+id: inversion
+name: Inversion
+colors:
+  black: "#000000"
+  white: "#ffffff"
+  light_grey: "#aaaaaa"
+  grey: "#dddddd"
+  dark_grey: "#888888"
+variables:
+  bg_color: black
+  bg_window: black
+  text_color: white
+  link_color: white
+  text_dim: light_grey
+  border_color: white
+  border_active: white
+  accent_color: white
+  shadow_color: white
+  accent_secondary: grey
+  accent_tertiary: light_grey
+  accent_quaternary: dark_grey
+  cube: white
+  cube_hover: light_grey
+  resume_job_role: white
+  resume_job_company: grey
+  resume_job_meta: light_grey
+  resume_skill_bg: white
+  resume_skill_text: black
+  resume_badge_bg: white
+  resume_badge_text: black
+  filter_start_color: black
+  filter_end_color: white

@@ -1,0 +1,35 @@
+﻿---
+id: gamestation_3
+name: GameStation 3
+colors:
+  gloss_black: "#0e0f14"
+  slot_dark: "#191b22"
+  chrome_trim: "#d4dae2"
+  standby_red: "#ff1744"
+  power_green: "#00e676"
+  titanium_grey: "#8a95a5"
+  void_black: "#060709"
+variables:
+  bg_color: gloss_black
+  bg_window: slot_dark
+  text_color: chrome_trim
+  link_color: standby_red
+  text_dim: titanium_grey
+  border_color: chrome_trim
+  border_active: power_green
+  accent_color: standby_red
+  shadow_color: void_black
+  accent_secondary: power_green
+  accent_tertiary: chrome_trim
+  accent_quaternary: titanium_grey
+  cube: chrome_trim
+  cube_hover: standby_red
+  resume_job_role: standby_red
+  resume_job_company: power_green
+  resume_job_meta: titanium_grey
+  resume_skill_bg: slot_dark
+  resume_skill_text: chrome_trim
+  resume_badge_bg: standby_red
+  resume_badge_text: gloss_black
+  filter_start_color: void_black
+  filter_end_color: chrome_trim

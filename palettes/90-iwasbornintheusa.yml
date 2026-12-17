@@ -1,0 +1,36 @@
+﻿---
+id: iwasbornintheusa
+name: IWASBORNINTHEUSA
+colors:
+  midnight_horizon: "#0c0714"
+  dusk_panel: "#180f26"
+  neon_pink: "#ff1493"
+  laser_cyan: "#00ffff"
+  sunset_violet: "#7928ca"
+  neon_yellow: "#ffe600"
+  pure_white: "#ffffff"
+  dim_purple: "#5e3a8c"
+variables:
+  bg_color: midnight_horizon
+  bg_window: dusk_panel
+  text_color: pure_white
+  link_color: laser_cyan
+  text_dim: dim_purple
+  border_color: neon_pink
+  border_active: laser_cyan
+  accent_color: neon_pink
+  shadow_color: midnight_horizon
+  accent_secondary: laser_cyan
+  accent_tertiary: neon_yellow
+  accent_quaternary: dim_purple
+  cube: pure_white
+  cube_hover: neon_pink
+  resume_job_role: neon_yellow
+  resume_job_company: laser_cyan
+  resume_job_meta: dim_purple
+  resume_skill_bg: neon_pink
+  resume_skill_text: pure_white
+  resume_badge_bg: laser_cyan
+  resume_badge_text: midnight_horizon
+  filter_start_color: midnight_horizon
+  filter_end_color: pure_white

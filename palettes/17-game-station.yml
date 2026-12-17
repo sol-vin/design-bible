@@ -1,0 +1,38 @@
+---
+id: game_station
+name: GameStation
+colors:
+  light_grey: "#d2d2d6"
+  grey_white: "#e8e8ec"
+  black: "#141418"
+  dark_grey: "#585860"
+  blue: "#0063be"
+  red: "#df0024"
+  teal: "#00a88f"
+  gold: "#c88e00"
+  slate: "#a0a0a8"
+  white: "#ffffff"
+variables:
+  bg_color: light_grey
+  bg_window: grey_white
+  text_color: black
+  link_color: blue
+  text_dim: dark_grey
+  border_color: red
+  border_active: teal
+  accent_color: gold
+  shadow_color: slate
+  accent_secondary: blue
+  accent_tertiary: teal
+  accent_quaternary: red
+  cube: black
+  cube_hover: red
+  resume_job_role: gold
+  resume_job_company: blue
+  resume_job_meta: dark_grey
+  resume_skill_bg: blue
+  resume_skill_text: white
+  resume_badge_bg: red
+  resume_badge_text: white
+  filter_start_color: black
+  filter_end_color: light_grey

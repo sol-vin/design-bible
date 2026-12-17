@@ -1,0 +1,35 @@
+﻿---
+id: blue_cassette
+name: Blue Cassette
+colors:
+  walkman_blue: "#1e4d8c"
+  deep_blue: "#133563"
+  brushed_silver: "#c8d1d9"
+  hotline_orange: "#ff6f00"
+  leather_black: "#222629"
+  pure_white: "#ffffff"
+  dim_silver: "#8fa0b3"
+variables:
+  bg_color: walkman_blue
+  bg_window: deep_blue
+  text_color: pure_white
+  link_color: hotline_orange
+  text_dim: brushed_silver
+  border_color: brushed_silver
+  border_active: hotline_orange
+  accent_color: hotline_orange
+  shadow_color: leather_black
+  accent_secondary: brushed_silver
+  accent_tertiary: hotline_orange
+  accent_quaternary: dim_silver
+  cube: brushed_silver
+  cube_hover: hotline_orange
+  resume_job_role: hotline_orange
+  resume_job_company: brushed_silver
+  resume_job_meta: dim_silver
+  resume_skill_bg: brushed_silver
+  resume_skill_text: walkman_blue
+  resume_badge_bg: hotline_orange
+  resume_badge_text: pure_white
+  filter_start_color: leather_black
+  filter_end_color: pure_white

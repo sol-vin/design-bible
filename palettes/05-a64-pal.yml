@@ -1,0 +1,44 @@
+---
+id: a64_pal
+name: A64 PAL
+colors:
+  black: "#000000"
+  white: "#ffffff"
+  red: "#883932"
+  cyan: "#67b6bd"
+  purple: "#8b3f96"
+  green: "#55a049"
+  blue: "#40318d"
+  yellow: "#bfce72"
+  orange: "#8b5429"
+  brown: "#574200"
+  light_red: "#b86962"
+  dark_grey: "#505050"
+  grey: "#787878"
+  light_green: "#94e089"
+  light_blue: "#7869c4"
+  light_grey: "#9f9f9f"
+variables:
+  bg_color: blue
+  bg_window: blue
+  text_color: light_blue
+  link_color: light_green
+  text_dim: grey
+  border_color: purple
+  border_active: light_blue
+  accent_color: yellow
+  shadow_color: black
+  accent_secondary: light_green
+  accent_tertiary: cyan
+  accent_quaternary: purple
+  cube: light_blue
+  cube_hover: yellow
+  resume_job_role: yellow
+  resume_job_company: light_green
+  resume_job_meta: grey
+  resume_skill_bg: purple
+  resume_skill_text: white
+  resume_badge_bg: yellow
+  resume_badge_text: black
+  filter_start_color: purple
+  filter_end_color: white

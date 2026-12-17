@@ -1,0 +1,44 @@
+﻿---
+id: solarized_light
+name: Solarized Light
+colors:
+  base3: "#fdf6e3"
+  base2: "#eee8d5"
+  base1: "#93a1a1"
+  base0: "#839496"
+  base00: "#657b83"
+  base01: "#586e75"
+  base02: "#073642"
+  base03: "#002b36"
+  yellow: "#b58900"
+  orange: "#cb4b16"
+  red: "#dc322f"
+  magenta: "#d33682"
+  violet: "#6c71c4"
+  blue: "#268bd2"
+  cyan: "#2aa198"
+  green: "#859900"
+variables:
+  bg_color: base3
+  bg_window: base2
+  text_color: base00
+  link_color: blue
+  text_dim: base1
+  border_color: base1
+  border_active: blue
+  accent_color: orange
+  shadow_color: base1
+  accent_secondary: cyan
+  accent_tertiary: green
+  accent_quaternary: yellow
+  cube: base00
+  cube_hover: blue
+  resume_job_role: orange
+  resume_job_company: blue
+  resume_job_meta: base1
+  resume_skill_bg: base2
+  resume_skill_text: base00
+  resume_badge_bg: blue
+  resume_badge_text: base3
+  filter_start_color: base00
+  filter_end_color: base3

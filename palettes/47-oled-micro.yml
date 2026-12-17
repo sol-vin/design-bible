@@ -1,0 +1,34 @@
+﻿---
+id: oled_micro
+name: OLED Micro
+colors:
+  oled_black: "#05080c"
+  oled_cyan: "#00f0ff"
+  oled_white: "#ffffff"
+  solder_slate: "#1f2937"
+  circuit_gold: "#f59e0b"
+  dim_cyan: "#0099aa"
+variables:
+  bg_color: oled_black
+  bg_window: oled_black
+  text_color: oled_cyan
+  link_color: oled_white
+  text_dim: dim_cyan
+  border_color: oled_cyan
+  border_active: oled_white
+  accent_color: circuit_gold
+  shadow_color: solder_slate
+  accent_secondary: oled_white
+  accent_tertiary: circuit_gold
+  accent_quaternary: dim_cyan
+  cube: oled_cyan
+  cube_hover: oled_white
+  resume_job_role: circuit_gold
+  resume_job_company: oled_white
+  resume_job_meta: dim_cyan
+  resume_skill_bg: solder_slate
+  resume_skill_text: oled_cyan
+  resume_badge_bg: circuit_gold
+  resume_badge_text: oled_black
+  filter_start_color: oled_black
+  filter_end_color: oled_cyan

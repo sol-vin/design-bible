@@ -1,0 +1,36 @@
+---
+id: trash80
+name: Trash80
+colors:
+  dark_charcoal: "#0a0d0a"
+  slate: "#121612"
+  neon_green: "#33ff33"
+  forest_green: "#1e881e"
+  mint_green: "#66ff66"
+  pastel_green: "#99ff99"
+  green: "#00cc00"
+  black: "#000000"
+variables:
+  bg_color: dark_charcoal
+  bg_window: slate
+  text_color: neon_green
+  link_color: mint_green
+  text_dim: forest_green
+  border_color: neon_green
+  border_active: mint_green
+  accent_color: neon_green
+  shadow_color: black
+  accent_secondary: mint_green
+  accent_tertiary: pastel_green
+  accent_quaternary: green
+  cube: neon_green
+  cube_hover: mint_green
+  resume_job_role: neon_green
+  resume_job_company: mint_green
+  resume_job_meta: forest_green
+  resume_skill_bg: neon_green
+  resume_skill_text: black
+  resume_badge_bg: mint_green
+  resume_badge_text: black
+  filter_start_color: dark_charcoal
+  filter_end_color: neon_green

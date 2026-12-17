@@ -1,0 +1,38 @@
+﻿---
+id: orchard_2
+name: Orchard II
+colors:
+  putty_case: "#e3d8be"
+  dark_umber: "#4a3728"
+  crt_green: "#33ff33"
+  apple_green: "#61bb46"
+  apple_yellow: "#fdb827"
+  apple_orange: "#f58220"
+  apple_red: "#e03a3e"
+  apple_purple: "#963d97"
+  apple_blue: "#009ddc"
+  dim_umber: "#735945"
+variables:
+  bg_color: putty_case
+  bg_window: putty_case
+  text_color: dark_umber
+  link_color: apple_green
+  text_dim: dim_umber
+  border_color: dark_umber
+  border_active: apple_green
+  accent_color: apple_red
+  shadow_color: dark_umber
+  accent_secondary: apple_yellow
+  accent_tertiary: apple_blue
+  accent_quaternary: apple_purple
+  cube: dark_umber
+  cube_hover: apple_green
+  resume_job_role: apple_red
+  resume_job_company: apple_green
+  resume_job_meta: dim_umber
+  resume_skill_bg: dark_umber
+  resume_skill_text: putty_case
+  resume_badge_bg: apple_yellow
+  resume_badge_text: dark_umber
+  filter_start_color: dark_umber
+  filter_end_color: putty_case

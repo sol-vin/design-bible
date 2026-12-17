@@ -1,0 +1,37 @@
+---
+id: disinherited
+name: Samuel
+colors:
+  dark_brown: "#16120e"
+  espresso: "#281f18"
+  cream: "#faf4e1"
+  sand: "#857458"
+  amber: "#f2a81d"
+  crimson: "#c01111"
+  burnt_amber: "#d48815"
+  black: "#0c0906"
+  white: "#ffffff"
+variables:
+  bg_color: dark_brown
+  bg_window: espresso
+  text_color: cream
+  link_color: amber
+  text_dim: sand
+  border_color: burnt_amber
+  border_active: crimson
+  accent_color: amber
+  shadow_color: black
+  accent_secondary: amber
+  accent_tertiary: burnt_amber
+  accent_quaternary: sand
+  cube: cream
+  cube_hover: amber
+  resume_job_role: amber
+  resume_job_company: burnt_amber
+  resume_job_meta: sand
+  resume_skill_bg: amber
+  resume_skill_text: dark_brown
+  resume_badge_bg: crimson
+  resume_badge_text: white
+  filter_start_color: dark_brown
+  filter_end_color: cream

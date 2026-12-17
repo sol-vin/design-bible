@@ -1,0 +1,36 @@
+﻿---
+id: silicon_indigo
+name: Silicon Indigo
+colors:
+  sgi_blue: "#1e3a8a"
+  sgi_dark: "#14285e"
+  indy_teal: "#005952"
+  silicon_cyan: "#00f0ff"
+  wireframe_magenta: "#e91e63"
+  text_white: "#ffffff"
+  window_grey: "#c7d2fe"
+  dim_cyan: "#5eead4"
+variables:
+  bg_color: sgi_blue
+  bg_window: sgi_dark
+  text_color: text_white
+  link_color: silicon_cyan
+  text_dim: window_grey
+  border_color: silicon_cyan
+  border_active: wireframe_magenta
+  accent_color: silicon_cyan
+  shadow_color: sgi_dark
+  accent_secondary: wireframe_magenta
+  accent_tertiary: indy_teal
+  accent_quaternary: dim_cyan
+  cube: silicon_cyan
+  cube_hover: wireframe_magenta
+  resume_job_role: silicon_cyan
+  resume_job_company: wireframe_magenta
+  resume_job_meta: window_grey
+  resume_skill_bg: indy_teal
+  resume_skill_text: text_white
+  resume_badge_bg: wireframe_magenta
+  resume_badge_text: text_white
+  filter_start_color: sgi_dark
+  filter_end_color: text_white

@@ -1,0 +1,34 @@
+﻿---
+id: deck_handheld
+name: Deck Handheld
+colors:
+  matte_slate: "#17191e"
+  grip_black: "#0f1013"
+  steam_blue: "#1a9fff"
+  thumb_amber: "#ff7700"
+  font_white: "#f1f3f6"
+  dim_slate: "#667085"
+variables:
+  bg_color: matte_slate
+  bg_window: grip_black
+  text_color: font_white
+  link_color: steam_blue
+  text_dim: dim_slate
+  border_color: steam_blue
+  border_active: thumb_amber
+  accent_color: steam_blue
+  shadow_color: grip_black
+  accent_secondary: thumb_amber
+  accent_tertiary: steam_blue
+  accent_quaternary: dim_slate
+  cube: font_white
+  cube_hover: steam_blue
+  resume_job_role: steam_blue
+  resume_job_company: thumb_amber
+  resume_job_meta: dim_slate
+  resume_skill_bg: grip_black
+  resume_skill_text: font_white
+  resume_badge_bg: steam_blue
+  resume_badge_text: grip_black
+  filter_start_color: grip_black
+  filter_end_color: font_white

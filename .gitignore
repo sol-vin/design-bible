@@ -1,0 +1,29 @@
+# Godot engine & runtime build artifacts
+.godot/
+bin/*
+!bin/.gitkeep
+!bin/.gdignore
+log/*
+!log/.gdignore
+!log/.gitkeep
+*.log
+addons/*/bin/*
+!addons/*/bin/.gdignore
+addons/crystal_integration/
+*.pdb
+*.exp
+*.lib
+*_loaded_*.dll
+crash_dump*
+
+# Packaged zip bundles (keep compiled CSS/JSON/.tres deliverables in dist/)
+*.zip
+dist/packages/
+
+# Crystal dependencies (resolved via shards install)
+lib/
+shard.lock
+shard.override.yml
+benchmarks/bin/
+benchmarks/reports/
+benchmarks/results/

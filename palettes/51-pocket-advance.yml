@@ -1,0 +1,35 @@
+﻿---
+id: pocket_advance
+name: Pocket Advance
+colors:
+  gba_indigo: "#3f427b"
+  gba_dark: "#282a52"
+  white_lettering: "#e0e4f0"
+  slate_grey: "#9fa5b5"
+  power_green: "#39ff14"
+  battery_amber: "#ff5500"
+  shadow_indigo: "#1a1b36"
+variables:
+  bg_color: gba_indigo
+  bg_window: gba_dark
+  text_color: white_lettering
+  link_color: power_green
+  text_dim: slate_grey
+  border_color: slate_grey
+  border_active: power_green
+  accent_color: power_green
+  shadow_color: shadow_indigo
+  accent_secondary: battery_amber
+  accent_tertiary: slate_grey
+  accent_quaternary: power_green
+  cube: white_lettering
+  cube_hover: power_green
+  resume_job_role: power_green
+  resume_job_company: battery_amber
+  resume_job_meta: slate_grey
+  resume_skill_bg: gba_dark
+  resume_skill_text: white_lettering
+  resume_badge_bg: power_green
+  resume_badge_text: gba_dark
+  filter_start_color: shadow_indigo
+  filter_end_color: white_lettering

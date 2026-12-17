@@ -1,0 +1,38 @@
+---
+id: game_station_2
+name: GameStation2
+colors:
+  black: "#090a10"
+  dark_navy: "#121520"
+  ice_blue: "#e0e6f0"
+  slate_blue: "#4a5870"
+  bright_blue: "#0088ff"
+  navy: "#00439c"
+  cyan_blue: "#00a2e8"
+  royal_blue: "#0072ce"
+  dark_black: "#040508"
+  white: "#ffffff"
+variables:
+  bg_color: black
+  bg_window: dark_navy
+  text_color: ice_blue
+  link_color: bright_blue
+  text_dim: slate_blue
+  border_color: navy
+  border_active: cyan_blue
+  accent_color: royal_blue
+  shadow_color: dark_black
+  accent_secondary: bright_blue
+  accent_tertiary: cyan_blue
+  accent_quaternary: navy
+  cube: ice_blue
+  cube_hover: bright_blue
+  resume_job_role: royal_blue
+  resume_job_company: bright_blue
+  resume_job_meta: slate_blue
+  resume_skill_bg: bright_blue
+  resume_skill_text: white
+  resume_badge_bg: royal_blue
+  resume_badge_text: white
+  filter_start_color: black
+  filter_end_color: ice_blue

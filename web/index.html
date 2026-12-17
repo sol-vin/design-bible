@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en" data-palette="warm_paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>sol.vin // DESIGN BIBLE — Web &amp; Lapis Godot SSOT</title>
+  <link rel="stylesheet" href="./css/solvin.css" />
+</head>
+<body>
+  <div class="terminal-container">
+    <!-- ================================================================== -->
+    <!-- CANONICAL SOL.VIN HEADER (3D Wireframe Cube + Wordmark + Palette)   -->
+    <!-- ================================================================== -->
+    <header class="terminal-header">
+      <div class="terminal-header-top">
+        <div class="header-left-container">
+          <div id="header-cube-app" title="Left-click: Fast Spin | Right-click: Center 45 deg | Hover: Torque"></div>
+          <div>
+            <div style="font-family:var(--font-mono);font-weight:700;font-size:0.9rem;">sol.vin // DESIGN BIBLE</div>
+            <div style="font-family:var(--font-mono);font-size:0.75rem;color:var(--text-dim);">WEB CSS + LAPIS GODOT 4.8 + EDITOR SSOT</div>
+          </div>
+        </div>
+
+        <div class="terminal-logo" role="img" aria-label="SOL.VIN Wireframe Wordmark"></div>
+
+        <div class="header-right-controls">
+          <div style="display:flex;gap:0.45rem;flex-wrap:wrap;justify-content:flex-end;">
+            <button id="palette-swap-btn" type="button" class="palette-swap-btn" title="Left-click: Next | Right-click: Prev | Shift+Click: Open 102-Palette Catalog">
+              <span>[ PALETTE:</span>
+              <span id="palette-swatch-dot" style="display:inline-block;width:10px;height:10px;border:1px solid currentColor;background:var(--accent-color);"></span>
+              <span id="palette-name-label">Warm Paper (Default)</span>
+              <span>]</span>
+            </button>
+            <button id="palette-catalog-btn" type="button" class="solvin-btn" title="Browse &amp; search all 102 sol.vin palettes">
+              <span class="fa-icon" data-fa-icon="palette"></span>
+              <span>Catalog (102)</span>
+            </button>
+          </div>
+          <div style="display:flex;gap:0.4rem;flex-wrap:wrap;justify-content:flex-end;">
+            <button type="button" class="solvin-btn solvin-btn-sm" data-open-modal="demo-spec-modal">
+              <span class="fa-icon" data-fa-icon="book"></span>
+              <span>Visual Laws Modal</span>
+            </button>
+            <button type="button" class="solvin-btn solvin-btn-sm" data-workspace-reset="demo-workspace">
+              <span class="fa-icon" data-fa-icon="rotate-right"></span>
+              <span>Reset Workspace Panes</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="terminal-subtitle">
+        <div><span class="terminal-prompt">cat docs/SPECIFICATION.md</span><span class="cursor"></span></div>
+        <div>0px RADIUS // 2px BORDERS // 6px HARD SHADOWS // ZERO EMOJIS // 102 PALETTES</div>
+      </div>
+    </header>
+
+    <!-- TELEMETRY STATS STRIP -->
+    <div class="stats-strip">
+      <div style="display:flex;gap:1.1rem;flex-wrap:wrap;align-items:center;">
+        <span class="stat-chip"><span class="pulse-dot"></span><strong>SSOT ACTIVE</strong></span>
+        <span class="stat-chip"><span class="fa-icon" data-fa-icon="palette"></span><span>PALETTES: 102</span></span>
+        <span class="stat-chip"><span class="fa-icon" data-fa-icon="cubes"></span><span>GODOT NODES: 14</span></span>
+        <span class="stat-chip"><span class="fa-icon" data-fa-icon="shield-check"></span><span>FA SVGS: 104</span></span>
+      </div>
+      <div id="live-token-readout">ACTIVE: warm_paper</div>
+    </div>
+
+    <!-- NAVIGATION / SECTION TABS -->
+    <nav class="nav-bar-container">
+      <div class="nav-links" data-tab-group="bible-sections">
+        <button type="button" class="nav-tab-btn active" data-tab-target="sec-workspace">
+          <span class="fa-icon" data-fa-icon="window"></span><span>1. Window Chrome &amp; Workspace</span>
+        </button>
+        <button type="button" class="nav-tab-btn" data-tab-target="sec-inputs">
+          <span class="fa-icon" data-fa-icon="terminal"></span><span>2. Text Boxes &amp; Controls</span>
+        </button>
+        <button type="button" class="nav-tab-btn" data-tab-target="sec-data">
+          <span class="fa-icon" data-fa-icon="table-cells"></span><span>3. Badges, Callouts &amp; Data</span>
+        </button>
+        <button type="button" class="nav-tab-btn" data-tab-target="sec-tokens">
+          <span class="fa-icon" data-fa-icon="sliders"></span><span>4. Live Tokens &amp; FA Icons</span>
+        </button>
+      </div>
+      <span class="md5-chip"><span class="fa-icon" data-fa-icon="code"></span><span>sol-vin/design-bible v0.1.0</span></span>
+    </nav>
+
+    <!-- ================================================================== -->
+    <!-- TAB 1: INTERACTIVE 3-PANE WORKSPACE & WINDOW CHROME                -->
+    <!-- ================================================================== -->
+    <section id="sec-workspace" data-tab-panel="bible-sections">
+      <div id="demo-workspace" class="solvin-workspace">
+        <div class="solvin-workspace-panes">
+          <!-- Left Docked Sidebar (Rail-Minimizable!) -->
+          <div class="solvin-window" style="width:265px;flex:0 0 265px;" data-collapse="rail" data-window-title="TAXONOMY &amp; RAIL" data-window-icon="filter">
+            <div class="window-header">
+              <div class="window-title">
+                <span class="window-header-icon"><span class="fa-icon" data-fa-icon="filter"></span></span>
+                <span>TAXONOMY &amp; RAIL</span>
+              </div>
+            </div>
+            <div class="window-body" style="display:flex;flex-direction:column;gap:0.55rem;">
+              <p style="font-size:0.8rem;color:var(--text-dim);">Click <strong>[-]</strong> to collapse this sidebar into a 40px vertical rail, <strong>[maximize]</strong> to fill the workspace, or <strong>[X]</strong> to tuck into the restore chip bar.</p>
+              <hr class="dashed-divider" />
+              <button type="button" class="solvin-btn is-active" style="justify-content:flex-start;"><span class="fa-icon" data-fa-icon="layer-group"></span><span>Core Primitives (14)</span></button>
+              <button type="button" class="solvin-btn" style="justify-content:flex-start;"><span class="fa-icon" data-fa-icon="window-maximize"></span><span>SolvinWindow</span></button>
+              <button type="button" class="solvin-btn" style="justify-content:flex-start;"><span class="fa-icon" data-fa-icon="code"></span><span>SolvinTextBox</span></button>
+              <button type="button" class="solvin-btn" style="justify-content:flex-start;"><span class="fa-icon" data-fa-icon="wrench"></span><span>EditorThemeBuilder</span></button>
+            </div>
+          </div>
+
+          <!-- Center Primary Window -->
+          <div class="solvin-window" style="flex:1 1 auto;" data-window-title="SOLVINWORKSPACE // STAGE" data-window-icon="desktop">
+            <div class="window-header">
+              <div class="window-title">
+                <span class="window-header-icon"><span class="fa-icon" data-fa-icon="desktop"></span></span>
+                <span>SOLVINWORKSPACE // INTERACTIVE STAGE</span>
+              </div>
+            </div>
+            <div class="window-body">
+              <h3 style="font-family:var(--font-mono);margin-bottom:0.5rem;">1:1 Parity Between Web CSS &amp; Lapis Godot 4.8</h3>
+              <p style="margin-bottom:0.75rem;">Every window header supports <strong>grab-and-snap-back dragging</strong>, <strong>double-click maximize/restore</strong>, <strong>rail/vertical minimize</strong>, and <strong>non-destructive close-to-chip restoration</strong>.</p>
+              <div class="code-block">
+                <div class="code-lang"><span class="fa-icon" data-fa-icon="code"></span><span>LAPIS CRYSTAL DSL</span></div>
+                <pre>DesignBible::DSL.workspace(root) do |ws|
+  ws.window("TAXONOMY &amp; FILTERS", icon: "filter", collapse_mode: "rail", min_w: 270) do |win|
+    DesignBible::DSL.button(win.body, "All Categories", icon: "table-cells", primary: true)
+  end
+  ws.window("MAIN STAGE", icon: "desktop", expand_h: true) do |win|
+    DesignBible::DSL.text_box(win.body, lang: "MARKDOWN", text: "# Hello from sol.vin!")
+  end
+end</pre>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Inspector Window (Rail-Minimizable!) -->
+          <div class="solvin-window" style="width:310px;flex:0 0 310px;" data-collapse="rail" data-window-title="INSPECTOR" data-window-icon="sliders">
+            <div class="window-header">
+              <div class="window-title">
+                <span class="window-header-icon"><span class="fa-icon" data-fa-icon="sliders"></span></span>
+                <span>INSPECTOR // PROPERTIES</span>
+              </div>
+            </div>
+            <div class="window-body" style="display:flex;flex-direction:column;gap:0.65rem;">
+              <div class="solvin-field">
+                <label class="solvin-label">Node Class</label>
+                <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+                  <span class="solvin-badge solvin-badge-inverted"><span class="fa-icon" data-fa-icon="cube"></span><span>SolvinWindow</span></span>
+                  <span class="solvin-badge solvin-badge-ok"><span class="fa-icon" data-fa-icon="shield-check"></span><span>@[Tool]</span></span>
+                </div>
+              </div>
+              <div class="solvin-field">
+                <label class="solvin-label">Quick Filter Input</label>
+                <div class="solvin-input-wrap">
+                  <span class="solvin-input-icon"><span class="fa-icon" data-fa-icon="magnifying-glass"></span></span>
+                  <input type="text" class="solvin-input" value="border_width = 2px" />
+                  <button type="button" class="solvin-input-clear" title="Clear"><span class="fa-icon" data-fa-icon="xmark"></span></button>
+                </div>
+              </div>
+              <label class="solvin-checkbox">
+                <input type="checkbox" checked />
+                <span>Hard Offset Shadow (6px, 0px blur)</span>
+              </label>
+              <label class="solvin-checkbox">
+                <input type="checkbox" checked />
+                <span>Zero Corner Radius (0px)</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- TAB 2: TEXT BOXES, INPUTS, BUTTONS & FORM CONTROLS                  -->
+    <!-- ================================================================== -->
+    <section id="sec-inputs" data-tab-panel="bible-sections" style="display:none;">
+      <div class="solvin-window" data-window-title="TEXT BOXES &amp; CONTROLS" data-window-icon="terminal">
+        <div class="window-header">
+          <div class="window-title">
+            <span class="window-header-icon"><span class="fa-icon" data-fa-icon="terminal"></span></span>
+            <span>SOLVINLINEINPUT, SOLVINTEXTBOX &amp; BUTTON VARIANTS</span>
+          </div>
+        </div>
+        <div class="window-body" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:1.25rem;">
+          <div style="display:flex;flex-direction:column;gap:0.8rem;">
+            <div class="solvin-field">
+              <label class="solvin-label">Single-Line Search / Command Box (SolvinLineInput)</label>
+              <div class="solvin-input-wrap">
+                <span class="solvin-input-icon"><span class="fa-icon" data-fa-icon="magnifying-glass"></span></span>
+                <input type="text" class="solvin-input" placeholder="Search assets, tags, licenses, SHA-256..." value="license:cc0-1.0 #textures" />
+                <button type="button" class="solvin-input-clear" title="Clear"><span class="fa-icon" data-fa-icon="xmark"></span></button>
+              </div>
+            </div>
+
+            <div class="solvin-field">
+              <label class="solvin-label">Dropdown Selector (OptionButton / .solvin-select)</label>
+              <select class="solvin-select">
+                <option>CC0-1.0 (Public Domain)</option>
+                <option>MIT License</option>
+                <option>OFL-1.1 (SIL Open Font License)</option>
+                <option>unknown-license (Quarantine)</option>
+              </select>
+            </div>
+
+            <div class="solvin-field">
+              <label class="solvin-label">Button Hierarchy (SolvinButton)</label>
+              <div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;">
+                <button type="button" class="solvin-btn solvin-btn-primary"><span class="fa-icon" data-fa-icon="rocket"></span><span>Primary Action</span></button>
+                <button type="button" class="solvin-btn"><span class="fa-icon" data-fa-icon="folder-open"></span><span>Default Button</span></button>
+                <button type="button" class="solvin-btn solvin-btn-ghost"><span class="fa-icon" data-fa-icon="eye"></span><span>Ghost</span></button>
+                <button type="button" class="solvin-btn solvin-btn-danger"><span class="fa-icon" data-fa-icon="trash"></span><span>Danger</span></button>
+                <button type="button" class="solvin-btn" disabled><span class="fa-icon" data-fa-icon="lock"></span><span>Disabled</span></button>
+              </div>
+            </div>
+
+            <div class="solvin-field">
+              <label class="solvin-label">Range Slider (HSlider / .solvin-range)</label>
+              <input type="range" class="solvin-range" min="0" max="100" value="68" />
+            </div>
+          </div>
+
+          <div class="solvin-field">
+            <label class="solvin-label">Multi-Line Text &amp; Code Box (SolvinTextBox)</label>
+            <div class="solvin-textarea-box">
+              <div class="solvin-textarea-toolbar">
+                <span class="code-lang"><span class="fa-icon" data-fa-icon="file-lines"></span><span>MARKDOWN // NOTES</span></span>
+                <span class="solvin-textarea-meta">0 lines | 0 words</span>
+                <label class="solvin-checkbox" style="margin-right:0.4rem;">
+                  <input type="checkbox" data-textarea-wrap checked />
+                  <span>Wrap</span>
+                </label>
+                <button type="button" class="solvin-btn solvin-btn-sm" data-textarea-copy>
+                  <span class="fa-icon" data-fa-icon="copy"></span><span>COPY</span>
+                </button>
+              </div>
+              <textarea class="solvin-textarea"># sol.vin Multi-Line TextBox
+Supports live line/word metrics, soft-wrap toggle, one-click clipboard copy, and crisp 2px active focus shadow in both Web HTML and Lapis Godot 4.8.</textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- TAB 3: BADGES, CALLOUTS, DATA TABLES & TELEMETRY BARS               -->
+    <!-- ================================================================== -->
+    <section id="sec-data" data-tab-panel="bible-sections" style="display:none;">
+      <div class="solvin-window" data-window-title="DATA DISPLAY &amp; CALLOUTS" data-window-icon="table-cells">
+        <div class="window-header">
+          <div class="window-title">
+            <span class="window-header-icon"><span class="fa-icon" data-fa-icon="table-cells"></span></span>
+            <span>SEMANTIC BADGES, CALLOUTS, TABLES &amp; PROGRESS BARS</span>
+          </div>
+        </div>
+        <div class="window-body" style="display:flex;flex-direction:column;gap:1rem;">
+          <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+            <span class="solvin-badge solvin-badge-ok"><span class="fa-icon" data-fa-icon="shield-halved"></span><span>CC0-1.0</span></span>
+            <span class="solvin-badge solvin-badge-warn"><span class="fa-icon" data-fa-icon="triangle-exclamation"></span><span>unknown-license</span></span>
+            <span class="solvin-badge solvin-badge-danger"><span class="fa-icon" data-fa-icon="circle-xmark"></span><span>Non-Commercial</span></span>
+            <span class="solvin-badge solvin-badge-info"><span class="fa-icon" data-fa-icon="circle-info"></span><span>KEEP x2</span></span>
+            <span class="solvin-badge"><span class="fa-icon" data-fa-icon="tag"></span><span>#godot-4.8</span></span>
+            <span class="solvin-badge solvin-badge-inverted"><span class="fa-icon" data-fa-icon="bolt"></span><span>LLVM -O3</span></span>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0.85rem;">
+            <div class="solvin-callout solvin-callout-ok">
+              <div class="solvin-callout-title"><span class="fa-icon" data-fa-icon="circle-check"></span><span>VERIFIED SSOT</span></div>
+              <div>All 102 YAML palettes compile deterministically to CSS variables, Crystal structs, and Godot .tres themes.</div>
+            </div>
+            <div class="solvin-callout solvin-callout-warn">
+              <div class="solvin-callout-title"><span class="fa-icon" data-fa-icon="triangle-exclamation"></span><span>ICON MANDATE</span></div>
+              <div>Never render emojis or procedurally synthesized vector paths. Always use official FontAwesome SVGs.</div>
+            </div>
+          </div>
+
+          <table class="solvin-table">
+            <thead>
+              <tr>
+                <th>Target Runtime</th>
+                <th>Artifact / Module</th>
+                <th>Theme Mechanism</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Web HTML / CSS</td>
+                <td><code>dist/solvin.css</code> + <code>web/js/</code></td>
+                <td>102 <code>[data-palette]</code> CSS variable blocks</td>
+                <td><span class="solvin-badge solvin-badge-ok">READY</span></td>
+              </tr>
+              <tr>
+                <td>Lapis Godot Runtime</td>
+                <td><code>require "design_bible"</code> / <code>addons/design_bible</code></td>
+                <td><code>DesignBible::Core::ThemeBuilder</code> + 14 Nodes</td>
+                <td><span class="solvin-badge solvin-badge-ok">READY</span></td>
+              </tr>
+              <tr>
+                <td>Godot 4.8 Editor UI</td>
+                <td><code>dist/godot/editor_themes/*.tres</code></td>
+                <td><code>EditorThemeBuilder</code> + Toolbar Switcher</td>
+                <td><span class="solvin-badge solvin-badge-ok">READY</span></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="retro-bar-row">
+            <span style="width:140px;">PALETTE COVERAGE</span>
+            <div class="retro-bar-track"><div class="retro-bar-fill" style="width:100%;"></div></div>
+            <span>102 / 102 (100%)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- TAB 4: LIVE RESOLVED TOKENS & FONTAWESOME SVG ICON MATRIX           -->
+    <!-- ================================================================== -->
+    <section id="sec-tokens" data-tab-panel="bible-sections" style="display:none;">
+      <div class="solvin-window" data-window-title="TOKENS &amp; FONTAWESOME SVGS" data-window-icon="palette">
+        <div class="window-header">
+          <div class="window-title">
+            <span class="window-header-icon"><span class="fa-icon" data-fa-icon="palette"></span></span>
+            <span>LIVE PALETTE TOKENS &amp; CURATED FONTAWESOME ICON SET</span>
+          </div>
+        </div>
+        <div class="window-body" style="display:flex;flex-direction:column;gap:1.1rem;">
+          <div id="token-swatches-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:0.55rem;"></div>
+          <hr class="dashed-divider" />
+          <div class="solvin-input-wrap" style="max-width:400px;">
+            <span class="solvin-input-icon"><span class="fa-icon" data-fa-icon="magnifying-glass"></span></span>
+            <input type="text" id="icon-filter-input" class="solvin-input" placeholder="Filter 104 FontAwesome SVG icons..." />
+            <button type="button" class="solvin-input-clear"><span class="fa-icon" data-fa-icon="xmark"></span></button>
+          </div>
+          <div id="fa-icons-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:0.45rem;"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- VISUAL SPECIFICATION MODAL -->
+  <div id="demo-spec-modal" class="solvin-modal-overlay">
+    <div class="solvin-window" style="width:90%;max-width:640px;margin-bottom:0;" data-minimizable="false">
+      <div class="window-header">
+        <div class="window-title">
+          <span class="window-header-icon"><span class="fa-icon" data-fa-icon="book"></span></span>
+          <span>SOL.VIN // VISUAL SPECIFICATION SUMMARY</span>
+        </div>
+      </div>
+      <div class="window-body" style="display:flex;flex-direction:column;gap:0.65rem;">
+        <p><strong>1. Zero Radius:</strong> All panels, windows, inputs, tabs, and tooltips strictly enforce <code>0px</code> corner radius.</p>
+        <p><strong>2. Brutalist Offset Shadows:</strong> Windows cast <code>6px 6px 0px</code> hard shadows; buttons cast <code>2px 2px 0px</code> shadows and shift <code>+1px, +1px</code> on press.</p>
+        <p><strong>3. Inverted Window Headers:</strong> Titlebars use <code>border-color</code> fill with <code>bg-color</code> foreground and bracketed FontAwesome window controls.</p>
+        <p><strong>4. Unified SSOT:</strong> Editing <code>palettes/*.yml</code> updates Web CSS, Lapis Godot runtime nodes, and the Godot 4.8 Editor theme simultaneously.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/palettes_data.js"></script>
+  <script src="./js/icons_data.js"></script>
+  <script src="./js/wireframe_cube.js"></script>
+  <script src="./js/palette_engine.js"></script>
+  <script src="./js/window_manager.js"></script>
+  <script>
+    (function() {
+      var TOKEN_KEYS = [
+        'bg_color','bg_window','surface_color','code_bg','text_color','text_dim','link_color',
+        'border_color','border_active','accent_color','accent_secondary','accent_tertiary',
+        'accent_quaternary','shadow_color','status_ok','status_warn','status_danger','status_info'
+      ];
+
+      function renderTokens(pal) {
+        if (!pal) return;
+        var readout = document.getElementById('live-token-readout');
+        if (readout) readout.textContent = 'ACTIVE: ' + pal.id + ' (' + (pal.is_dark ? 'DARK' : 'LIGHT') + ')';
+        var grid = document.getElementById('token-swatches-grid');
+        if (!grid) return;
+        grid.innerHTML = '';
+        TOKEN_KEYS.forEach(function(k) {
+          var val = (pal.variables && pal.variables[k]) || pal[k] || '';
+          var box = document.createElement('div');
+          box.style.border = '1px solid var(--border-color)';
+          box.style.padding = '0.4rem 0.5rem';
+          box.style.background = 'var(--bg-window)';
+          box.style.fontFamily = 'var(--font-mono)';
+          box.style.fontSize = '0.73rem';
+          box.style.display = 'flex';
+          box.style.alignItems = 'center';
+          box.style.gap = '0.5rem';
+          box.innerHTML =
+            '<span style="width:22px;height:22px;border:1px solid var(--border-color);background:' + val + ';flex-shrink:0;"></span>' +
+            '<div style="overflow:hidden;"><div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">--' + k.replace(/_/g, '-') + '</div>' +
+            '<div style="color:var(--text-dim);">' + val + '</div></div>';
+          grid.appendChild(box);
+        });
+      }
+
+      function renderIcons(filter) {
+        var grid = document.getElementById('fa-icons-grid');
+        if (!grid) return;
+        var map = window.SOLVIN_ICONS || {};
+        var q = (filter || '').trim().toLowerCase();
+        grid.innerHTML = '';
+        Object.keys(map).sort().forEach(function(name) {
+          if (q && name.toLowerCase().indexOf(q) === -1) return;
+          var cell = document.createElement('div');
+          cell.style.border = '1px solid var(--border-color)';
+          cell.style.padding = '0.4rem 0.5rem';
+          cell.style.display = 'flex';
+          cell.style.alignItems = 'center';
+          cell.style.gap = '0.45rem';
+          cell.style.fontFamily = 'var(--font-mono)';
+          cell.style.fontSize = '0.72rem';
+          cell.innerHTML = '<span class="fa-icon" style="width:15px;height:15px;">' + map[name] + '</span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + name + '</span>';
+          grid.appendChild(cell);
+        });
+      }
+
+      document.addEventListener('palettechange', function(e) {
+        renderTokens(e.detail.palette);
+      });
+
+      window.SolvinWindowManager.init(document);
+      window.PaletteEngine.init(window.SITE_PALETTES);
+      renderTokens(window.PaletteEngine.currentPalette);
+      renderIcons('');
+
+      var icInp = document.getElementById('icon-filter-input');
+      if (icInp) {
+        icInp.addEventListener('input', function() { renderIcons(this.value); });
+      }
+    })();
+  </script>
+</body>
+</html>

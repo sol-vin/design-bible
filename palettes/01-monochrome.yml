@@ -1,0 +1,33 @@
+---
+id: monochrome
+name: Monochrome
+colors:
+  white: "#ffffff"
+  black: "#000000"
+  grey: "#555555"
+  dark_grey: "#333333"
+  light_grey: "#777777"
+variables:
+  bg_color: white
+  bg_window: white
+  text_color: black
+  link_color: black
+  text_dim: grey
+  border_color: black
+  border_active: black
+  accent_color: black
+  shadow_color: black
+  accent_secondary: dark_grey
+  accent_tertiary: grey
+  accent_quaternary: light_grey
+  cube: black
+  cube_hover: dark_grey
+  resume_job_role: black
+  resume_job_company: dark_grey
+  resume_job_meta: grey
+  resume_skill_bg: black
+  resume_skill_text: white
+  resume_badge_bg: black
+  resume_badge_text: white
+  filter_start_color: black
+  filter_end_color: white

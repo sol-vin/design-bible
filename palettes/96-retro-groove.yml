@@ -1,0 +1,40 @@
+﻿---
+id: retro_groove
+name: Retro Groove
+colors:
+  dark0: "#282828"
+  dark1: "#3c3836"
+  dark2: "#504945"
+  light1: "#ebdbb2"
+  light4: "#a89984"
+  red: "#fb4934"
+  green: "#b8bb26"
+  yellow: "#fabd2f"
+  blue: "#83a598"
+  purple: "#d3869b"
+  aqua: "#8ec07c"
+  orange: "#fe8019"
+variables:
+  bg_color: dark0
+  bg_window: dark1
+  text_color: light1
+  link_color: blue
+  text_dim: light4
+  border_color: yellow
+  border_active: aqua
+  accent_color: orange
+  shadow_color: dark0
+  accent_secondary: green
+  accent_tertiary: yellow
+  accent_quaternary: purple
+  cube: light1
+  cube_hover: aqua
+  resume_job_role: yellow
+  resume_job_company: blue
+  resume_job_meta: light4
+  resume_skill_bg: dark1
+  resume_skill_text: light1
+  resume_badge_bg: orange
+  resume_badge_text: dark0
+  filter_start_color: dark0
+  filter_end_color: light1

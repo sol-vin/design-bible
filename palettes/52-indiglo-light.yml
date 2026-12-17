@@ -1,0 +1,34 @@
+﻿---
+id: indiglo_light
+name: Indiglo Light
+colors:
+  el_backlit: "#124742"
+  el_dark: "#092623"
+  lcd_mint: "#66fcd4"
+  lcd_glow: "#2de2b6"
+  lcd_ink: "#041210"
+  dim_mint: "#258575"
+variables:
+  bg_color: el_backlit
+  bg_window: el_dark
+  text_color: lcd_mint
+  link_color: lcd_glow
+  text_dim: dim_mint
+  border_color: lcd_glow
+  border_active: lcd_mint
+  accent_color: lcd_mint
+  shadow_color: lcd_ink
+  accent_secondary: lcd_glow
+  accent_tertiary: dim_mint
+  accent_quaternary: lcd_mint
+  cube: lcd_mint
+  cube_hover: lcd_glow
+  resume_job_role: lcd_mint
+  resume_job_company: lcd_glow
+  resume_job_meta: dim_mint
+  resume_skill_bg: lcd_ink
+  resume_skill_text: lcd_mint
+  resume_badge_bg: lcd_glow
+  resume_badge_text: lcd_ink
+  filter_start_color: lcd_ink
+  filter_end_color: lcd_mint

@@ -1,0 +1,34 @@
+﻿---
+id: functionalist
+name: Functionalist
+colors:
+  pebble_dark: "#212121"
+  key_grey: "#363636"
+  rams_orange: "#ff6d00"
+  olive_green: "#556b2f"
+  pure_white: "#ffffff"
+  dim_grey: "#7d7d7d"
+variables:
+  bg_color: pebble_dark
+  bg_window: key_grey
+  text_color: pure_white
+  link_color: rams_orange
+  text_dim: dim_grey
+  border_color: pure_white
+  border_active: rams_orange
+  accent_color: rams_orange
+  shadow_color: pebble_dark
+  accent_secondary: olive_green
+  accent_tertiary: rams_orange
+  accent_quaternary: dim_grey
+  cube: pure_white
+  cube_hover: rams_orange
+  resume_job_role: rams_orange
+  resume_job_company: olive_green
+  resume_job_meta: dim_grey
+  resume_skill_bg: key_grey
+  resume_skill_text: pure_white
+  resume_badge_bg: rams_orange
+  resume_badge_text: pebble_dark
+  filter_start_color: pebble_dark
+  filter_end_color: pure_white

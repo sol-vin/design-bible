@@ -1,0 +1,36 @@
+﻿---
+id: kanto_red
+name: Kanto Red
+colors:
+  pokeball_red: "#b71c1c"
+  scarlet_panel: "#c62828"
+  cerulean_blue: "#1565c0"
+  pikachu_yellow: "#ffeb3b"
+  pure_white: "#f8f9fa"
+  freak_purple: "#5e35b1"
+  dim_cream: "#e0d8d8"
+  shadow_dark: "#500b0b"
+variables:
+  bg_color: pokeball_red
+  bg_window: scarlet_panel
+  text_color: pure_white
+  link_color: pikachu_yellow
+  text_dim: dim_cream
+  border_color: pure_white
+  border_active: pikachu_yellow
+  accent_color: pikachu_yellow
+  shadow_color: shadow_dark
+  accent_secondary: cerulean_blue
+  accent_tertiary: freak_purple
+  accent_quaternary: dim_cream
+  cube: pure_white
+  cube_hover: pikachu_yellow
+  resume_job_role: pikachu_yellow
+  resume_job_company: cerulean_blue
+  resume_job_meta: dim_cream
+  resume_skill_bg: cerulean_blue
+  resume_skill_text: pure_white
+  resume_badge_bg: pikachu_yellow
+  resume_badge_text: shadow_dark
+  filter_start_color: shadow_dark
+  filter_end_color: pure_white

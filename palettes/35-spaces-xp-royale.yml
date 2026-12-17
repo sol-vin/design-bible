@@ -1,0 +1,38 @@
+---
+id: spaces_xp_royale
+name: Spaces XP Royale
+colors:
+  dark_navy: "#141820"
+  navy: "#1f2430"
+  ice_blue: "#f0f4f9"
+  slate: "#7b8c9e"
+  bright_blue: "#4090ff"
+  blue: "#1f5ac8"
+  emerald: "#10b981"
+  black: "#0a0d12"
+  white: "#ffffff"
+  dark_slate: "#0f172a"
+variables:
+  bg_color: dark_navy
+  bg_window: navy
+  text_color: ice_blue
+  link_color: bright_blue
+  text_dim: slate
+  border_color: blue
+  border_active: bright_blue
+  accent_color: bright_blue
+  shadow_color: black
+  accent_secondary: emerald
+  accent_tertiary: bright_blue
+  accent_quaternary: blue
+  cube: ice_blue
+  cube_hover: bright_blue
+  resume_job_role: bright_blue
+  resume_job_company: emerald
+  resume_job_meta: slate
+  resume_skill_bg: blue
+  resume_skill_text: white
+  resume_badge_bg: emerald
+  resume_badge_text: dark_slate
+  filter_start_color: dark_navy
+  filter_end_color: ice_blue

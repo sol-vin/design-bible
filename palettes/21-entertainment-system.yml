@@ -1,0 +1,36 @@
+---
+id: entertainment_system
+name: Entertainment System
+colors:
+  light_grey: "#e8e8ec"
+  grey: "#d8d8dc"
+  black: "#101012"
+  dark_grey: "#505055"
+  crimson: "#c80018"
+  charcoal: "#202024"
+  slate: "#a0a0a8"
+  white: "#ffffff"
+variables:
+  bg_color: light_grey
+  bg_window: grey
+  text_color: black
+  link_color: crimson
+  text_dim: dark_grey
+  border_color: charcoal
+  border_active: crimson
+  accent_color: crimson
+  shadow_color: slate
+  accent_secondary: crimson
+  accent_tertiary: charcoal
+  accent_quaternary: slate
+  cube: black
+  cube_hover: crimson
+  resume_job_role: crimson
+  resume_job_company: crimson
+  resume_job_meta: dark_grey
+  resume_skill_bg: crimson
+  resume_skill_text: white
+  resume_badge_bg: charcoal
+  resume_badge_text: white
+  filter_start_color: black
+  filter_end_color: light_grey

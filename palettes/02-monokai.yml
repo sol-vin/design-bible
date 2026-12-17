@@ -1,0 +1,38 @@
+---
+id: monokai
+name: Monokai
+colors:
+  charcoal: "#272822"
+  dark_charcoal: "#1e1f1c"
+  off_white: "#f8f8f2"
+  grey: "#75715e"
+  cyan: "#66d9ef"
+  pink: "#f92672"
+  green: "#a6e22e"
+  orange: "#fd971f"
+  black: "#141411"
+  white: "#ffffff"
+variables:
+  bg_color: charcoal
+  bg_window: dark_charcoal
+  text_color: off_white
+  link_color: cyan
+  text_dim: grey
+  border_color: pink
+  border_active: green
+  accent_color: orange
+  shadow_color: black
+  accent_secondary: green
+  accent_tertiary: cyan
+  accent_quaternary: pink
+  cube: off_white
+  cube_hover: pink
+  resume_job_role: orange
+  resume_job_company: cyan
+  resume_job_meta: grey
+  resume_skill_bg: pink
+  resume_skill_text: white
+  resume_badge_bg: green
+  resume_badge_text: charcoal
+  filter_start_color: charcoal
+  filter_end_color: off_white

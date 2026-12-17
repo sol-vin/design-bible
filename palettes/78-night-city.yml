@@ -1,0 +1,35 @@
+﻿---
+id: night_city
+name: Night City
+colors:
+  netrunner_black: "#0d0d11"
+  cyber_panel: "#15151c"
+  cyber_yellow: "#fcee0a"
+  neon_cyan: "#00f0ff"
+  hot_magenta: "#ff0055"
+  pure_white: "#ffffff"
+  dim_purple: "#5e5073"
+variables:
+  bg_color: netrunner_black
+  bg_window: cyber_panel
+  text_color: pure_white
+  link_color: cyber_yellow
+  text_dim: dim_purple
+  border_color: cyber_yellow
+  border_active: neon_cyan
+  accent_color: cyber_yellow
+  shadow_color: hot_magenta
+  accent_secondary: neon_cyan
+  accent_tertiary: hot_magenta
+  accent_quaternary: dim_purple
+  cube: cyber_yellow
+  cube_hover: neon_cyan
+  resume_job_role: cyber_yellow
+  resume_job_company: neon_cyan
+  resume_job_meta: dim_purple
+  resume_skill_bg: hot_magenta
+  resume_skill_text: pure_white
+  resume_badge_bg: cyber_yellow
+  resume_badge_text: netrunner_black
+  filter_start_color: netrunner_black
+  filter_end_color: pure_white

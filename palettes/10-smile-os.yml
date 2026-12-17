@@ -1,0 +1,37 @@
+---
+id: smile_os
+name: SmileOS
+colors:
+  light_grey: "#e6e6ea"
+  grey: "#c0c0c0"
+  black: "#000000"
+  dark_grey: "#444444"
+  red: "#b30000"
+  dark_red: "#8b0000"
+  crimson: "#c00000"
+  slate: "#a0a0a8"
+  white: "#ffffff"
+variables:
+  bg_color: light_grey
+  bg_window: grey
+  text_color: black
+  link_color: red
+  text_dim: dark_grey
+  border_color: dark_red
+  border_active: crimson
+  accent_color: red
+  shadow_color: slate
+  accent_secondary: crimson
+  accent_tertiary: dark_red
+  accent_quaternary: red
+  cube: black
+  cube_hover: red
+  resume_job_role: red
+  resume_job_company: dark_red
+  resume_job_meta: dark_grey
+  resume_skill_bg: red
+  resume_skill_text: white
+  resume_badge_bg: dark_red
+  resume_badge_text: white
+  filter_start_color: black
+  filter_end_color: light_grey

@@ -1,0 +1,37 @@
+---
+id: spaces_8
+name: Spaces 8
+colors:
+  light_grey: "#eff3f8"
+  white: "#ffffff"
+  charcoal: "#1e1e1e"
+  dark_grey: "#555555"
+  blue: "#0078d7"
+  navy: "#2b579a"
+  green: "#00a300"
+  purple: "#9f00a7"
+  grey: "#d0d7e0"
+variables:
+  bg_color: light_grey
+  bg_window: white
+  text_color: charcoal
+  link_color: blue
+  text_dim: dark_grey
+  border_color: navy
+  border_active: green
+  accent_color: blue
+  shadow_color: grey
+  accent_secondary: green
+  accent_tertiary: purple
+  accent_quaternary: navy
+  cube: charcoal
+  cube_hover: green
+  resume_job_role: blue
+  resume_job_company: green
+  resume_job_meta: dark_grey
+  resume_skill_bg: blue
+  resume_skill_text: white
+  resume_badge_bg: purple
+  resume_badge_text: white
+  filter_start_color: charcoal
+  filter_end_color: light_grey

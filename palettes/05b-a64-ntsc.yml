@@ -1,0 +1,44 @@
+---
+id: a64_ntsc
+name: A64 NTSC
+colors:
+  black: "#000000"
+  white: "#ffffff"
+  red: "#880000"
+  cyan: "#aaffee"
+  purple: "#cc44cc"
+  green: "#00cc55"
+  blue: "#0000aa"
+  yellow: "#eeee77"
+  orange: "#dd8855"
+  brown: "#664400"
+  light_red: "#ff7777"
+  dark_grey: "#333333"
+  grey: "#777777"
+  light_green: "#aaff66"
+  light_blue: "#0088ff"
+  light_grey: "#bbbbbb"
+variables:
+  bg_color: blue
+  bg_window: blue
+  text_color: light_blue
+  link_color: light_green
+  text_dim: grey
+  border_color: purple
+  border_active: light_blue
+  accent_color: yellow
+  shadow_color: black
+  accent_secondary: light_green
+  accent_tertiary: cyan
+  accent_quaternary: purple
+  cube: light_blue
+  cube_hover: yellow
+  resume_job_role: yellow
+  resume_job_company: light_green
+  resume_job_meta: grey
+  resume_skill_bg: purple
+  resume_skill_text: white
+  resume_badge_bg: yellow
+  resume_badge_text: black
+  filter_start_color: purple
+  filter_end_color: white

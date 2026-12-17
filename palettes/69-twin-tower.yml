@@ -1,0 +1,34 @@
+﻿---
+id: twin_tower
+name: Twin Tower
+colors:
+  graphite_black: "#191b20"
+  shadow_black: "#0f1013"
+  drive_green: "#00ff88"
+  eject_amber: "#ff9900"
+  human_white: "#e8ebf0"
+  dim_graphite: "#5c6370"
+variables:
+  bg_color: graphite_black
+  bg_window: shadow_black
+  text_color: human_white
+  link_color: drive_green
+  text_dim: dim_graphite
+  border_color: drive_green
+  border_active: eject_amber
+  accent_color: eject_amber
+  shadow_color: shadow_black
+  accent_secondary: drive_green
+  accent_tertiary: eject_amber
+  accent_quaternary: dim_graphite
+  cube: human_white
+  cube_hover: drive_green
+  resume_job_role: eject_amber
+  resume_job_company: drive_green
+  resume_job_meta: dim_graphite
+  resume_skill_bg: shadow_black
+  resume_skill_text: drive_green
+  resume_badge_bg: eject_amber
+  resume_badge_text: shadow_black
+  filter_start_color: shadow_black
+  filter_end_color: human_white

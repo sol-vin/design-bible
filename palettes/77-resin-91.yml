@@ -1,0 +1,36 @@
+﻿---
+id: resin_91
+name: Resin 91
+colors:
+  resin_black: "#18191c"
+  resin_bezel: "#222429"
+  lcd_grey: "#9eaa90"
+  lcd_segment: "#1b241a"
+  resist_gold: "#d4af37"
+  stripe_blue: "#0088ff"
+  nightlight_green: "#39ff14"
+  dim_resin: "#595e69"
+variables:
+  bg_color: resin_black
+  bg_window: lcd_grey
+  text_color: lcd_segment
+  link_color: stripe_blue
+  text_dim: dim_resin
+  border_color: resist_gold
+  border_active: nightlight_green
+  accent_color: resist_gold
+  shadow_color: resin_black
+  accent_secondary: stripe_blue
+  accent_tertiary: nightlight_green
+  accent_quaternary: dim_resin
+  cube: resist_gold
+  cube_hover: nightlight_green
+  resume_job_role: resist_gold
+  resume_job_company: stripe_blue
+  resume_job_meta: dim_resin
+  resume_skill_bg: resin_black
+  resume_skill_text: lcd_grey
+  resume_badge_bg: resist_gold
+  resume_badge_text: resin_black
+  filter_start_color: resin_black
+  filter_end_color: lcd_grey

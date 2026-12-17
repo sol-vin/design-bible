@@ -1,0 +1,35 @@
+﻿---
+id: master
+name: Master
+colors:
+  mjolnir_olive: "#3d4528"
+  armor_dark: "#2a301b"
+  visor_gold: "#e5a823"
+  cortana_cyan: "#00e5ff"
+  plasma_purple: "#7b1fa2"
+  armor_white: "#eef2e6"
+  dim_olive: "#707b53"
+variables:
+  bg_color: mjolnir_olive
+  bg_window: armor_dark
+  text_color: armor_white
+  link_color: visor_gold
+  text_dim: dim_olive
+  border_color: visor_gold
+  border_active: cortana_cyan
+  accent_color: visor_gold
+  shadow_color: armor_dark
+  accent_secondary: cortana_cyan
+  accent_tertiary: plasma_purple
+  accent_quaternary: dim_olive
+  cube: armor_white
+  cube_hover: visor_gold
+  resume_job_role: visor_gold
+  resume_job_company: cortana_cyan
+  resume_job_meta: dim_olive
+  resume_skill_bg: armor_dark
+  resume_skill_text: armor_white
+  resume_badge_bg: visor_gold
+  resume_badge_text: armor_dark
+  filter_start_color: armor_dark
+  filter_end_color: armor_white

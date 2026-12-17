@@ -1,0 +1,36 @@
+---
+id: spaces_xp
+name: Spaces XP
+colors:
+  light_blue: "#e2ebf4"
+  white: "#ffffff"
+  navy: "#0f2545"
+  steel_blue: "#4e6580"
+  blue: "#0055ea"
+  green: "#2e7d32"
+  orange: "#d84315"
+  grey: "#a0b4cc"
+variables:
+  bg_color: light_blue
+  bg_window: white
+  text_color: navy
+  link_color: blue
+  text_dim: steel_blue
+  border_color: blue
+  border_active: green
+  accent_color: blue
+  shadow_color: grey
+  accent_secondary: green
+  accent_tertiary: orange
+  accent_quaternary: blue
+  cube: navy
+  cube_hover: orange
+  resume_job_role: blue
+  resume_job_company: green
+  resume_job_meta: steel_blue
+  resume_skill_bg: blue
+  resume_skill_text: white
+  resume_badge_bg: green
+  resume_badge_text: white
+  filter_start_color: navy
+  filter_end_color: light_blue

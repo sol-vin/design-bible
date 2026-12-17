@@ -1,0 +1,35 @@
+﻿---
+id: boom_bap_16
+name: Boom Bap 16
+colors:
+  putty_grey: "#d4cfc7"
+  housing_panel: "#c4beba"
+  pad_slate: "#43484f"
+  lcd_blue: "#7ca4cc"
+  record_red: "#d32f2f"
+  ink_charcoal: "#212328"
+  dim_slate: "#69717d"
+variables:
+  bg_color: putty_grey
+  bg_window: putty_grey
+  text_color: ink_charcoal
+  link_color: record_red
+  text_dim: dim_slate
+  border_color: pad_slate
+  border_active: record_red
+  accent_color: record_red
+  shadow_color: pad_slate
+  accent_secondary: lcd_blue
+  accent_tertiary: pad_slate
+  accent_quaternary: dim_slate
+  cube: pad_slate
+  cube_hover: record_red
+  resume_job_role: record_red
+  resume_job_company: pad_slate
+  resume_job_meta: dim_slate
+  resume_skill_bg: pad_slate
+  resume_skill_text: putty_grey
+  resume_badge_bg: lcd_blue
+  resume_badge_text: ink_charcoal
+  filter_start_color: ink_charcoal
+  filter_end_color: putty_grey

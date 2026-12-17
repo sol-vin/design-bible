@@ -1,0 +1,36 @@
+﻿---
+id: black_cube
+name: Black Cube
+colors:
+  magnesium_black: "#121214"
+  cube_dark: "#1c1c20"
+  pure_white: "#ffffff"
+  titanium_grey: "#7d7f85"
+  rand_vermilion: "#f32736"
+  rand_cerise: "#e52d7e"
+  rand_green: "#35b34b"
+  rand_yellow: "#f9e01e"
+variables:
+  bg_color: magnesium_black
+  bg_window: cube_dark
+  text_color: pure_white
+  link_color: rand_yellow
+  text_dim: titanium_grey
+  border_color: titanium_grey
+  border_active: rand_green
+  accent_color: rand_vermilion
+  shadow_color: magnesium_black
+  accent_secondary: rand_green
+  accent_tertiary: rand_cerise
+  accent_quaternary: rand_yellow
+  cube: pure_white
+  cube_hover: rand_green
+  resume_job_role: rand_yellow
+  resume_job_company: rand_green
+  resume_job_meta: titanium_grey
+  resume_skill_bg: rand_cerise
+  resume_skill_text: pure_white
+  resume_badge_bg: rand_vermilion
+  resume_badge_text: pure_white
+  filter_start_color: magnesium_black
+  filter_end_color: pure_white

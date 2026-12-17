@@ -1,0 +1,37 @@
+---
+id: m64
+name: M64
+colors:
+  dark_grey: "#232328"
+  slate: "#32323a"
+  light_grey: "#d0d0d8"
+  dpad_grey: "#80808a"
+  start_red: "#e62828"
+  a_blue: "#1e68d8"
+  b_green: "#24ac4c"
+  c_yellow: "#f0c018"
+  black: "#121215"
+variables:
+  bg_color: dark_grey
+  bg_window: slate
+  text_color: light_grey
+  link_color: a_blue
+  text_dim: dpad_grey
+  border_color: a_blue
+  border_active: c_yellow
+  accent_color: c_yellow
+  shadow_color: black
+  accent_secondary: b_green
+  accent_tertiary: start_red
+  accent_quaternary: c_yellow
+  cube: c_yellow
+  cube_hover: start_red
+  resume_job_role: c_yellow
+  resume_job_company: b_green
+  resume_job_meta: start_red
+  resume_skill_bg: a_blue
+  resume_skill_text: light_grey
+  resume_badge_bg: start_red
+  resume_badge_text: light_grey
+  filter_start_color: black
+  filter_end_color: start_red

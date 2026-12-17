@@ -1,0 +1,37 @@
+---
+id: community
+name: Community
+colors:
+  dark_aubergine: "#2c001e"
+  aubergine: "#380c2a"
+  white: "#f7f7f7"
+  grey: "#aea79f"
+  orange: "#ff6331"
+  ubuntu_orange: "#e95420"
+  black: "#180010"
+  pure_white: "#ffffff"
+  purple: "#77216f"
+variables:
+  bg_color: dark_aubergine
+  bg_window: aubergine
+  text_color: white
+  link_color: orange
+  text_dim: grey
+  border_color: ubuntu_orange
+  border_active: orange
+  accent_color: orange
+  shadow_color: black
+  accent_secondary: orange
+  accent_tertiary: ubuntu_orange
+  accent_quaternary: grey
+  cube: white
+  cube_hover: orange
+  resume_job_role: orange
+  resume_job_company: ubuntu_orange
+  resume_job_meta: grey
+  resume_skill_bg: ubuntu_orange
+  resume_skill_text: pure_white
+  resume_badge_bg: purple
+  resume_badge_text: pure_white
+  filter_start_color: dark_aubergine
+  filter_end_color: white

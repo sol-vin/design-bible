@@ -1,0 +1,33 @@
+---
+id: warm_paper
+name: Warm Paper (Default)
+colors:
+  cream: "#faf6ee"
+  dark_charcoal: "#1c1c1e"
+  charcoal: "#303030"
+  dark_grey: "#3a3a3c"
+  grey: "#545458"
+variables:
+  bg_color: cream
+  bg_window: cream
+  text_color: dark_charcoal
+  link_color: charcoal
+  text_dim: dark_charcoal
+  border_color: dark_charcoal
+  border_active: dark_charcoal
+  accent_color: dark_charcoal
+  shadow_color: dark_charcoal
+  accent_secondary: dark_grey
+  accent_tertiary: grey
+  accent_quaternary: charcoal
+  cube: dark_charcoal
+  cube_hover: charcoal
+  resume_job_role: dark_charcoal
+  resume_job_company: charcoal
+  resume_job_meta: grey
+  resume_skill_bg: dark_charcoal
+  resume_skill_text: cream
+  resume_badge_bg: dark_charcoal
+  resume_badge_text: cream
+  filter_start_color: dark_charcoal
+  filter_end_color: cream

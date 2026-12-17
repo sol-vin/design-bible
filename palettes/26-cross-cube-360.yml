@@ -1,0 +1,35 @@
+---
+id: cross_cube_360
+name: CrossCube 360
+colors:
+  light_grey: "#e4e8ec"
+  white: "#ffffff"
+  dark_slate: "#1e242b"
+  slate: "#606d7a"
+  green: "#107c41"
+  lime: "#7fba00"
+  grey: "#b8c0c8"
+variables:
+  bg_color: light_grey
+  bg_window: white
+  text_color: dark_slate
+  link_color: green
+  text_dim: slate
+  border_color: green
+  border_active: lime
+  accent_color: lime
+  shadow_color: grey
+  accent_secondary: green
+  accent_tertiary: lime
+  accent_quaternary: slate
+  cube: dark_slate
+  cube_hover: green
+  resume_job_role: lime
+  resume_job_company: green
+  resume_job_meta: slate
+  resume_skill_bg: green
+  resume_skill_text: white
+  resume_badge_bg: lime
+  resume_badge_text: dark_slate
+  filter_start_color: dark_slate
+  filter_end_color: light_grey

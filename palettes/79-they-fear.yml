@@ -1,0 +1,37 @@
+---
+id: they_fear
+name: They Fear
+colors:
+  slag_black: "#101014"
+  furnace_dark: "#1c1c24"
+  logo_blue: "#3b7dd8"
+  logo_cyan: "#68a9f4"
+  logo_gold: "#f5a623"
+  logo_orange: "#e65100"
+  logo_red: "#b71c1c"
+  armor_white: "#ffffff"
+  dim_steel: "#78879e"
+variables:
+  bg_color: slag_black
+  bg_window: furnace_dark
+  text_color: armor_white
+  link_color: logo_gold
+  text_dim: dim_steel
+  border_color: logo_blue
+  border_active: logo_gold
+  accent_color: logo_gold
+  shadow_color: slag_black
+  accent_secondary: logo_blue
+  accent_tertiary: logo_red
+  accent_quaternary: logo_orange
+  cube: logo_gold
+  cube_hover: logo_blue
+  resume_job_role: logo_gold
+  resume_job_company: logo_blue
+  resume_job_meta: dim_steel
+  resume_skill_bg: logo_blue
+  resume_skill_text: armor_white
+  resume_badge_bg: logo_red
+  resume_badge_text: armor_white
+  filter_start_color: slag_black
+  filter_end_color: logo_gold

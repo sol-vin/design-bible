@@ -1,0 +1,36 @@
+---
+id: spaces_31
+name: Spaces 3.1
+colors:
+  white: "#ffffff"
+  grey: "#c0c0c0"
+  black: "#000000"
+  dark_grey: "#404040"
+  navy: "#000080"
+  teal: "#008080"
+  blue: "#004080"
+  dark_teal: "#004040"
+variables:
+  bg_color: white
+  bg_window: grey
+  text_color: black
+  link_color: navy
+  text_dim: dark_grey
+  border_color: navy
+  border_active: teal
+  accent_color: navy
+  shadow_color: dark_teal
+  accent_secondary: teal
+  accent_tertiary: blue
+  accent_quaternary: navy
+  cube: black
+  cube_hover: blue
+  resume_job_role: navy
+  resume_job_company: blue
+  resume_job_meta: dark_grey
+  resume_skill_bg: navy
+  resume_skill_text: white
+  resume_badge_bg: teal
+  resume_badge_text: white
+  filter_start_color: black
+  filter_end_color: white

@@ -1,0 +1,44 @@
+﻿---
+id: catppuccin_mocha
+name: Catppuccin Mocha
+colors:
+  mocha_base: "#1e1e2e"
+  mocha_mantle: "#181825"
+  mocha_crust: "#11111b"
+  mocha_surface: "#313244"
+  mocha_text: "#cdd6f4"
+  mocha_subtext: "#a6adc8"
+  mocha_mauve: "#cba6f7"
+  mocha_pink: "#f5c2e7"
+  mocha_red: "#f38ba8"
+  mocha_peach: "#fab387"
+  mocha_yellow: "#f9e2af"
+  mocha_green: "#a6e3a1"
+  mocha_teal: "#94e2d5"
+  mocha_sapphire: "#74c7ec"
+  mocha_blue: "#89b4fa"
+  mocha_lavender: "#b4befe"
+variables:
+  bg_color: mocha_base
+  bg_window: mocha_mantle
+  text_color: mocha_text
+  link_color: mocha_blue
+  text_dim: mocha_subtext
+  border_color: mocha_mauve
+  border_active: mocha_blue
+  accent_color: mocha_mauve
+  shadow_color: mocha_crust
+  accent_secondary: mocha_green
+  accent_tertiary: mocha_peach
+  accent_quaternary: mocha_yellow
+  cube: mocha_text
+  cube_hover: mocha_blue
+  resume_job_role: mocha_mauve
+  resume_job_company: mocha_blue
+  resume_job_meta: mocha_subtext
+  resume_skill_bg: mocha_surface
+  resume_skill_text: mocha_text
+  resume_badge_bg: mocha_mauve
+  resume_badge_text: mocha_crust
+  filter_start_color: mocha_crust
+  filter_end_color: mocha_text

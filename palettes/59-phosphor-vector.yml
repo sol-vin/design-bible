@@ -1,0 +1,35 @@
+﻿---
+id: phosphor_vector
+name: Phosphor Vector
+colors:
+  crt_pitch: "#070709"
+  crt_mesh: "#121217"
+  laser_green: "#39ff14"
+  vector_cyan: "#00e5ff"
+  overlay_pink: "#ff007f"
+  beam_white: "#ffffff"
+  dim_green: "#1a660a"
+variables:
+  bg_color: crt_pitch
+  bg_window: crt_pitch
+  text_color: laser_green
+  link_color: vector_cyan
+  text_dim: dim_green
+  border_color: laser_green
+  border_active: beam_white
+  accent_color: beam_white
+  shadow_color: crt_pitch
+  accent_secondary: vector_cyan
+  accent_tertiary: overlay_pink
+  accent_quaternary: dim_green
+  cube: laser_green
+  cube_hover: beam_white
+  resume_job_role: beam_white
+  resume_job_company: vector_cyan
+  resume_job_meta: dim_green
+  resume_skill_bg: crt_mesh
+  resume_skill_text: laser_green
+  resume_badge_bg: overlay_pink
+  resume_badge_text: beam_white
+  filter_start_color: crt_pitch
+  filter_end_color: laser_green

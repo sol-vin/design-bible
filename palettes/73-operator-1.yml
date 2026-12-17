@@ -1,0 +1,36 @@
+---
+id: operator_1
+name: Operator 1
+colors:
+  cnc_aluminum: "#e2e4e2"
+  aluminum_window: "#f0f2f0"
+  oled_charcoal: "#1c1d20"
+  key_white: "#ffffff"
+  dial_blue: "#1658b4"
+  dial_green: "#198c4f"
+  dial_orange: "#d96500"
+  dim_charcoal: "#4e5158"
+variables:
+  bg_color: cnc_aluminum
+  bg_window: aluminum_window
+  text_color: oled_charcoal
+  link_color: dial_blue
+  text_dim: dim_charcoal
+  border_color: oled_charcoal
+  border_active: dial_orange
+  accent_color: dial_orange
+  shadow_color: oled_charcoal
+  accent_secondary: dial_green
+  accent_tertiary: dial_blue
+  accent_quaternary: dial_orange
+  cube: oled_charcoal
+  cube_hover: dial_orange
+  resume_job_role: dial_orange
+  resume_job_company: dial_blue
+  resume_job_meta: dim_charcoal
+  resume_skill_bg: oled_charcoal
+  resume_skill_text: key_white
+  resume_badge_bg: dial_blue
+  resume_badge_text: key_white
+  filter_start_color: oled_charcoal
+  filter_end_color: cnc_aluminum

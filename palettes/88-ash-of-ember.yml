@@ -1,0 +1,35 @@
+﻿---
+id: ash_of_ember
+name: Ash of Ember
+colors:
+  abyssal_black: "#121214"
+  ash_dark: "#1e1e24"
+  ember_orange: "#d84315"
+  estus_gold: "#ffb300"
+  sword_grey: "#546e7a"
+  pure_white: "#f5f5f5"
+  dim_ash: "#78909c"
+variables:
+  bg_color: abyssal_black
+  bg_window: ash_dark
+  text_color: pure_white
+  link_color: ember_orange
+  text_dim: dim_ash
+  border_color: ember_orange
+  border_active: estus_gold
+  accent_color: ember_orange
+  shadow_color: abyssal_black
+  accent_secondary: estus_gold
+  accent_tertiary: sword_grey
+  accent_quaternary: dim_ash
+  cube: pure_white
+  cube_hover: ember_orange
+  resume_job_role: ember_orange
+  resume_job_company: estus_gold
+  resume_job_meta: dim_ash
+  resume_skill_bg: ash_dark
+  resume_skill_text: pure_white
+  resume_badge_bg: ember_orange
+  resume_badge_text: abyssal_black
+  filter_start_color: abyssal_black
+  filter_end_color: pure_white

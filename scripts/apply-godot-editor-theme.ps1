@@ -1,0 +1,116 @@
+param(
+  [string]$Palette = 'warm_paper',
+  [string]$EditorSettingsPath = "$env:APPDATA\Godot\editor_settings-4.8.tres",
+  [string]$RepoRoot = (Split-Path -Parent $PSScriptRoot)
+)
+$ErrorActionPreference = 'Stop'
+
+$palJsonPath = Join-Path $RepoRoot 'dist\palettes.json'
+if (-not (Test-Path $palJsonPath)) {
+  & (Join-Path $PSScriptRoot 'build-tokens.ps1') -RepoRoot $RepoRoot
+}
+
+$palettes = Get-Content $palJsonPath -Raw | ConvertFrom-Json
+$chosen = $palettes | Where-Object { $_.id -eq $Palette -or $_.name -eq $Palette } | Select-Object -First 1
+if (-not $chosen) {
+  throw "Palette '$Palette' not found in dist/palettes.json (102 available)."
+}
+
+$tresPath = (Join-Path $RepoRoot "dist\godot\editor_themes\solvin_editor_$($chosen.id).tres") -replace '\\','/'
+if (-not (Test-Path $tresPath)) {
+  throw "Editor .tres theme not found at $tresPath. Build & export themes first."
+}
+
+if (-not (Test-Path $EditorSettingsPath)) {
+  throw "Godot 4.8 EditorSettings file not found at $EditorSettingsPath"
+}
+
+# 1. Timestamped non-destructive backup (keep first pristine backup + latest backup)
+$pristineBackup = "$EditorSettingsPath.solvin_original.bak"
+if (-not (Test-Path $pristineBackup)) {
+  Copy-Item $EditorSettingsPath $pristineBackup -Force
+  Write-Output "[DesignBible] Saved pristine original Godot 4.8 settings backup -> $pristineBackup"
+}
+$ts = Get-Date -Format 'yyyyMMdd_HHmmss'
+Copy-Item $EditorSettingsPath "$EditorSettingsPath.bak_$ts" -Force
+
+function ConvertTo-GodotColor([string]$hex, [double]$alpha = 1.0) {
+  $clean = $hex.Trim().TrimStart('#')
+  if ($clean.Length -eq 3) {
+    $clean = "$($clean[0])$($clean[0])$($clean[1])$($clean[1])$($clean[2])$($clean[2])"
+  }
+  $r = [Math]::Round([Convert]::ToInt32($clean.Substring(0, 2), 16) / 255.0, 6)
+  $g = [Math]::Round([Convert]::ToInt32($clean.Substring(2, 2), 16) / 255.0, 6)
+  $b = [Math]::Round([Convert]::ToInt32($clean.Substring(4, 2), 16) / 255.0, 6)
+  $a = [Math]::Round($alpha, 6)
+  return "Color($r, $g, $b, $a)"
+}
+
+$fontsDir = (Join-Path $RepoRoot 'addons\design_bible\rsrc\fonts') -replace '\\','/'
+$contrast = if ($chosen.is_dark) { '0.25' } else { '-0.2' }
+
+$desiredSettings = [ordered]@{
+  'interface/editor/fonts/main_font' = "`"$fontsDir/Quicksand-500.ttf`""
+  'interface/editor/fonts/main_font_bold' = "`"$fontsDir/Quicksand-700.ttf`""
+  'interface/editor/fonts/code_font' = "`"$fontsDir/FiraCode-Regular.ttf`""
+  'interface/theme/follow_system_theme' = 'false'
+  'interface/theme/use_system_accent_color' = 'false'
+  'interface/theme/preset' = '"Custom"'
+  'interface/theme/color_preset' = '"Custom"'
+  'interface/theme/base_color' = (ConvertTo-GodotColor $chosen.bg_window)
+  'interface/theme/accent_color' = (ConvertTo-GodotColor $chosen.accent_color)
+  'interface/theme/contrast' = $contrast
+  'interface/theme/border_size' = '2'
+  'interface/theme/corner_radius' = '0'
+  'interface/theme/draw_extra_borders' = 'true'
+  'interface/theme/icon_and_font_color' = '0'
+  'interface/theme/custom_theme' = "`"$tresPath`""
+  'text_editor/theme/color_theme' = '"Custom"'
+  'text_editor/theme/highlighting/background_color' = (ConvertTo-GodotColor $chosen.code_bg)
+  'text_editor/theme/highlighting/text_color' = (ConvertTo-GodotColor $chosen.text_color)
+  'text_editor/theme/highlighting/caret_color' = (ConvertTo-GodotColor $chosen.border_active)
+  'text_editor/theme/highlighting/current_line_color' = (ConvertTo-GodotColor $chosen.border_color 0.10)
+  'text_editor/theme/highlighting/selection_color' = (ConvertTo-GodotColor $chosen.accent_color 0.28)
+  'text_editor/theme/highlighting/line_number_color' = (ConvertTo-GodotColor $chosen.text_dim)
+  'text_editor/theme/highlighting/safe_line_number_color' = (ConvertTo-GodotColor $chosen.status_ok)
+  'text_editor/theme/highlighting/comment_color' = (ConvertTo-GodotColor $chosen.text_dim)
+  'text_editor/theme/highlighting/doc_comment_color' = (ConvertTo-GodotColor $chosen.accent_tertiary)
+  'text_editor/theme/highlighting/keyword_color' = (ConvertTo-GodotColor $chosen.accent_color)
+  'text_editor/theme/highlighting/control_flow_keyword_color' = (ConvertTo-GodotColor $chosen.border_active)
+  'text_editor/theme/highlighting/function_color' = (ConvertTo-GodotColor $chosen.accent_secondary)
+  'text_editor/theme/highlighting/member_variable_color' = (ConvertTo-GodotColor $chosen.text_color)
+  'text_editor/theme/highlighting/string_color' = (ConvertTo-GodotColor $chosen.status_ok)
+  'text_editor/theme/highlighting/number_color' = (ConvertTo-GodotColor $chosen.accent_tertiary)
+  'text_editor/theme/highlighting/symbol_color' = (ConvertTo-GodotColor $chosen.border_color)
+  'text_editor/theme/highlighting/engine_type_color' = (ConvertTo-GodotColor $chosen.accent_secondary)
+  'text_editor/theme/highlighting/user_type_color' = (ConvertTo-GodotColor $chosen.accent_quaternary)
+  'text_editor/theme/highlighting/base_type_color' = (ConvertTo-GodotColor $chosen.accent_color)
+  'text_editor/theme/highlighting/warning_color' = (ConvertTo-GodotColor $chosen.status_warn)
+  'text_editor/theme/highlighting/completion_background_color' = (ConvertTo-GodotColor $chosen.bg_window)
+  'text_editor/theme/highlighting/completion_selected_color' = (ConvertTo-GodotColor $chosen.border_color 0.25)
+  'text_editor/theme/highlighting/completion_font_color' = (ConvertTo-GodotColor $chosen.text_color)
+}
+
+$lines = [System.Collections.Generic.List[string]](Get-Content $EditorSettingsPath)
+$appliedKeys = @{}
+
+for ($i = 0; $i -lt $lines.Count; $i++) {
+  $ln = $lines[$i]
+  foreach ($k in $desiredSettings.Keys) {
+    if ($ln.StartsWith("$k =")) {
+      $lines[$i] = "$k = $($desiredSettings[$k])"
+      $appliedKeys[$k] = $true
+      break
+    }
+  }
+}
+
+foreach ($k in $desiredSettings.Keys) {
+  if (-not $appliedKeys.ContainsKey($k)) {
+    $lines.Add("$k = $($desiredSettings[$k])")
+  }
+}
+
+$utf8NoBom = [System.Text.UTF8Encoding]::new($false)
+[System.IO.File]::WriteAllLines($EditorSettingsPath, $lines, $utf8NoBom)
+Write-Output "[DesignBible] Applied sol.vin Godot 4.8 Editor Theme '$($chosen.name)' ($($chosen.id)) -> $EditorSettingsPath"

@@ -1,0 +1,35 @@
+﻿---
+id: dreamcast
+name: Spiral 128
+colors:
+  console_grey: "#ececec"
+  deep_grey: "#dcdcdc"
+  charcoal: "#232328"
+  swirl_orange: "#ff6600"
+  swirl_blue: "#0055a5"
+  vmu_teal: "#6dc5b8"
+  dim_charcoal: "#55555c"
+variables:
+  bg_color: console_grey
+  bg_window: deep_grey
+  text_color: charcoal
+  link_color: swirl_orange
+  text_dim: dim_charcoal
+  border_color: charcoal
+  border_active: swirl_orange
+  accent_color: swirl_orange
+  shadow_color: charcoal
+  accent_secondary: swirl_blue
+  accent_tertiary: vmu_teal
+  accent_quaternary: charcoal
+  cube: charcoal
+  cube_hover: swirl_orange
+  resume_job_role: swirl_orange
+  resume_job_company: swirl_blue
+  resume_job_meta: dim_charcoal
+  resume_skill_bg: charcoal
+  resume_skill_text: console_grey
+  resume_badge_bg: swirl_orange
+  resume_badge_text: console_grey
+  filter_start_color: charcoal
+  filter_end_color: console_grey

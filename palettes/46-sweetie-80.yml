@@ -1,0 +1,44 @@
+﻿---
+id: sweetie_80
+name: Sweetie 80
+colors:
+  deep_void: "#1a1c2c"
+  plum: "#5d275d"
+  wine: "#b13e53"
+  coral: "#ef7d57"
+  peach: "#ffcd75"
+  lime: "#a7f070"
+  emerald: "#38b764"
+  teal: "#257179"
+  midnight: "#29366f"
+  royal_blue: "#3b5dc9"
+  sky_blue: "#41a6f6"
+  aqua: "#73eff7"
+  ghost_white: "#f4f4f4"
+  ice_grey: "#94b0c2"
+  slate: "#566c86"
+  dark_slate: "#333c57"
+variables:
+  bg_color: deep_void
+  bg_window: dark_slate
+  text_color: ghost_white
+  link_color: sky_blue
+  text_dim: ice_grey
+  border_color: royal_blue
+  border_active: aqua
+  accent_color: peach
+  shadow_color: deep_void
+  accent_secondary: emerald
+  accent_tertiary: coral
+  accent_quaternary: lime
+  cube: sky_blue
+  cube_hover: aqua
+  resume_job_role: peach
+  resume_job_company: lime
+  resume_job_meta: ice_grey
+  resume_skill_bg: plum
+  resume_skill_text: ghost_white
+  resume_badge_bg: wine
+  resume_badge_text: ghost_white
+  filter_start_color: deep_void
+  filter_end_color: ghost_white

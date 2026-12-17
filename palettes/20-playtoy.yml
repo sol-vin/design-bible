@@ -1,0 +1,33 @@
+---
+id: playtoy
+name: PlayToy
+colors:
+  olive: "#8bac0f"
+  light_olive: "#9bbc0f"
+  dark_green: "#0f380f"
+  forest_green: "#1b3f1b"
+  green: "#306230"
+variables:
+  bg_color: olive
+  bg_window: light_olive
+  text_color: dark_green
+  link_color: dark_green
+  text_dim: forest_green
+  border_color: dark_green
+  border_active: green
+  accent_color: dark_green
+  shadow_color: dark_green
+  accent_secondary: forest_green
+  accent_tertiary: green
+  accent_quaternary: dark_green
+  cube: dark_green
+  cube_hover: green
+  resume_job_role: dark_green
+  resume_job_company: dark_green
+  resume_job_meta: forest_green
+  resume_skill_bg: dark_green
+  resume_skill_text: light_olive
+  resume_badge_bg: green
+  resume_badge_text: light_olive
+  filter_start_color: dark_green
+  filter_end_color: olive

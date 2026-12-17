@@ -1,0 +1,35 @@
+---
+id: saturn
+name: Saturn
+colors:
+  mist_grey: "#dcdde1"
+  slate_card: "#cbccd1"
+  midnight_blue: "#192a56"
+  saturn_gold: "#e1b12c"
+  dark_charcoal: "#22252a"
+  slate_dim: "#555f6d"
+  deep_navy: "#0f1830"
+variables:
+  bg_color: mist_grey
+  bg_window: slate_card
+  text_color: dark_charcoal
+  link_color: midnight_blue
+  text_dim: slate_dim
+  border_color: midnight_blue
+  border_active: deep_navy
+  accent_color: midnight_blue
+  shadow_color: midnight_blue
+  accent_secondary: midnight_blue
+  accent_tertiary: deep_navy
+  accent_quaternary: slate_dim
+  cube: midnight_blue
+  cube_hover: deep_navy
+  resume_job_role: midnight_blue
+  resume_job_company: deep_navy
+  resume_job_meta: slate_dim
+  resume_skill_bg: midnight_blue
+  resume_skill_text: mist_grey
+  resume_badge_bg: saturn_gold
+  resume_badge_text: midnight_blue
+  filter_start_color: midnight_blue
+  filter_end_color: mist_grey

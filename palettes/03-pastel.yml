@@ -1,0 +1,36 @@
+---
+id: pastel
+name: Pastel
+colors:
+  lavender_white: "#f7f5ff"
+  white: "#ffffff"
+  dark_purple: "#2d2738"
+  muted_purple: "#786b8e"
+  pink: "#ff6b8b"
+  pastel_purple: "#a288e3"
+  bright_purple: "#9b5de5"
+  light_purple: "#d0c4e8"
+variables:
+  bg_color: lavender_white
+  bg_window: white
+  text_color: dark_purple
+  link_color: pink
+  text_dim: muted_purple
+  border_color: pastel_purple
+  border_active: pink
+  accent_color: bright_purple
+  shadow_color: light_purple
+  accent_secondary: pink
+  accent_tertiary: bright_purple
+  accent_quaternary: pastel_purple
+  cube: dark_purple
+  cube_hover: pastel_purple
+  resume_job_role: bright_purple
+  resume_job_company: pink
+  resume_job_meta: muted_purple
+  resume_skill_bg: bright_purple
+  resume_skill_text: white
+  resume_badge_bg: pink
+  resume_badge_text: white
+  filter_start_color: dark_purple
+  filter_end_color: lavender_white

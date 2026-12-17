@@ -1,0 +1,34 @@
+---
+id: classic_green
+name: Nuke
+colors:
+  black: "#0a0a0a"
+  dark_charcoal: "#121212"
+  neon_green: "#33ff33"
+  forest_green: "#1e881e"
+  bright_green: "#66ff66"
+  emerald: "#00cc00"
+variables:
+  bg_color: black
+  bg_window: dark_charcoal
+  text_color: neon_green
+  link_color: bright_green
+  text_dim: forest_green
+  border_color: emerald
+  border_active: bright_green
+  accent_color: neon_green
+  shadow_color: black
+  accent_secondary: bright_green
+  accent_tertiary: neon_green
+  accent_quaternary: forest_green
+  cube: neon_green
+  cube_hover: bright_green
+  resume_job_role: neon_green
+  resume_job_company: bright_green
+  resume_job_meta: forest_green
+  resume_skill_bg: emerald
+  resume_skill_text: black
+  resume_badge_bg: neon_green
+  resume_badge_text: black
+  filter_start_color: black
+  filter_end_color: neon_green

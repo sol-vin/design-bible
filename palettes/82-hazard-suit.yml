@@ -1,0 +1,35 @@
+﻿---
+id: hazard_suit
+name: Hazard Suit
+colors:
+  research_slate: "#1f2127"
+  facility_black: "#14151a"
+  hazard_orange: "#ff6f00"
+  xen_green: "#76ff03"
+  crowbar_red: "#d32f2f"
+  alloy_grey: "#e0e0e0"
+  dim_steel: "#607d8b"
+variables:
+  bg_color: research_slate
+  bg_window: facility_black
+  text_color: alloy_grey
+  link_color: hazard_orange
+  text_dim: dim_steel
+  border_color: hazard_orange
+  border_active: xen_green
+  accent_color: hazard_orange
+  shadow_color: facility_black
+  accent_secondary: xen_green
+  accent_tertiary: crowbar_red
+  accent_quaternary: dim_steel
+  cube: alloy_grey
+  cube_hover: hazard_orange
+  resume_job_role: hazard_orange
+  resume_job_company: xen_green
+  resume_job_meta: dim_steel
+  resume_skill_bg: facility_black
+  resume_skill_text: hazard_orange
+  resume_badge_bg: hazard_orange
+  resume_badge_text: facility_black
+  filter_start_color: facility_black
+  filter_end_color: alloy_grey

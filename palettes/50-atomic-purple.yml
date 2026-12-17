@@ -1,0 +1,37 @@
+﻿---
+id: atomic_purple
+name: Atomic Purple
+colors:
+  resin_purple: "#4b3869"
+  resin_light: "#6a528f"
+  resin_border: "#7e68a0"
+  lilac_text: "#e8e0f5"
+  lilac_dim: "#bdaece"
+  pcb_green: "#2d572c"
+  button_magenta: "#c83e74"
+  specular_lilac: "#ad9cc1"
+  void_black: "#261b36"
+variables:
+  bg_color: resin_purple
+  bg_window: resin_light
+  text_color: lilac_text
+  link_color: specular_lilac
+  text_dim: lilac_dim
+  border_color: resin_border
+  border_active: button_magenta
+  accent_color: button_magenta
+  shadow_color: void_black
+  accent_secondary: specular_lilac
+  accent_tertiary: pcb_green
+  accent_quaternary: lilac_dim
+  cube: lilac_text
+  cube_hover: button_magenta
+  resume_job_role: specular_lilac
+  resume_job_company: button_magenta
+  resume_job_meta: lilac_dim
+  resume_skill_bg: button_magenta
+  resume_skill_text: lilac_text
+  resume_badge_bg: pcb_green
+  resume_badge_text: lilac_text
+  filter_start_color: void_black
+  filter_end_color: lilac_text

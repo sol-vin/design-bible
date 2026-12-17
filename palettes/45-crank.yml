@@ -1,0 +1,32 @@
+---
+id: playdate
+name: Playdate
+colors:
+  signal_yellow: "#ffc72c"
+  lcd_charcoal: "#20201d"
+  dpad_black: "#111110"
+  dark_grey: "#3a3a36"
+variables:
+  bg_color: signal_yellow
+  bg_window: signal_yellow
+  text_color: dpad_black
+  link_color: dpad_black
+  text_dim: dark_grey
+  border_color: dpad_black
+  border_active: dpad_black
+  accent_color: dpad_black
+  shadow_color: dpad_black
+  accent_secondary: lcd_charcoal
+  accent_tertiary: dark_grey
+  accent_quaternary: dpad_black
+  cube: dpad_black
+  cube_hover: lcd_charcoal
+  resume_job_role: dpad_black
+  resume_job_company: lcd_charcoal
+  resume_job_meta: dark_grey
+  resume_skill_bg: dpad_black
+  resume_skill_text: signal_yellow
+  resume_badge_bg: dpad_black
+  resume_badge_text: signal_yellow
+  filter_start_color: dpad_black
+  filter_end_color: signal_yellow

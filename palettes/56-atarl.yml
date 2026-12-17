@@ -1,0 +1,35 @@
+﻿---
+id: atarl
+name: AtarL
+colors:
+  ribbed_black: "#1a1a1a"
+  ribbed_shadow: "#111111"
+  walnut_veneer: "#5c3a21"
+  joystick_fire: "#ff4500"
+  lever_silver: "#b0b0b0"
+  vintage_ivory: "#f0e6d2"
+  dim_amber: "#997a54"
+variables:
+  bg_color: ribbed_black
+  bg_window: walnut_veneer
+  text_color: vintage_ivory
+  link_color: joystick_fire
+  text_dim: dim_amber
+  border_color: lever_silver
+  border_active: joystick_fire
+  accent_color: joystick_fire
+  shadow_color: ribbed_shadow
+  accent_secondary: lever_silver
+  accent_tertiary: walnut_veneer
+  accent_quaternary: dim_amber
+  cube: vintage_ivory
+  cube_hover: joystick_fire
+  resume_job_role: joystick_fire
+  resume_job_company: lever_silver
+  resume_job_meta: dim_amber
+  resume_skill_bg: ribbed_black
+  resume_skill_text: vintage_ivory
+  resume_badge_bg: joystick_fire
+  resume_badge_text: ribbed_black
+  filter_start_color: ribbed_black
+  filter_end_color: vintage_ivory

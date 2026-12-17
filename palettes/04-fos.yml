@@ -1,0 +1,36 @@
+---
+id: fos
+name: FOS
+colors:
+  dos_blue: "#0000aa"
+  dark_blue: "#000055"
+  white: "#ffffff"
+  light_grey: "#aaaaaa"
+  dark_grey: "#555555"
+  cyan: "#55ffff"
+  yellow: "#ffff55"
+  black: "#000000"
+variables:
+  bg_color: dos_blue
+  bg_window: dos_blue
+  text_color: white
+  link_color: cyan
+  text_dim: light_grey
+  border_color: white
+  border_active: cyan
+  accent_color: white
+  shadow_color: black
+  accent_secondary: cyan
+  accent_tertiary: yellow
+  accent_quaternary: light_grey
+  cube: white
+  cube_hover: cyan
+  resume_job_role: white
+  resume_job_company: cyan
+  resume_job_meta: light_grey
+  resume_skill_bg: white
+  resume_skill_text: dos_blue
+  resume_badge_bg: yellow
+  resume_badge_text: black
+  filter_start_color: dos_blue
+  filter_end_color: white

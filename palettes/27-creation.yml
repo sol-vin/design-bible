@@ -1,0 +1,38 @@
+---
+id: creation
+name: Creation
+colors:
+  black: "#141518"
+  dark_charcoal: "#1e2024"
+  off_white: "#e8e8ed"
+  grey: "#7a7e85"
+  red: "#d81b24"
+  dark_red: "#c81018"
+  bright_red: "#e6222b"
+  gold: "#d4af37"
+  deep_black: "#0a0b0d"
+  white: "#ffffff"
+variables:
+  bg_color: black
+  bg_window: dark_charcoal
+  text_color: off_white
+  link_color: red
+  text_dim: grey
+  border_color: dark_red
+  border_active: bright_red
+  accent_color: gold
+  shadow_color: deep_black
+  accent_secondary: red
+  accent_tertiary: bright_red
+  accent_quaternary: dark_red
+  cube: off_white
+  cube_hover: bright_red
+  resume_job_role: gold
+  resume_job_company: red
+  resume_job_meta: grey
+  resume_skill_bg: dark_red
+  resume_skill_text: white
+  resume_badge_bg: gold
+  resume_badge_text: black
+  filter_start_color: black
+  filter_end_color: off_white

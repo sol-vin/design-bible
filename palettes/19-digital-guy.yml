@@ -1,0 +1,36 @@
+---
+id: digital_guy
+name: DigitalGuy
+colors:
+  black: "#000000"
+  dark_red: "#110000"
+  red: "#ff0000"
+  maroon: "#880000"
+  light_red: "#ff3333"
+  bright_red: "#ff5555"
+  deep_red: "#330000"
+  white: "#ffffff"
+variables:
+  bg_color: black
+  bg_window: dark_red
+  text_color: red
+  link_color: light_red
+  text_dim: maroon
+  border_color: red
+  border_active: bright_red
+  accent_color: red
+  shadow_color: deep_red
+  accent_secondary: light_red
+  accent_tertiary: bright_red
+  accent_quaternary: maroon
+  cube: red
+  cube_hover: bright_red
+  resume_job_role: red
+  resume_job_company: light_red
+  resume_job_meta: maroon
+  resume_skill_bg: red
+  resume_skill_text: white
+  resume_badge_bg: bright_red
+  resume_badge_text: white
+  filter_start_color: black
+  filter_end_color: red
