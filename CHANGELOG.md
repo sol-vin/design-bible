@@ -1,5 +1,13 @@
 # CARBON CHANGELOG
+## [0.1.7] - 2026-12-17
+### ✨ Features & Improvements
+- ✦ **[EDITOR-THEME]** auto-detect Steam self-contained Godot editor_data and style GDScript tokens ([`595aea4`](https://github.com/sol-vin/design-bible/commit/595aea4))
+
+---
 ## [0.1.6] - 2026-12-17
+### ✨ Features & Improvements
+- ✦ **[EDITOR-THEME]** auto-detect Steam self-contained Godot editor_data and style GDScript tokens ([`595aea4`](https://github.com/sol-vin/design-bible/commit/595aea4))
+
 ---
 ## [0.1.5] - 2026-12-16
 ### ✨ Features & Improvements
