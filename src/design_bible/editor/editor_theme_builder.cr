@@ -176,8 +176,8 @@ module DesignBible
       def self.apply_to_live_editor!(pal : Core::Palette, custom_theme_tres_path : String, fonts_dir : String = "") : Bool
         return false if Godot::EditorInterface.singleton_ptr.null?
         ed_iface = Godot::EditorInterface.new(Godot::EditorInterface.singleton_ptr)
-        ed_settings = ed_iface.get_editor_settings
-        return false if ed_settings.pointer.null?
+        ed_settings = ed_iface.editor_settings?
+        return false unless ed_settings
 
         tres_norm = custom_theme_tres_path.gsub('\\', '/')
         ed_theme = build(pal, embed_fonts: false)

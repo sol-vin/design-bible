@@ -48,7 +48,7 @@ jobs:
           if [ -f "godot-version.yml" ]; then
             GODOT_VER=$(sed -n 's/.*version:[[:space:]]*["'"'"']\?\([^"'"'"']\+\)["'"'"']\?.*/\1/p' godot-version.yml | tr -d '\r\n[:space:]')
           fi
-          [ -z "$GODOT_VER" ] && GODOT_VER="4.8-rc1"
+          [ -z "$GODOT_VER" ] && GODOT_VER="4.8-stable"
           SHARD_VER=$(awk '/^version:/ {print $2}' shard.yml 2>/dev/null | tr -d ' "\r\n')
           [ -z "$SHARD_VER" ] && SHARD_VER="0.1.0"
           ADDON_NAME=$(awk '/^name:/ {print $2}' shard.yml 2>/dev/null | tr -d ' "\r\n')
@@ -98,7 +98,7 @@ jobs:
           GODOT_VER="${{ needs.init-release.outputs.godot_version }}"
           rm -rf lib/lapis && mkdir -p lib bin addons/design_bible/bin
           git clone --depth 1 --branch "$GODOT_VER" https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
-          git clone --depth 1 --branch 4.8-rc1 https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
+          git clone --depth 1 --branch 4.8-stable https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
           git clone --depth 1 https://github.com/sol-vin/lapis.git lib/lapis
           (cd lib/lapis && (shards install --skip-postinstall || shards install || true))
           [ -d "lib/lapis/lib" ] && (cp -rn lib/lapis/lib/* lib/ 2>/dev/null || cp -r lib/lapis/lib/* lib/ 2>/dev/null || true)
@@ -185,7 +185,7 @@ jobs:
           GODOT_VER="${{ needs.init-release.outputs.godot_version }}"
           rm -rf lib/lapis && mkdir -p lib
           git clone --depth 1 --branch "$GODOT_VER" https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
-          git clone --depth 1 --branch 4.8-rc1 https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
+          git clone --depth 1 --branch 4.8-stable https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
           git clone --depth 1 https://github.com/sol-vin/lapis.git lib/lapis
           (cd lib/lapis && (shards install --skip-postinstall || shards install || true))
           [ -d "lib/lapis/lib" ] && (cp -rn lib/lapis/lib/* lib/ 2>/dev/null || cp -r lib/lapis/lib/* lib/ 2>/dev/null || true)
@@ -268,7 +268,7 @@ jobs:
           GODOT_VER="${{ needs.init-release.outputs.godot_version }}"
           rm -rf lib/lapis && mkdir -p lib bin addons/design_bible/bin
           git clone --depth 1 --branch "$GODOT_VER" https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
-          git clone --depth 1 --branch 4.8-rc1 https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
+          git clone --depth 1 --branch 4.8-stable https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
           git clone --depth 1 https://github.com/sol-vin/lapis.git lib/lapis
           (cd lib/lapis && (shards install --skip-postinstall || shards install || true))
           [ -d "lib/lapis/lib" ] && (cp -rn lib/lapis/lib/* lib/ 2>/dev/null || cp -r lib/lapis/lib/* lib/ 2>/dev/null || true)
@@ -324,10 +324,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          GODOT_VER="${{ needs.init-release.outputs.godot_version || '4.8-rc1' }}"
+          GODOT_VER="${{ needs.init-release.outputs.godot_version || '4.8-stable' }}"
           mkdir -p lib/lapis && git -C lib/lapis init -q
           if git -C lib/lapis fetch --depth 1 https://github.com/sol-vin/lapis.git "refs/heads/${GODOT_VER}" 2>/dev/null || \
-             git -C lib/lapis fetch --depth 1 https://github.com/sol-vin/lapis.git "refs/heads/4.8-rc1" 2>/dev/null; then
+             git -C lib/lapis fetch --depth 1 https://github.com/sol-vin/lapis.git "refs/heads/4.8-stable" 2>/dev/null; then
             git -C lib/lapis checkout -q -f FETCH_HEAD
           else
             rm -rf lib/lapis && git clone --depth 1 https://github.com/sol-vin/lapis.git lib/lapis
@@ -357,7 +357,7 @@ jobs:
       - name: Setup Lapis WebAssembly Toolchain
         uses: ./.github/actions/setup-lapis-wasm
         with:
-          godot-version: ${{ needs.init-release.outputs.godot_version || '4.8-rc1' }}
+          godot-version: ${{ needs.init-release.outputs.godot_version || '4.8-stable' }}
           setup-templates: "false"
 
       - name: Build & Validate WebAssembly Plugin Binary
@@ -397,10 +397,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          GODOT_VER="${{ needs.init-release.outputs.godot_version || '4.8-rc1' }}"
+          GODOT_VER="${{ needs.init-release.outputs.godot_version || '4.8-stable' }}"
           mkdir -p lib/lapis && git -C lib/lapis init -q
           if git -C lib/lapis fetch --depth 1 https://github.com/sol-vin/lapis.git "refs/heads/${GODOT_VER}" 2>/dev/null || \
-             git -C lib/lapis fetch --depth 1 https://github.com/sol-vin/lapis.git "refs/heads/4.8-rc1" 2>/dev/null; then
+             git -C lib/lapis fetch --depth 1 https://github.com/sol-vin/lapis.git "refs/heads/4.8-stable" 2>/dev/null; then
             git -C lib/lapis checkout -q -f FETCH_HEAD
           else
             rm -rf lib/lapis && git clone --depth 1 https://github.com/sol-vin/lapis.git lib/lapis
@@ -418,7 +418,7 @@ jobs:
       - name: Setup Unified LLVM 24 + Android Crystal Toolchain
         uses: ./.github/actions/setup-lapis-android
         with:
-          godot-version: ${{ needs.init-release.outputs.godot_version || '4.8-rc1' }}
+          godot-version: ${{ needs.init-release.outputs.godot_version || '4.8-stable' }}
           setup-templates: "false"
 
       - name: Cross-Compile Android 16KB ELF Libraries

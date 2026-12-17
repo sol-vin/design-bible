@@ -146,7 +146,7 @@ jobs:
           if [ -f "godot-version.yml" ]; then
             GODOT_VER=$(sed -n 's/.*version:[[:space:]]*["'"'"']\?\([^"'"'"']\+\)["'"'"']\?.*/\1/p' godot-version.yml | tr -d '\r\n[:space:]')
           fi
-          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-rc1"; fi
+          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-stable"; fi
           echo "godot_version=$GODOT_VER" >> "$GITHUB_OUTPUT"
           echo "Resolved Godot Engine Version: $GODOT_VER"
 
@@ -162,12 +162,12 @@ jobs:
         shell: bash
         run: |
           GODOT_VER="${{ steps.godot-meta.outputs.godot_version }}"
-          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-rc1"; fi
+          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-stable"; fi
           if [ ! -f "lib/lapis/src/lapis.cr" ]; then
             echo "Staging lib/lapis from sol-vin/lapis ($GODOT_VER)..."
             rm -rf lib/lapis && mkdir -p lib
             git clone --depth 1 --branch "$GODOT_VER" https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
-            git clone --depth 1 --branch 4.8-rc1 https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
+            git clone --depth 1 --branch 4.8-stable https://github.com/sol-vin/lapis.git lib/lapis 2>/dev/null || \
             git clone --depth 1 https://github.com/sol-vin/lapis.git lib/lapis
             (cd lib/lapis && (shards install --skip-postinstall || shards install || true))
             if [ -d "lib/lapis/lib" ]; then
@@ -193,7 +193,7 @@ jobs:
         run: |
           set -euo pipefail
           GODOT_VER="${{ steps.godot-meta.outputs.godot_version }}"
-          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-rc1"; fi
+          if [ -z "$GODOT_VER" ]; then GODOT_VER="4.8-stable"; fi
           if [ "${{ runner.os }}" = "macOS" ]; then
             CAND="${GODOT4:-${GODOT4_BIN:-}}"
             if [ -n "$CAND" ] && [ -f "$CAND" ]; then
@@ -243,7 +243,7 @@ jobs:
         shell: pwsh
         run: |
           $godotVer = "${{ steps.godot-meta.outputs.godot_version }}"
-          if (-not $godotVer) { $godotVer = "4.8-rc1" }
+          if (-not $godotVer) { $godotVer = "4.8-stable" }
           $candidate = $env:GODOT4
           if (-not $candidate) { $candidate = $env:GODOT4_BIN }
           if (-not $candidate) { $candidate = $env:GODOT }
@@ -418,13 +418,13 @@ jobs:
           if [ -f "godot-version.yml" ]; then
             GODOT_VER=$(sed -n 's/.*version:[[:space:]]*["'"'"']\?\([^"'"'"']\+\)["'"'"']\?.*/\1/p' godot-version.yml | tr -d '\r\n[:space:]')
           fi
-          [ -z "$GODOT_VER" ] && GODOT_VER="4.8-rc1"
+          [ -z "$GODOT_VER" ] && GODOT_VER="4.8-stable"
           echo "godot_version=$GODOT_VER" >> "$GITHUB_OUTPUT"
           echo "GODOT_VERSION=$GODOT_VER" >> "$GITHUB_ENV"
 
           mkdir -p lib/lapis && git -C lib/lapis init -q
           if git -C lib/lapis fetch --depth 1 https://github.com/sol-vin/lapis.git "refs/heads/${GODOT_VER}" 2>/dev/null || \
-             git -C lib/lapis fetch --depth 1 https://github.com/sol-vin/lapis.git "refs/heads/4.8-rc1" 2>/dev/null; then
+             git -C lib/lapis fetch --depth 1 https://github.com/sol-vin/lapis.git "refs/heads/4.8-stable" 2>/dev/null; then
             git -C lib/lapis checkout -q -f FETCH_HEAD
           else
             rm -rf lib/lapis && git clone --depth 1 https://github.com/sol-vin/lapis.git lib/lapis
@@ -478,13 +478,13 @@ jobs:
           if [ -f "godot-version.yml" ]; then
             GODOT_VER=$(sed -n 's/.*version:[[:space:]]*["'"'"']\?\([^"'"'"']\+\)["'"'"']\?.*/\1/p' godot-version.yml | tr -d '\r\n[:space:]')
           fi
-          [ -z "$GODOT_VER" ] && GODOT_VER="4.8-rc1"
+          [ -z "$GODOT_VER" ] && GODOT_VER="4.8-stable"
           echo "godot_version=$GODOT_VER" >> "$GITHUB_OUTPUT"
           echo "GODOT_VERSION=$GODOT_VER" >> "$GITHUB_ENV"
 
           mkdir -p lib/lapis && git -C lib/lapis init -q
           if git -C lib/lapis fetch --depth 1 https://github.com/sol-vin/lapis.git "refs/heads/${GODOT_VER}" 2>/dev/null || \
-             git -C lib/lapis fetch --depth 1 https://github.com/sol-vin/lapis.git "refs/heads/4.8-rc1" 2>/dev/null; then
+             git -C lib/lapis fetch --depth 1 https://github.com/sol-vin/lapis.git "refs/heads/4.8-stable" 2>/dev/null; then
             git -C lib/lapis checkout -q -f FETCH_HEAD
           else
             rm -rf lib/lapis && git clone --depth 1 https://github.com/sol-vin/lapis.git lib/lapis

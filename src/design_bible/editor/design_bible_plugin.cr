@@ -37,8 +37,7 @@ node DesignBiblePlugin < Godot::EditorPlugin do
     if @shot_frames == 36
       if !Godot::EditorInterface.singleton_ptr.null?
         ed_iface = Godot::EditorInterface.new(Godot::EditorInterface.singleton_ptr)
-        base = ed_iface.get_base_control
-        if !base.pointer.null?
+        if base = ed_iface.base_control?
           vtex = base.get_viewport.get_texture
           vimg = vtex.get_image
           vimg.save_png(@editor_shot_path)
@@ -67,8 +66,8 @@ node DesignBiblePlugin < Godot::EditorPlugin do
   private def sync_initial_palette_from_editor_settings! : Void
     return if Godot::EditorInterface.singleton_ptr.null?
     ed_iface = Godot::EditorInterface.new(Godot::EditorInterface.singleton_ptr)
-    ed_settings = ed_iface.get_editor_settings
-    return if ed_settings.pointer.null?
+    ed_settings = ed_iface.editor_settings?
+    return unless ed_settings
     cur_tres = ed_settings.call_str("get_setting", "interface/theme/custom_theme")
     if m = cur_tres.match(/solvin_editor_([a-z0-9_\-]+)\.tres/i)
       DesignBible::Core::PaletteCatalog.select_by_id!(m[1], notify: false)
@@ -79,8 +78,8 @@ node DesignBiblePlugin < Godot::EditorPlugin do
   private def mount_editor_toolbar_switcher! : Void
     return if Godot::EditorInterface.singleton_ptr.null?
     ed_iface = Godot::EditorInterface.new(Godot::EditorInterface.singleton_ptr)
-    base = ed_iface.get_base_control
-    return if base.pointer.null?
+    base = ed_iface.base_control?
+    return unless base
 
     btn = Godot.create(DesignBible::Nodes::SolvinButton)
     cur = DesignBible::Core::PaletteCatalog.current
